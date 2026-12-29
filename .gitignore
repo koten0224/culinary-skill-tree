@@ -9,7 +9,7 @@ __pycache__/
 *.pyc
 .venv/
 
-# Intermediate / raw crawler batch outputs
+# Intermediate / generated crawler outputs & audit reports
 crawler/audit_batches/
-crawler/*_raw.json
-crawler/*_graded.json
+crawler/*.json
+crawler/*audit*.md

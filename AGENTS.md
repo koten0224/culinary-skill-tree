@@ -74,7 +74,8 @@
 
 - 僅存取公開食譜頁面與官方 API（iCook、Cookpad 台灣、BBC Good Food、Wikipedia MediaWiki API）。
 - **禁止**嘗試繞過 CAPTCHA、Cloudflare、403 阻擋或私人 API；若站點封鎖即跳過並回報。
-- 必須維持請求限速（一般食譜站間隔 ≥ 0.25s，Wikipedia API ≥ 0.65s）與明確 `User-Agent`。
+- 必須維持請求限速（一般食譜站間隔 ≥ 0.15～0.25s，Wikipedia API ≥ 0.65s）與明確 `User-Agent`。
+- 新爬取食譜的技能分級、懶人判定與分類標籤**一律交由 Agent／子代理語意判讀**（依 `skill-tier-grading`），不以純正規表達式規則自動定級；入庫前統一經 `crawler/import_graded_dishes.py` 驗證 Schema。
 
 ---
 

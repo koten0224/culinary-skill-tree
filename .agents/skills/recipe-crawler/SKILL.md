@@ -80,7 +80,8 @@ python3 .agents/skills/recipe-crawler/scripts/fetch_recipes.py \
 
 ## 輸出後的銜接流程
 
-取得爬取結果 JSON 後，若使用者要將新菜納入菜單：
-1. 使用 `skill-tier-grading` 依爬到的真實食材與步驟判定技能需求、總階與懶人降級。
-2. 依 `AGENTS.md` 的資料寫入規範寫入 `data/dishes.js` 或 `data/finale.js`。
-3. 使用 `e2e-verify` 執行 Schema 檢查與 Playwright 測試。
+取得爬取結果 JSON 後，若要將新菜納入菜單：
+1. 批量（> 10 道）先以 [import_graded_dishes.py](../../../crawler/import_graded_dishes.py) `--prepare` 去重並切分為每批 50 道。
+2. 依 `skill-tier-grading` 派發平行子代理逐道語意評級（不再使用正則初判）。
+3. 以 `import_graded_dishes.py --import ... --write` 驗證 Schema 並寫入 `data/dishes.js`。
+4. 使用 `e2e-verify` 執行 Schema 檢查與動態 Playwright 測試。

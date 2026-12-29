@@ -9,7 +9,8 @@
     return {
       skills,
       completed: {},
-      checks: {}
+      checks: {},
+      savedViews: []
     };
   }
 
@@ -22,7 +23,8 @@
       return {
         skills: { ...base.skills, ...(parsed.skills || {}) },
         completed: parsed.completed || {},
-        checks: parsed.checks || {}
+        checks: parsed.checks || {},
+        savedViews: Array.isArray(parsed.savedViews) ? parsed.savedViews : []
       };
     } catch {
       return createDefaultState();
@@ -131,6 +133,24 @@
       app.SKILLS.forEach(s => {
         this.state.skills[s.id] = lv;
       });
+      saveState();
+    },
+
+    addSavedView(name, query) {
+      const cleanName = String(name || "").trim();
+      if (!cleanName) return null;
+      const view = {
+        id: "sv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+        name: cleanName,
+        query
+      };
+      this.state.savedViews = [...(this.state.savedViews || []), view];
+      saveState();
+      return view;
+    },
+
+    removeSavedView(id) {
+      this.state.savedViews = (this.state.savedViews || []).filter(v => v.id !== id);
       saveState();
     },
 

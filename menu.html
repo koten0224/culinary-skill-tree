@@ -40,12 +40,56 @@
       </div>
       <div class="filter-row">
         <span class="filter-group-label">分類標籤</span>
-        <div id="tagChips" class="chip-wrap"></div>
+        <div class="tag-filter-col">
+          <div id="tagModeControls" class="tag-mode-controls"></div>
+          <div id="tagChips" class="chip-wrap"></div>
+        </div>
       </div>
       <div class="filter-row">
         <span class="filter-group-label">關鍵字</span>
         <input id="searchInput" class="search-input" type="search" placeholder="搜尋料理名稱、分類標籤、食材或技法（如：川菜、掃湯、勾芡、開水白菜…）" />
       </div>
+      <div class="filter-row">
+        <span class="filter-group-label">我的書籤</span>
+        <div id="savedViewsBar" class="saved-views-bar"></div>
+      </div>
+      <details id="mongoryPanel" class="mongory-panel">
+        <summary class="mongory-panel-summary">
+          <span>進階條件篩選面板（檢視 / 編輯自訂查詢規則與執行計畫）</span>
+          <span id="mongoryModeBadge" class="m-mode-badge">同步 UI 篩選</span>
+        </summary>
+        <div class="mongory-panel-body">
+          <div class="mongory-presets">
+            <span class="mongory-preset-label">快捷條件範例：</span>
+            <button type="button" class="btn btn-sm" data-action="mongory-preset" data-preset="sichuan-canton">川粵非懶人＋火候≥3</button>
+            <button type="button" class="btn btn-sm" data-action="mongory-preset" data-preset="baking-craft">烘焙甜點＋塑形≥3</button>
+            <button type="button" class="btn btn-sm" data-action="mongory-preset" data-preset="minimal-craft">極簡專項練功（≤3技能）</button>
+            <button type="button" class="btn btn-sm" data-action="mongory-preset" data-preset="wok-duo">火候＋煎炒雙修</button>
+            <button type="button" class="btn btn-sm" data-action="mongory-preset" data-preset="quick-stretch">微升階快手菜</button>
+          </div>
+          <div class="mongory-grid">
+            <div>
+              <div class="mongory-subhead">
+                <strong>查詢條件（JSON）</strong>
+                <div class="mongory-btn-row">
+                  <button type="button" class="btn btn-sm btn-dark" data-action="apply-custom-query">套用自訂規則</button>
+                  <button type="button" class="btn btn-sm" data-action="clear-custom-query">回復 UI 同步</button>
+                  <button type="button" class="btn btn-sm" data-action="copy-share-url">複製分享連結</button>
+                </div>
+              </div>
+              <textarea id="mongoryQueryInput" class="m-query-editor" rows="8" spellcheck="false"></textarea>
+              <div id="mongoryQueryError" class="m-query-error" role="alert"></div>
+              <div id="mongoryShareFeedback" class="m-share-feedback"></div>
+            </div>
+            <div>
+              <div class="mongory-subhead">
+                <strong>條件執行計畫</strong>
+              </div>
+              <pre id="mongoryExplainOutput" class="m-code-block m-explain-box"></pre>
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
 
     <div id="stretchBannerWrap"></div>
@@ -57,19 +101,26 @@
     </div>
   </main>
 
-  <!-- Ultimate Recipe Detail Modal (開水白菜) -->
+  <!-- Ultimate Recipe Detail Modal -->
   <div id="ultimateModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-dialog" id="ultimateModalBody"></div>
+  </div>
+
+  <!-- Mongory Trace Diagnostic Modal -->
+  <div id="traceModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog" id="traceModalBody"></div>
   </div>
 
   <footer id="menuFooter">
     廚藝技能樹與六階里程碑料理圖鑑 · 每道皆附實爬參考食譜連結。
   </footer>
 
+  <script src="./vendor/mongory.js"></script>
   <script src="./data/skills.js"></script>
   <script src="./data/dishes.js"></script>
   <script src="./data/finale.js"></script>
   <script src="./js/store.js"></script>
+  <script src="./js/mongory-helpers.js"></script>
   <script src="./js/common.js"></script>
   <script src="./js/menu.js"></script>
 </body>

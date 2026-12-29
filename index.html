@@ -102,16 +102,30 @@
 
       <div id="homeSkillSummary"></div>
     </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">廚藝稱號與成就</h2>
+          <p class="section-desc">依你的技能進度與完成料理自動解鎖各項稱號，展開卡片即可檢視逐項達標條件。</p>
+        </div>
+        <div id="achievementProgressPill" class="tier-count"></div>
+      </div>
+      <div id="achievementsGrid" class="achievements-grid"></div>
+    </section>
   </main>
 
   <footer>
     廚藝技能樹與六階里程碑料理圖鑑 · 進度自動保存在瀏覽器本地（localStorage）。
   </footer>
 
+  <script src="./vendor/mongory.js"></script>
   <script src="./data/skills.js"></script>
   <script src="./data/dishes.js"></script>
   <script src="./data/finale.js"></script>
+  <script src="./data/achievements.js"></script>
   <script src="./js/store.js"></script>
+  <script src="./js/mongory-helpers.js"></script>
   <script src="./js/common.js"></script>
   <script src="./js/home.js"></script>
 </body>

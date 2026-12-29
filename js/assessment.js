@@ -32,12 +32,61 @@
     }
   }
 
+  function buildMenuQueryUrl(query) {
+    if (!query) return "./menu.html";
+    return "./menu.html?q=" + encodeURIComponent(JSON.stringify(query));
+  }
+
+  function renderPracticeGuideBanner(planList) {
+    const el = document.getElementById("practiceGuideBanner");
+    if (!el || !planList) return;
+
+    const { LEVELS } = app;
+    const topPlans = planList.filter(p => p.practiceCount > 0 && p.curLv < 5).slice(0, 3);
+
+    if (topPlans.length === 0) {
+      el.innerHTML = "";
+      return;
+    }
+
+    el.innerHTML = `
+      <div class="practice-banner">
+        <div class="practice-banner-head">
+          <div>
+            <strong>以菜練功・解鎖下一階技能</strong>
+            <p>不知道怎麼把技能練上去？從下面挑幾道實戰料理反覆試做並穩定成功，自然就能解鎖對應的下一階技能：</p>
+          </div>
+        </div>
+        <div class="practice-cards">
+          ${topPlans.map(p => `
+            <a class="practice-card" href="${buildMenuQueryUrl(p.query)}" data-practice-skill="${p.skillId}">
+              <div class="practice-card-body">
+                <div class="practice-target">
+                  <span class="lv-pill lv-${p.nextLv}">解鎖 ${p.skillId}：${LEVELS[p.nextLv]}</span>
+                  ${p.focused ? `<span class="practice-focus-tag">單點突破</span>` : ""}
+                </div>
+                <div class="practice-dishes">
+                  嘗試並穩定完成 <strong>${p.sampleDishes.map(d => `「${d.name}」`).join("、")}</strong> 等 ${p.practiceCount} 道料理
+                </div>
+                <div class="practice-sub">
+                  ${p.completedPracticeCount > 0 ? `你已實戰完成其中 ${p.completedPracticeCount} 道 · ` : ""}目前${p.skillId}：${LEVELS[p.curLv]} → 目標：${LEVELS[p.nextLv]}
+                </div>
+              </div>
+              <span class="practice-go">去挑戰菜單 →</span>
+            </a>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderLevelPanel(skill, lv) {
-    const { LEVELS, store } = app;
+    const { LEVELS, store, mongoryHelpers } = app;
     const cur = store.state.skills[skill.id] || 0;
     const items = skill.checks[lv] || [];
-    const checkedCount = items.filter((_, i) => store.state.checks[`${skill.id}:${lv}:${i}`]).length;
-    const allChecked = items.length > 0 && checkedCount === items.length;
+    const promoEval = mongoryHelpers.evaluatePromotionChecks(skill, lv);
+    const checkedCount = promoEval.checkedCount;
+    const allChecked = promoEval.eligible;
     const reached = cur >= lv;
 
     return `
@@ -74,7 +123,7 @@
     `;
   }
 
-  function renderAssessmentList() {
+  function renderAssessmentList(planBySkill) {
     const { BRANCHES, SKILLS, LEVELS, store } = app;
     const container = document.getElementById("assessmentContainer");
 
@@ -94,6 +143,15 @@
               const panelsHtml = showAllLevels
                 ? [1, 2, 3, 4, 5].map(lv => renderLevelPanel(skill, lv)).join("")
                 : renderLevelPanel(skill, activeTab);
+              const plan = planBySkill && planBySkill[skill.id];
+              const practiceHtml = (plan && cur < 5 && plan.practiceCount > 0)
+                ? `<div class="practice-bar" data-practice-bar="${skill.id}">
+                     <span>
+                       實戰練功：嘗試並穩定完成 <strong>${plan.sampleDishes.map(d => d.name).join("、")}</strong>${plan.practiceCount > plan.sampleDishes.length ? ` 等 ${plan.practiceCount} 道菜` : ""}，即可解鎖 <strong>${skill.id}：${LEVELS[plan.nextLv]}</strong>${plan.completedPracticeCount > 0 ? `（已練過 ${plan.completedPracticeCount} 道）` : ""}
+                     </span>
+                     <a class="practice-link" href="${buildMenuQueryUrl(plan.query)}">看這 ${plan.practiceCount} 道練功菜 →</a>
+                   </div>`
+                : "";
 
               return `
                 <article class="skill-assess-card" data-skill-card="${skill.id}">
@@ -116,6 +174,7 @@
                       `).join("")}
                     </div>
                   </div>
+                  ${practiceHtml}
 
                   ${showAllLevels ? "" : `
                     <div class="criteria-tabs-bar">
@@ -162,12 +221,18 @@
     `;
   }
 
+  let cachedPlanMap = {};
+
   function renderAll() {
     app.common.renderTopNav("assessment");
     app.common.renderHeroStats("heroStats");
     renderRules();
+    const planList = app.mongoryHelpers.buildSkillPracticePlan();
+    cachedPlanMap = {};
+    planList.forEach(item => { cachedPlanMap[item.skillId] = item; });
+    renderPracticeGuideBanner(planList);
     renderToolbar();
-    renderAssessmentList();
+    renderAssessmentList(cachedPlanMap);
   }
 
   function bindEvents() {
@@ -193,15 +258,15 @@
         renderAll();
       } else if (action === "select-tab") {
         selectedLevelTab[target.dataset.skill] = Number(target.dataset.lv);
-        renderAssessmentList();
+        renderAssessmentList(cachedPlanMap);
       } else if (action === "filter-branch") {
         activeBranch = target.dataset.branch;
         renderToolbar();
-        renderAssessmentList();
+        renderAssessmentList(cachedPlanMap);
       } else if (action === "toggle-all-levels") {
         showAllLevels = !showAllLevels;
         renderToolbar();
-        renderAssessmentList();
+        renderAssessmentList(cachedPlanMap);
       } else if (action === "preset") {
         const lv = Number(target.dataset.lv);
         store.applyPreset(lv);
@@ -218,7 +283,7 @@
       const target = e.target;
       if (target.dataset && target.dataset.action === "toggle-check") {
         store.toggleCheckItem(target.dataset.key);
-        renderAssessmentList();
+        renderAssessmentList(cachedPlanMap);
       }
     });
   }

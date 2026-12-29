@@ -32,6 +32,46 @@
     if (menuBadge) {
       menuBadge.textContent = `可挑戰 ${unlockedCount} 道 · 升階挑戰 ${stretchCount} 道`;
     }
+
+    renderAchievements();
+  }
+
+  function renderAchievements() {
+    const grid = document.getElementById("achievementsGrid");
+    if (!grid || !app.mongoryHelpers) return;
+
+    const { escapeHtml, evaluateAchievements, renderTraceNodeHtml } = app.mongoryHelpers;
+    const { list } = evaluateAchievements();
+    const unlockedCount = list.filter(x => x.unlocked).length;
+
+    const pill = document.getElementById("achievementProgressPill");
+    if (pill) {
+      pill.textContent = `已解鎖 ${unlockedCount} / ${list.length} 項稱號`;
+    }
+
+    grid.innerHTML = list.map(({ achievement, unlocked, traceTree }) => `
+      <article class="ach-card ${unlocked ? "ach-unlocked" : ""}" data-ach-id="${achievement.id}">
+        <div class="ach-head">
+          <div class="ach-title-wrap">
+            <span class="ach-icon">${achievement.icon}</span>
+            <div>
+              <h3 class="ach-title">${achievement.title}</h3>
+              <p class="ach-desc">${achievement.desc}</p>
+            </div>
+          </div>
+          <span class="status-tag ${unlocked ? "status-ready" : "status-locked"}">
+            ${unlocked ? "✓ 已解鎖" : "未解鎖"}
+          </span>
+        </div>
+        <details class="ach-trace-details">
+          <summary>查看解鎖條件與達標進度</summary>
+          <pre class="m-code-block">${escapeHtml(JSON.stringify(achievement.rule, null, 2))}</pre>
+          <div class="m-trace-wrap">
+            ${renderTraceNodeHtml(traceTree, 0)}
+          </div>
+        </details>
+      </article>
+    `).join("");
   }
 
   document.addEventListener("DOMContentLoaded", renderHome);

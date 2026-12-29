@@ -1002,3 +1002,523 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Multi-Tag Mode & Exclude Lazy Controls */
+.tag-filter-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tag-mode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag-mode-hint {
+  font-size: 12px;
+  color: var(--ink-light);
+  font-weight: 600;
+}
+
+.chip-sm {
+  font-size: 11.5px;
+  padding: 4px 10px;
+}
+
+.chip-exclude.active {
+  background: #8c3d23;
+  border-color: #8c3d23;
+  color: #fff;
+}
+
+.btn-trace {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-color: #c7b8a1;
+  color: #6b5335;
+  background: #faf5ec;
+}
+
+.btn-trace:hover {
+  background: #f1e6d4;
+}
+
+/* Mongory Query & Explain Panel */
+.mongory-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.mongory-panel-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  list-style: none;
+}
+
+.mongory-panel-summary::-webkit-details-marker {
+  display: none;
+}
+
+.m-mode-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #efeae0;
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+
+.m-mode-badge.is-custom {
+  background: #fdf0e1;
+  color: #9e4a18;
+  border-color: #e4b483;
+}
+
+.mongory-panel-body {
+  margin-top: 12px;
+}
+
+.mongory-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mongory-preset-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mongory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.mongory-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.mongory-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.m-query-editor {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fcfaf6;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.m-query-error {
+  display: none;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #a62b2b;
+  background: #fdf0f0;
+  border: 1px solid #ecc4c4;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.m-code-block {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #f6f2ea;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.m-explain-box {
+  min-height: 140px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* Mongory Trace Tree Visualization */
+.trace-section + .trace-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+
+.trace-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.trace-section-head h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.m-trace-wrap {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #fcfaf6;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.m-trace-node {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.m-trace-children {
+  margin-left: 14px;
+  padding-left: 10px;
+  border-left: 1.5px solid #e2d9cb;
+}
+
+.m-trace-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.m-trace-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+}
+
+.m-badge-pass { background: #e3f4e8; color: #1f6b3a; border: 1px solid #b8e0c4; }
+.m-badge-fail { background: #fce8e6; color: #a82b24; border: 1px solid #efb9b4; }
+.m-badge-skip { background: #f0ece4; color: #7a7062; border: 1px solid #d9d1c3; }
+
+.m-trace-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.m-trace-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  word-break: break-all;
+}
+
+/* Achievements Grid on Home Page */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.ach-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ach-card.ach-unlocked {
+  border-color: #9ec9ab;
+  background: linear-gradient(180deg, #f6fcf8 0%, #ffffff 100%);
+}
+
+.ach-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ach-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ach-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  flex-shrink: 0;
+  background: #f2ece1;
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.ach-card.ach-unlocked .ach-icon {
+  background: #216e3f;
+  color: #fff;
+  border-color: #216e3f;
+}
+
+.ach-title {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.ach-desc {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.ach-trace-details summary {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7c5827;
+  cursor: pointer;
+}
+
+.ach-trace-details[open] summary {
+  margin-bottom: 8px;
+}
+
+/* Assessment: Dish-First Practice Guide (料理 -> 技能升級) */
+.practice-banner {
+  background: linear-gradient(135deg, #fff8ed 0%, #fdf3e3 100%);
+  border: 1px solid #e7c496;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.practice-banner-head p {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.practice-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.practice-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #e7d1b2;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.14s, border-color 0.14s;
+}
+
+.practice-card:hover {
+  transform: translateY(-1px);
+  border-color: #c9863a;
+}
+
+.practice-card-body {
+  flex: 1;
+  min-width: 180px;
+}
+
+.practice-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.practice-focus-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9e4a18;
+  background: #fdf0e1;
+  border: 1px solid #e4b483;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.practice-dishes {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.practice-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.practice-go {
+  font-size: 12px;
+  font-weight: 700;
+  color: #9e4a18;
+  white-space: nowrap;
+}
+
+.practice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5c4524;
+  background: #fcf6ec;
+  border: 1px solid #ead8bc;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.practice-link {
+  font-weight: 700;
+  color: #9e4a18;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.practice-link:hover {
+  text-decoration: underline;
+}
+
+/* Menu: Saved Views & Share Feedback */
+.saved-views-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.saved-view-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.saved-view-input {
+  flex: 1;
+  min-width: 160px;
+  max-width: 280px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+}
+
+.saved-view-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: #faf6ef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.saved-view-pill.active {
+  border-color: #9e4a18;
+  background: #fdf0e1;
+}
+
+.saved-view-load {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.saved-view-del {
+  border: none;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.saved-view-del:hover {
+  background: #f3dfd8;
+  color: #a62b2b;
+}
+
+.m-share-feedback {
+  display: none;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #1f6b3a;
+  background: #eef8f1;
+  border: 1px solid #b8e0c4;
+  border-radius: 8px;
+  padding: 6px 10px;
+  word-break: break-all;
+}

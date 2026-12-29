@@ -25,19 +25,24 @@
       "evalInfo.isStretch": true,
       "evalInfo.totalGap": { $lte: 2 },
       "dish.tags": "快手熱炒"
+    },
+    "beginner-safe": {
+      unfamiliarTermCount: 0,
+      "dish.tier": { $lte: 2 }
     }
   };
 
   const filters = {
-    status: "all",       // all | unlocked | stretch | locked | completed
-    stretchRange: "all", // all | mild (1..3) | step (4..7)
+    status: "all",              // all | unlocked | stretch | locked | completed
+    stretchRange: "all",        // all | mild (1..3) | step (4..7)
     tier: "all",
     skill: "all",
-    tags: [],            // multi-select tags
-    tagMode: "and",      // and (交集) | or (聯集)
-    excludeLazy: false,  // hide lazy/simplified variants
+    tags: [],                   // multi-select tags
+    tagMode: "and",             // and (交集) | or (聯集)
+    excludeLazy: false,         // hide lazy/simplified variants
+    hideUnfamiliarTerms: false, // only show dishes with 0 terms above current skill levels
     search: "",
-    customQuery: null,   // user-supplied Mongory JSON query object (overrides UI filters when active)
+    customQuery: null,          // user-supplied JSON query object (overrides UI filters when active)
     customQueryText: ""
   };
 
@@ -70,6 +75,9 @@
         return {
           dish,
           evalInfo: store.evaluateDish(dish.reqs),
+          glossaryInfo: app.glossary
+            ? app.glossary.analyzeDishGlossary(dish, store.state.skills)
+            : { terms: [], unfamiliarTerms: [], termCount: 0, unfamiliarCount: 0, maxLevel: 0 },
           completed: !!store.state.completed[dish.id],
           searchHay: (dish.name + extra + " " + dish.analysis + " " + Object.keys(dish.reqs).join(" ")).toLowerCase()
         };
@@ -101,6 +109,9 @@
     }
     if (filters.excludeLazy) {
       clauses.push({ "dish.isLazy": { $ne: true } });
+    }
+    if (filters.hideUnfamiliarTerms) {
+      clauses.push({ unfamiliarTermCount: 0 });
     }
 
     if (filters.status === "unlocked") {
@@ -254,7 +265,7 @@
         data-action="filter" data-key="skill" data-val="${opt.id}">${opt.label}</button>
     `).join("");
 
-    // Multi-tag mode & exclude-lazy controls
+    // Multi-tag mode, exclude-lazy & beginner-safe glossary controls
     const tagModeWrap = document.getElementById("tagModeControls");
     if (tagModeWrap) {
       tagModeWrap.innerHTML = `
@@ -268,6 +279,10 @@
         <button type="button"
           class="chip chip-sm chip-exclude ${filters.excludeLazy ? "active" : ""}"
           data-action="toggle-exclude-lazy">${filters.excludeLazy ? "✓ 已隱藏懶人版" : "隱藏懶人版"}</button>
+        <button type="button"
+          class="chip chip-sm chip-beginner ${filters.hideUnfamiliarTerms ? "active" : ""}"
+          data-action="toggle-beginner-safe"
+          title="僅顯示所有出現術語皆符合你目前技能等級的料理">${filters.hideUnfamiliarTerms ? "✓ 僅看零陌生術語" : "只看零陌生術語"}</button>
       `;
     }
 
@@ -353,7 +368,7 @@
     `;
   }
 
-  function renderDishCard(dish, evalInfo) {
+  function renderDishCard(dish, evalInfo, glossaryInfo) {
     const { LEVELS, store } = app;
     const done = !!store.state.completed[dish.id];
     const isUltimate = dish.tier === 6;
@@ -366,6 +381,22 @@
     } else {
       statusBadgeHtml = `<span class="status-tag status-locked">待修煉・差 +${evalInfo.totalGap} 階</span>`;
     }
+
+    const unfamiliarTerms = (glossaryInfo && glossaryInfo.unfamiliarTerms) || [];
+    const glossaryAlertHtml = unfamiliarTerms.length > 0
+      ? `
+        <div class="dish-glossary-alert" data-unfamiliar-count="${unfamiliarTerms.length}">
+          <span class="glossary-alert-label">⚠ 含 ${unfamiliarTerms.length} 個超階術語（點擊先懂再做）：</span>
+          <span class="glossary-alert-terms">
+            ${unfamiliarTerms.map(t => `
+              <button type="button" class="glossary-term is-unfamiliar glossary-chip-sm" data-glossary-term="${t.term}">
+                ${t.term}<em>${t.skill}·${LEVELS[t.level] || `Lv.${t.level}`}</em>
+              </button>
+            `).join("")}
+          </span>
+        </div>
+      `
+      : "";
 
     return `
       <article class="dish-card ${isUltimate ? "tier-ultimate" : ""} ${evalInfo.unlocked ? "unlocked" : ""} ${evalInfo.isStretch ? "stretch-card" : ""} ${done ? "completed" : ""}">
@@ -392,7 +423,8 @@
               </button>
             </div>
           </div>
-          <p class="dish-analysis">${dish.analysis}</p>
+          <p class="dish-analysis">${app.glossary ? app.glossary.annotateText(dish.analysis) : dish.analysis}</p>
+          ${glossaryAlertHtml}
           <div class="tag-row">
             <div class="dish-tags">
               ${(dish.tags || []).map(tag => `
@@ -510,7 +542,7 @@
             <div class="tier-count">顯示 ${visibleItems.length} / ${totalMatches} 道推薦</div>
           </div>
           <div class="dish-grid">
-            ${visibleItems.map(({ dish, evalInfo }) => renderDishCard(dish, evalInfo)).join("")}
+            ${visibleItems.map(({ dish, evalInfo, glossaryInfo }) => renderDishCard(dish, evalInfo, glossaryInfo)).join("")}
           </div>
         </div>
         ${paginationHtml}
@@ -545,7 +577,7 @@
             <div class="tier-count">${countText}</div>
           </div>
           <div class="dish-grid">
-            ${list.map(({ dish, evalInfo }) => renderDishCard(dish, evalInfo)).join("")}
+            ${list.map(({ dish, evalInfo, glossaryInfo }) => renderDishCard(dish, evalInfo, glossaryInfo)).join("")}
           </div>
         </div>
       `;
@@ -675,7 +707,7 @@
             <div class="stage-num">${st.num}</div>
             <h4>${st.title}</h4>
             <ul>
-              ${st.points.map(p => `<li>${p}</li>`).join("")}
+              ${st.points.map(p => `<li>${app.glossary ? app.glossary.annotateText(p) : p}</li>`).join("")}
             </ul>
           </div>
         `).join("")}
@@ -709,7 +741,7 @@
                   <td><strong>${row.skill}</strong></td>
                   <td>${badge}</td>
                   <td>${statusHtml}</td>
-                  <td style="color:var(--ink-muted);">${row.desc}</td>
+                  <td style="color:var(--ink-muted);">${app.glossary ? app.glossary.annotateText(row.desc) : row.desc}</td>
                 </tr>
               `;
             }).join("")}
@@ -834,6 +866,12 @@
         if (filters.excludeLazy) {
           filters.tags = filters.tags.filter(t => t !== "懶人簡化");
         }
+        visibleLimit = PAGE_SIZE;
+        renderFilterChips();
+        renderMilestones();
+      } else if (action === "toggle-beginner-safe") {
+        clearCustomMode();
+        filters.hideUnfamiliarTerms = !filters.hideUnfamiliarTerms;
         visibleLimit = PAGE_SIZE;
         renderFilterChips();
         renderMilestones();

@@ -89,6 +89,21 @@
     const allChecked = promoEval.eligible;
     const reached = cur >= lv;
 
+    const levelTerms = app.glossary ? app.glossary.getTermsBySkillLevel(skill.id, lv) : [];
+    const termsHtml = levelTerms.length
+      ? `
+        <div class="criteria-terms-row" data-level-terms="${skill.id}:${lv}">
+          <span class="criteria-terms-label">本階應懂關鍵術語（點擊看白話解釋）：</span>
+          <div class="criteria-terms-chips">
+            ${levelTerms.map(entry => {
+              const cls = reached ? "glossary-term glossary-chip is-met" : "glossary-term glossary-chip is-unfamiliar";
+              return `<button type="button" class="${cls}" data-glossary-term="${entry.term}">${entry.term}</button>`;
+            }).join("")}
+          </div>
+        </div>
+      `
+      : "";
+
     return `
       <div class="criteria-panel" data-panel-lv="${lv}">
         <div class="criteria-panel-head">
@@ -106,7 +121,8 @@
                  ${allChecked ? `符合資格・晉升${LEVELS[lv]}` : `設為${LEVELS[lv]}`}
                </button>`}
         </div>
-        <div class="criteria-def"><strong>能力定義：</strong>${skill.levels[lv - 1]}</div>
+        <div class="criteria-def"><strong>能力定義：</strong>${app.glossary ? app.glossary.annotateText(skill.levels[lv - 1]) : skill.levels[lv - 1]}</div>
+        ${termsHtml}
         <div>
           ${items.map((text, idx) => {
             const key = `${skill.id}:${lv}:${idx}`;
@@ -114,7 +130,7 @@
             return `
               <label class="promo-check-item">
                 <input type="checkbox" data-action="toggle-check" data-key="${key}" ${checked ? "checked" : ""} />
-                <span>${text}</span>
+                <span>${app.glossary ? app.glossary.annotateText(text) : text}</span>
               </label>
             `;
           }).join("")}

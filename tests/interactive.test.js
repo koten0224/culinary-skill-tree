@@ -18,10 +18,10 @@ function loadPlaywright() {
 function loadDatasetMetrics(rootDir) {
   const ctx = { window: {} };
   vm.createContext(ctx);
-  for (const rel of ["data/skills.js", "data/dishes.js", "data/finale.js", "data/achievements.js"]) {
+  for (const rel of ["data/skills.js", "data/dishes.js", "data/finale.js", "data/achievements.js", "data/glossary.js"]) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, rel), "utf8"), ctx);
   }
-  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES, ACHIEVEMENTS } = ctx.window.CulinaryApp;
+  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES, ACHIEVEMENTS, GLOSSARY } = ctx.window.CulinaryApp;
   const allDishes = [...DISHES, ...ULTIMATE_DISHES];
   const maxSkillSum = SKILLS.length * 5;
   const lv0StretchCount = allDishes.filter(d => Object.values(d.reqs).every(v => v <= 1)).length;
@@ -70,6 +70,8 @@ function loadDatasetMetrics(rootDir) {
 
   return {
     allDishes,
+    skillIds: SKILLS.map(s => s.id),
+    glossary: GLOSSARY,
     skillCount: SKILLS.length,
     maxSkillSum,
     totalDishes: allDishes.length,
@@ -140,6 +142,16 @@ async function runTests() {
         const bad = metrics.allDishes.filter(d => m.match(d));
         assert.strictEqual(bad.length, 0, `Anomaly rule "${id}" matched ${bad.length} dishes (e.g. ${bad[0]?.id})`);
       }
+
+      // Glossary schema check: every term must bind to a canonical skill + integer level 1..5, covering all 10 skills
+      assert(Array.isArray(metrics.glossary) && metrics.glossary.length >= 50, "Expected >=50 glossary entries");
+      const coveredSkills = new Set();
+      for (const g of metrics.glossary) {
+        assert(metrics.skillIds.includes(g.skill), `Invalid glossary skill on "${g.term}": ${g.skill}`);
+        assert(Number.isInteger(g.level) && g.level >= 1 && g.level <= 5, `Invalid glossary level on "${g.term}": ${g.level}`);
+        coveredSkills.add(g.skill);
+      }
+      assert.strictEqual(coveredSkills.size, metrics.skillIds.length, "Glossary should cover all 10 skills");
     });
 
     await page.goto(homeUrl, { waitUntil: "networkidle" });
@@ -173,6 +185,28 @@ async function runTests() {
       assert.strictEqual(await page.locator(".promo-trace-details").count(), 0, "Assessment page should not show trace tree UI");
       assert((await page.locator(".practice-card").count()) >= 1, "Expected dish-first practice guide cards at Lv.0");
       assert((await getNormalizedText(page.locator("#practiceGuideBanner"))).includes("嘗試並穩定完成"));
+
+      // Verify level-bound glossary chips appear on assessment panels (e.g. 備料 Lv.1)
+      const prepTerms = page.locator('[data-skill-card="備料"] [data-level-terms="備料:1"] .glossary-chip');
+      assert((await prepTerms.count()) >= 3, "Expected >=3 Lv.1 glossary chips under 備料");
+      await prepTerms.first().click();
+      const prepPopText = await getNormalizedText(page.locator("#glossaryPopover.open"));
+      assert(prepPopText.includes("歸屬技能：備料・入門"), `Expected skill binding in popover: ${prepPopText}`);
+      assert(prepPopText.includes("高於目前"), `Expected above-level status at Lv.0: ${prepPopText}`);
+      await page.keyboard.press("Escape");
+      assert.strictEqual(await page.locator("#glossaryPopover.open").count(), 0);
+
+      // Verify glossary term inside assessment checklist opens popover WITHOUT toggling checkbox
+      const firstGlossaryInCheck = page.locator(".promo-check-item .glossary-term").first();
+      if ((await firstGlossaryInCheck.count()) > 0) {
+        const parentCheck = firstGlossaryInCheck.locator("xpath=ancestor::label//input[@type='checkbox']");
+        const beforeChecked = await parentCheck.isChecked();
+        await firstGlossaryInCheck.click();
+        assert(await page.locator("#glossaryPopover.open").count() === 1, "Expected glossary popover to open on click");
+        assert.strictEqual(await parentCheck.isChecked(), beforeChecked, "Clicking glossary term should not toggle checkbox");
+        await page.keyboard.press("Escape");
+        assert.strictEqual(await page.locator("#glossaryPopover.open").count(), 0);
+      }
 
       const knifeCard = page.locator('[data-skill-card="刀工"]');
       await knifeCard.locator('[data-action="set-skill"][data-lv="1"]').click();
@@ -230,7 +264,26 @@ async function runTests() {
       await page.locator('[data-action="toggle-exclude-lazy"]').click();
       assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
 
-      // Debounced keyword search
+      // Test beginner-safe filter ("只看零陌生術語" -> unfamiliarTermCount === 0)
+      await page.locator('[data-action="toggle-beginner-safe"]').click();
+      const beginnerSafeTotal = Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches"));
+      assert(beginnerSafeTotal > 0 && beginnerSafeTotal < metrics.totalDishes, `Unexpected beginner-safe count: ${beginnerSafeTotal}`);
+      assert.strictEqual(await page.locator(".dish-card .dish-glossary-alert").count(), 0, "Beginner-safe view must contain 0 unfamiliar term alerts");
+      await page.locator('[data-action="toggle-beginner-safe"]').click();
+      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
+
+      // Debounced keyword search + Culinary Glossary tooltip & unfamiliar alert check ("蜜地瓜" -> "蜜漬" 調味·初級)
+      await page.locator("#searchInput").fill("蜜地瓜");
+      await page.waitForTimeout(260);
+      const miZiAlert = page.locator('.dish-glossary-alert .glossary-term[data-glossary-term="蜜漬"]').first();
+      assert.strictEqual(await miZiAlert.count(), 1, "Expected '蜜漬' unfamiliar alert chip on 古早味蜜地瓜 at Lv.1");
+      await miZiAlert.click();
+      const popText = await getNormalizedText(page.locator("#glossaryPopover.open"));
+      assert(popText.includes("蜜漬") && popText.includes("糖漿"), `Unexpected glossary popover text: ${popText}`);
+      assert(popText.includes("歸屬技能：調味・初級") && popText.includes("高於目前"), `Expected skill & gap info in popover: ${popText}`);
+      await page.keyboard.press("Escape");
+      assert.strictEqual(await page.locator("#glossaryPopover.open").count(), 0);
+
       await page.locator("#searchInput").fill(metrics.searchQuery);
       await page.waitForTimeout(260);
       assert.strictEqual(await page.locator(".dish-card").count(), Math.min(PAGE_SIZE, metrics.searchMatchCount));
@@ -363,12 +416,16 @@ async function runTests() {
       assert(await page.locator('.ach-card[data-ach-id="grand-banquet"].ach-unlocked').count() === 1);
     });
 
-    // 7. Mobile responsive check across all 3 pages
-    await test("7. 三個頁面於行動版視窗（390x844）皆無水平溢位破版", async () => {
+    // 7. Mobile responsive check across all 3 pages (including open glossary popover)
+    await test("7. 三個頁面於行動版視窗（390x844）皆無水平溢位破版（含術語提示框開啟）", async () => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const file of ["index.html", "assessment.html", "menu.html"]) {
         await page.goto(pathToFileURL(path.join(rootDir, file)).href, { waitUntil: "networkidle" });
         await page.waitForTimeout(120);
+        if (file === "menu.html") {
+          const term = page.locator(".dish-analysis .glossary-term").first();
+          if ((await term.count()) > 0) await term.click();
+        }
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth
         );

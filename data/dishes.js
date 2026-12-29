@@ -9642,6 +9642,5615 @@
     "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26875408"
   },
   {
+    "id": "d1-262",
+    "tier": 1,
+    "num": 463,
+    "name": "蟹肉豆腐煲",
+    "analysis": "蒜末爆香後放入豆腐與解凍盒裝蟹肉、玉米筍加水及鰹魚粉中火煮滾，淋入蛋液並以玉米粉水勾芡大火煮勻，撒上蔥花即可上桌。",
+    "reqs": {
+      "煎炒": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "蟹肉豆腐煲 by Subi",
+    "recipeUrl": "https://icook.tw/recipes/447300"
+  },
+  {
+    "id": "lazy-269",
+    "tier": 1,
+    "num": 464,
+    "name": "花膠雞湯翅米線（即食罐頭懶人版）",
+    "isLazy": true,
+    "analysis": "以濃湯寶兌水煮滾並加入即食罐頭花膠連同鮑魚汁與即食素翅加熱，燙熟米線後直接鋪上現成切雞與熱花膠淋湯即成。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "花膠雞湯翅米線 by Just7son",
+    "recipeUrl": "https://icook.tw/recipes/435920"
+  },
+  {
+    "id": "lazy-271",
+    "tier": 1,
+    "num": 465,
+    "name": "人蔘雞湯麵線（湯包懶人版）",
+    "isLazy": true,
+    "analysis": "以市售花旗參雞湯包兌水煮滾，放入雞腿小火煮 30 分鐘至無血水，再依序下香菇紅蘿蔔、雞蛋與娃娃菜、麵線煮熟即可上桌。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "人蔘雞湯 by isavia",
+    "recipeUrl": "https://icook.tw/recipes/493413"
+  },
+  {
+    "id": "lazy-272",
+    "tier": 1,
+    "num": 466,
+    "name": "海陸小籠湯包（冷凍湯包懶人版）",
+    "isLazy": true,
+    "analysis": "將市售冷凍灌湯小籠包免退冰直接以電鍋蒸熟，等待期間以平底鍋快煎櫛瓜並同鍋燜熟娃娃菜搭配罐頭鯖魚碎，再調薑蒜醬油醋沾醬擺盤即成。",
+    "reqs": {
+      "煎炒": 1,
+      "蒸燉": 1
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "海陸小籠湯包 by 熟能生巧小廚娘",
+    "recipeUrl": "https://icook.tw/recipes/459417"
+  },
+  {
+    "id": "d1-263",
+    "tier": 1,
+    "num": 467,
+    "name": "義式潘納托尼白蘭地法式吐司",
+    "analysis": "以白蘭地與奶油溫熱綜合果乾成微稠淋醬，將潘納托尼麵包厚片快速沾裹香料白蘭地蛋奶液避免散裂，改以中小火慢煎至兩面金黃熟透，佐法式酸奶油與果乾享用。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Panettone French toast",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/panettone-french-toast"
+  },
+  {
+    "id": "lazy-273",
+    "tier": 1,
+    "num": 468,
+    "name": "布列塔尼焦糖奶油酥（市售可頌麵糰簡化版）",
+    "isLazy": true,
+    "analysis": "直接以市售罐裝可頌麵糰省去發酵與低溫折疊開酥工序，於檯面撒細砂糖擀開切方塊、收角塞入塗油馬芬模，烘烤三十分鐘至膨起焦糖化後趁熱脫模防黏。",
+    "reqs": {
+      "火候": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Cheat's kouign-amann",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/cheats-kouign-amann"
+  },
+  {
+    "id": "d1-264",
+    "tier": 1,
+    "num": 469,
+    "name": "南瓜藜麥鮭魚粥",
+    "analysis": "先將鮭魚煎至金黃出油撈起，以餘油煸香薑蔥備用；另鍋滾水依序下白米、南瓜與藜麥煮熟成粥，最後回鍋鮭魚與辛香料並以少許鹽提鮮。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "南瓜藜麥鮭魚粥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16446776"
+  },
+  {
+    "id": "lazy-275",
+    "tier": 1,
+    "num": 470,
+    "name": "豆漿吐司布丁（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "雞蛋、無糖豆漿與二砂打勻過篩去蛋筋後浸泡切塊吐司邊，拌入玉米粒與堅果裝模，以氣炸鍋160至180度定時烘烤15至20分鐘至內部凝固，取代烤箱烘烤。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "豆漿吐司布丁",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26762167"
+  },
+  {
+    "id": "d1-265",
+    "tier": 1,
+    "num": 471,
+    "name": "鮭魚豆腐味噌湯",
+    "analysis": "將輪切鮭魚、嫩豆腐塊、洋蔥絲、薑絲與蔥白入鍋煮滾，味噌先於湯匙上以湯水兌開融入鍋中並以味醂提味，煮至鮭魚熟透後撒蔥花即可。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鮭魚豆腐味噌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16434611"
+  },
+  {
+    "id": "d1-266",
+    "tier": 1,
+    "num": 472,
+    "name": "煙燻鮭魚炒蛋貝果",
+    "analysis": "雞蛋加鹽打散入平底鍋炒成嫩炒蛋盛出，貝果剖半乾煎至表面微焦後抹上含鹽奶油，夾入煙燻鮭魚片與炒蛋即可完成輕食早午餐。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "煙燻鮭魚蛋貝果🥯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16415947"
+  },
+  {
+    "id": "d1-267",
+    "tier": 1,
+    "num": 473,
+    "name": "干貝香菇燒賣",
+    "analysis": "鮮香菇去蒂並將洋蔥切末、罐頭干貝瀝乾，與豬絞肉、薑泥、太白粉及醬油麻油拌勻成餡，分等分填塞入香菇褶內，放入蒸籠或電鍋蒸約10分鐘至熟並佐黃芥末食用。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "香菇燒賣",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/9909659"
+  },
+  {
+    "id": "d1-268",
+    "tier": 1,
+    "num": 474,
+    "name": "肉鬆起司蛋吐司",
+    "analysis": "平底鍋中小火攤開蛋液並放上兩片吐司沾黏定型，待蛋熟整面翻轉後鋪上肉鬆與起司片對折，續煎至吐司雙面焦黃酥香即可。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "肉鬆起司蛋吐司",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26818821"
+  },
+  {
+    "id": "lazy-276",
+    "tier": 1,
+    "num": 475,
+    "name": "香蕉烤蛋奶（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將雞蛋、牛奶與白砂糖打勻過篩以維持滑嫩質地，淋於剝皮香蕉上並以氣炸鍋165度定時烘烤18分鐘，免預熱烤箱即可完成香甜烤蛋奶布丁。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸鍋-香蕉烤蛋奶",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24812818"
+  },
+  {
+    "id": "lazy-277",
+    "tier": 1,
+    "num": 476,
+    "name": "香菇豬肉燒賣（水餃皮水波爐版）",
+    "isLazy": true,
+    "analysis": "洋蔥切碎微波軟化後與泡軟香菇末、豬絞肉及鹽、醬油、胡椒粉拌勻成餡，直接以市售水餃皮包裹定型，再放入水波爐自動蒸煮15分鐘，省去擀皮與顧火蒸炊。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "燒賣",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/10729484"
+  },
+  {
+    "id": "d1-269",
+    "tier": 1,
+    "num": 477,
+    "name": "鮮蝦嫩蛋可頌三明治",
+    "analysis": "雞蛋加水打散以奶油小火煎成滑嫩蛋皮，另將蝦仁煎熟撒黑胡椒調味；市售可頌短時覆熱至酥脆後剖開，依序夾入小黃瓜片、嫩蛋與鮮蝦組合即可。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鮮蝦嫩蛋可頌",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26830612"
+  },
+  {
+    "id": "d1-270",
+    "tier": 1,
+    "num": 478,
+    "name": "家常日式咖哩雞",
+    "analysis": "先將雞肉入鍋炒香並推至鍋邊續炒洋蔥碎，再加入切塊馬鈴薯、紅蘿蔔、切碎咖哩塊與清水煮滾，轉中小火加蓋燉煮25至30分鐘並適時攪拌防黏鍋至鬆軟入味。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "日式咖喱雞",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25869293"
+  },
+  {
+    "id": "lazy-278",
+    "tier": 1,
+    "num": 479,
+    "name": "南乳芋頭排骨（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "排骨洗淨後以南乳、蒜頭、醬油、糖與米酒隔夜醃漬入味，拌入切塊芋頭直接移入電鍋，外鍋加兩杯水蒸至鬆軟跳起，免開火油炸芋頭與顧火燜煮。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "南乳芋頭排骨（免開火電鍋料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24782230"
+  },
+  {
+    "id": "lazy-279",
+    "tier": 1,
+    "num": 480,
+    "name": "章魚炸蝦吐司（氣炸半成品懶人版）",
+    "isLazy": true,
+    "analysis": "將市售冷凍炸蝦噴油入氣炸鍋 200°C 翻面加熱，吐司擀平剪出章魚造型抹奶油後夾入炸蝦以牙籤固定回烤，最後以起士海苔點綴並淋現成醬汁。",
+    "reqs": {
+      "炸烤": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "好可愛「章魚抱抱炸蝦吐司」酥脆好吃 ♪",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26898658"
+  },
+  {
+    "id": "lazy-280",
+    "tier": 1,
+    "num": 481,
+    "name": "烤紅豆鍋貼（市售皮餡懶人版）",
+    "isLazy": true,
+    "analysis": "以現成鍋貼皮包入市售蜜紅豆並對折拉壓邊緣封口，排放於烤盤淋少許蔬菜油，入 177°C 旋風烤箱烘烤約 15 分鐘至表皮金黃酥脆。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "烤紅豆鍋貼",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/5050587"
+  },
+  {
+    "id": "lazy-281",
+    "tier": 1,
+    "num": 482,
+    "name": "薑汁豬肋排（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "豬肋排洗去血水後以白胡椒與市售薑汁燒肉醬抓醃冷藏一小時，平鋪於雙層鋁箔烤皿以氣炸鍋 180°C 烤 15 分鐘，每五分鐘翻面刷醬至骨肉微縮熟透。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "炸烤": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸薑汁排骨",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24693132"
+  },
+  {
+    "id": "d1-271",
+    "tier": 1,
+    "num": 483,
+    "name": "孜然烤絲瓜雞翅",
+    "analysis": "雞翅以水果燒肉醬、孜然粉、唐辛子與鹽抓醃 30 分鐘，鋪於去皮切塊的絲瓜上方，以烤箱上下火 230°C 烘烤 30 分鐘並中途翻面一次至上色熟透。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "烤絲瓜雞翅",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24101561"
+  },
+  {
+    "id": "lazy-282",
+    "tier": 1,
+    "num": 484,
+    "name": "魚肉迷你蛋包飯（萬用鍋懶人版）",
+    "isLazy": true,
+    "analysis": "以萬用鍋香酥蝦模式爆香蒜片並翻炒魚片、即食白飯與番茄醬，再以焗烤模式煎出兩片蛋皮，最後藉由保鮮膜包覆蛋皮與炒飯扭緊靜置定型。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "虎斑魚迷你蛋包飯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16415651"
+  },
+  {
+    "id": "lazy-283",
+    "tier": 1,
+    "num": 485,
+    "name": "鹽烤鮭魚（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "鮭魚片雙面抹少許鹽靜置五分鐘，放入氣炸鍋以 180°C 翻面烤熟，最後撒上黑胡椒並調至 200°C 續炸兩分鐘增色提香。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸鍋烤鮭魚",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15638473"
+  },
+  {
+    "id": "lazy-284",
+    "tier": 1,
+    "num": 486,
+    "name": "巴斯克乳酪蛋糕（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "室溫軟化奶油乳酪拌至無顆粒後依序加入砂糖、雞蛋、鮮奶油與低筋麵粉拌勻過篩入模，以氣炸鍋 170°C 烘烤 15 分鐘放涼並冷藏四小時定型。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "巴斯克蛋糕（氣炸鍋版）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26447259"
+  },
+  {
+    "id": "d1-272",
+    "tier": 1,
+    "num": 487,
+    "name": "香酥紅豆年糕",
+    "analysis": "將紅豆年糕切塊，沾裹以蛋餅粉、全蛋與冷水調成的濃稠麵糊，入平底鍋控火半煎炸至表面金黃酥脆且內裡軟糯。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "家常年菜-香酥紅豆年糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16759162"
+  },
+  {
+    "id": "lazy-285",
+    "tier": 1,
+    "num": 488,
+    "name": "綠咖哩雞（調理醬簡化版）",
+    "isLazy": true,
+    "analysis": "將雞肉煎炒變色後加入薑片、紅蘿蔔與洋蔥炒香，加水加蓋燉煮二十分鐘，最後直接拌入鴻禧菇、市售瓶裝綠咖哩醬與九層塔略煮即成。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "綠咖喱雞",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25877742"
+  },
+  {
+    "id": "d1-273",
+    "tier": 1,
+    "num": 489,
+    "name": "清蒸虱目魚皮捲紅棗",
+    "analysis": "將洗淨的虱目魚皮包入紅棗捲起並淋上少許醬油，放入電鍋以外鍋半杯水蒸至開關跳起即成。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清蒸虱目魚皮裹紅棗 by 小蕊媽媽",
+    "recipeUrl": "https://icook.tw/recipes/482288"
+  },
+  {
+    "id": "lazy-286",
+    "tier": 1,
+    "num": 490,
+    "name": "香蒜醬油炸雞翅（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "雞翅擦乾後直接以市售香蒜醬油炸粉調水抓醃冷藏，免油炸改用氣炸鍋先以180°C氣炸八分鐘，再翻面調升至200°C搶酥五分鐘。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "炸烤": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "香蒜醬油炸雞翅（氣炸鍋）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16996902"
+  },
+  {
+    "id": "lazy-287",
+    "tier": 1,
+    "num": 491,
+    "name": "小魚奶油餅乾（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將軟化奶油分次拌入糖粉、全蛋與低筋麵粉切拌成糰，裝袋擀平冷藏半小時後壓出小魚造型，免烤箱直接以氣炸鍋170°C烘烤二十分鐘。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "小魚餅乾 （氣炸鍋）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15821808"
+  },
+  {
+    "id": "d1-274",
+    "tier": 1,
+    "num": 492,
+    "name": "香煎紅豆乳酪饅頭",
+    "analysis": "將蜜紅豆與奶油乳酪拌勻成濃郁抹醬，夾入剖開的饅頭中，再入平底鍋以少許油微煎至表面金黃上色。",
+    "reqs": {
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "紅豆乳酪抹醬饅頭",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16260657"
+  },
+  {
+    "id": "d1-275",
+    "tier": 1,
+    "num": 493,
+    "name": "豆漿蒸蛋",
+    "analysis": "將雞蛋與無糖豆漿加鹽打勻並過篩兩次，入電鍋留縫蒸熟後淋上鰹魚醬油，撒柴魚片與蔥花即可。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "豆漿蒸蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24880478"
+  },
+  {
+    "id": "d1-276",
+    "tier": 1,
+    "num": 494,
+    "name": "海苔杏仁脆片",
+    "analysis": "以蜂蜜、醬油、糖與蠔油調勻醬汁刷在海苔片上，鋪白芝麻與杏仁片後疊合壓平，100°C 低溫烘烤 20 分鐘至酥脆剪塊。",
+    "reqs": {
+      "炸烤": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "不失敗「海苔杏仁脆片」好吃、一直吃！！ by Popo小日子",
+    "recipeUrl": "https://icook.tw/recipes/493193"
+  },
+  {
+    "id": "d1-277",
+    "tier": 1,
+    "num": 495,
+    "name": "黑松露荷包蛋",
+    "analysis": "掌握平底鍋油溫將雞蛋煎成蛋白熟透、蛋黃半熟的荷包蛋，盛盤後舀上黑松露醬搭配享用。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "黑松露荷包蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15154581"
+  },
+  {
+    "id": "d1-278",
+    "tier": 1,
+    "num": 496,
+    "name": "麻油荷包蛋",
+    "analysis": "老薑切薄片小火煸香後將雞蛋煎至兩面金黃盛出，再下黑麻油煸出濃郁薑香，嗆米酒與素蠔油拌勻裹覆蛋面。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "麻油荷包蛋 / 家常菜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16806522"
+  },
+  {
+    "id": "lazy-288",
+    "tier": 1,
+    "num": 497,
+    "name": "焗烤茄子（市售紅醬簡化版）",
+    "isLazy": true,
+    "analysis": "洋蔥絲炒至金黃、茄子略炒入盆拌蒜末，直接鋪上市售義式番茄義大利麵醬、番茄片與起司片焗融，省去繁複熬醬步驟。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "懶人料理-焗烤茄子🍆 by Ching Han",
+    "recipeUrl": "https://icook.tw/recipes/496281"
+  },
+  {
+    "id": "lazy-289",
+    "tier": 1,
+    "num": 498,
+    "name": "老皮嫩肉佐毛豆（油豆腐簡化版）",
+    "isLazy": true,
+    "analysis": "改以市售油豆腐取代高溫油炸雞蛋豆腐，直接與蠔油、糖、蒜末、白胡椒及水小火翻面煨煮 10 分鐘，最後下毛豆煮熟入味。",
+    "reqs": {
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "老皮嫩肉佐毛豆",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17136310"
+  },
+  {
+    "id": "d1-279",
+    "tier": 1,
+    "num": 499,
+    "name": "黑豆漿隔夜燕麥",
+    "analysis": "將即食燕麥片與無糖黑豆漿依比例置入容器密封冷藏浸泡，食用前切配藍莓、紅龍果與香蕉擺盤即成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "黑豆漿隔夜燕麥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24019776"
+  },
+  {
+    "id": "d1-280",
+    "tier": 1,
+    "num": 500,
+    "name": "皮蛋瘦肉粥",
+    "analysis": "豬肉絲先以鹽、米酒、白胡椒略醃炒香，加入清水與熟白飯煮滾，再放皮蛋丁拌勻並淋入蛋液推滑，起鍋前調鹽撒蔥花。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "皮蛋瘦肉粥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25243713"
+  },
+  {
+    "id": "lazy-290",
+    "tier": 1,
+    "num": 501,
+    "name": "干貝蛤蜊粥（一鍋到底懶人版）",
+    "isLazy": true,
+    "analysis": "免另熬高湯與爆香炒料，先於鍋中加蓋小火把白米煮燜成飯，再續加水、油蔥酥、鹽、白胡椒與干貝蛤蜊同煮至蛤蜊開口，一鍋完成。",
+    "reqs": {
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "干貝蚵蠣粥/ㄧ鍋到底",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25626230"
+  },
+  {
+    "id": "lazy-291",
+    "tier": 1,
+    "num": 502,
+    "name": "烤魚下巴（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "魚下巴洗淨擦乾抹鹽靜置 5 分鐘，改以氣炸鍋 180°C 烤 20 分鐘後翻面 220°C 搶酥上色，免顧炭火並搭胡椒鹽與檸檬享用。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸烤魚下巴",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25440136"
+  },
+  {
+    "id": "d1-281",
+    "tier": 1,
+    "num": 503,
+    "name": "番茄金針菇豆腐蛋花湯",
+    "analysis": "牛番茄劃十字汆燙去皮切丁，先炒半熟滑蛋盛出，原鍋爆香蔥白炒出番茄沙感並加醬油番茄醬煮滾，再依序下金針菇、嫩豆腐與滑蛋調味。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "番茄金針菇豆腐蛋花湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26530599"
+  },
+  {
+    "id": "d1-282",
+    "tier": 1,
+    "num": 504,
+    "name": "沙茶炒青椒豬肉",
+    "analysis": "豬二層肉片先以沙茶、醬油、米酒與糖醃漬入味，青椒去籽切條；爆香蒜末與洋蔥絲後炒至肉片反白，再下青椒略加水快炒收汁。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "沙茶炒青椒豬肉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25420710"
+  },
+  {
+    "id": "lazy-292",
+    "tier": 1,
+    "num": 505,
+    "name": "馬鈴薯烘蛋（微波懶人版）",
+    "isLazy": true,
+    "analysis": "以微波專用煎盒 700W 預熱後倒入香蒜蛋液並鋪上馬鈴薯片，分兩次微波翻面熟成，免開火慢煎即可完成簡易烘蛋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "馬鈴薯烘蛋/微波料理/Gourlab/懶人食尚",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16400685"
+  },
+  {
+    "id": "d1-283",
+    "tier": 1,
+    "num": 506,
+    "name": "杏鮑菇清炒花椰菜",
+    "analysis": "杏鮑菇切片與花椰菜依序入鍋加水燜煮軟熟，再拌入泡水去油的炸豆皮燜透，起鍋以鹽與白胡椒粉簡單調味。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "杏鮑菇清炒花椰菜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16751269"
+  },
+  {
+    "id": "d1-284",
+    "tier": 1,
+    "num": 507,
+    "name": "鮪魚玉米吐司",
+    "analysis": "將冷凍玉米粒煮熟瀝乾，與瀝油後的罐頭鮪魚及美乃滋拌勻成抹醬，直接鋪抹於吐司上即可快速上桌。",
+    "reqs": {
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鮪魚玉米吐司/10分鐘",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26477896"
+  },
+  {
+    "id": "lazy-293",
+    "tier": 1,
+    "num": 508,
+    "name": "雞肉炒烏龍麵（一鍋到底懶人版）",
+    "isLazy": true,
+    "analysis": "免另燒鍋煮麵，爆香蒜與洋蔥後先煎熟雞腿肉丁、快炒小白菜，直接下烏龍麵加少許水、醬油與鹽收汁並撒柴魚粉，一鍋到底完成。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "炒烏龍麵(份量是減肥用的，一鍋到底)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25232560"
+  },
+  {
+    "id": "lazy-294",
+    "tier": 1,
+    "num": 509,
+    "name": "巧克力燕麥牛奶雪糕塊（免開火懶人版）",
+    "isLazy": true,
+    "analysis": "免開火與冰淇淋機，將即食燕麥片、牛奶與煉乳蜂蜜拌勻泡軟，倒入鋪膜保鮮盒壓入巧克力麥片球冷凍 2 小時定型，切塊撒可可麥芽粉即食。",
+    "reqs": {
+      "備料": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【免開火、免電鍋、免微波】低卡巧克力脆片燕麥牛奶雪糕塊（實測 2 小時成功版）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26938130"
+  },
+  {
+    "id": "d1-285",
+    "tier": 1,
+    "num": 510,
+    "name": "毛豆番茄炒蛋",
+    "analysis": "番茄切滾刀塊、蛋液調入少許太白粉水；先炒香番茄與毛豆，再倒入蛋液拌炒並下鹽糖、水與青江菜煮稠，起鍋撒蔥段。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清冰箱的毛豆蕃茄炒蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24773447"
+  },
+  {
+    "id": "lazy-295",
+    "tier": 1,
+    "num": 511,
+    "name": "酥脆蝦仁（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "冷凍蝦仁沖去冰衣壓乾，以蒜粒黑胡椒抓味並壓實沾裹地瓜粉與玉米粉噴油，以氣炸鍋 180°C 轉 200°C 兩段免油炸搶酥，放網架散氣定脆。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸鍋版｜酥脆蝦仁🍤",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25579815"
+  },
+  {
+    "id": "d1-286",
+    "tier": 1,
+    "num": 512,
+    "name": "球生菜油醋沙拉",
+    "analysis": "球生菜與紅甜椒洗淨瀝乾切塊、豌豆汆燙過涼水，再以橄欖油、雙醋、日式醬油、芥末、糖與黑胡椒調成油醋醬拌勻撒芝麻。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "日式"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "球生菜. 油醋沙拉🥗（夏季爽口）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26246902"
+  },
+  {
+    "id": "lazy-296",
+    "tier": 1,
+    "num": 513,
+    "name": "韓式雞肉三角飯糰（市售烤雞簡化版）",
+    "isLazy": true,
+    "analysis": "直接取市售熟烤雞胸碎肉與調味韓式烤海苔捏碎，拌入白飯、蔥花、白芝麻與麻油後捏成三角飯糰並貼海苔條，免開火烹調雞肉。",
+    "reqs": {
+      "備料": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "韓式雞肉三角飯糰",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17245362"
+  },
+  {
+    "id": "lazy-297",
+    "tier": 1,
+    "num": 514,
+    "name": "竹筍排骨湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "排骨冷水下鍋加米酒汆燙洗淨去腥，竹筍切薄片，改以電鍋分兩段加水燉煮排骨與竹筍並調鹽，省去爐火顧湯流程。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "竹筍排骨湯—新手0️⃣失敗 by 喬伊廚房",
+    "recipeUrl": "https://icook.tw/recipes/479720"
+  },
+  {
+    "id": "d1-287",
+    "tier": 1,
+    "num": 515,
+    "name": "板豆腐蔬菜味噌湯",
+    "analysis": "將板豆腐、紅蘿蔔、高麗菜、金針菇與薑片切妥，入鍋加水煮滾後續煮 5 分鐘至蔬菜軟甜，最後拌入調開的味噌水即成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "板豆腐蔬菜味噌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17139674"
+  },
+  {
+    "id": "d1-288",
+    "tier": 1,
+    "num": 516,
+    "name": "番茄炒龍鬚菜",
+    "analysis": "龍鬚菜摘除老梗切段、牛番茄切半月形；熱鍋爆香蒜末先炒軟番茄，再下龍鬚菜嗆料酒、加鹽與少許水加蓋燜熟起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蕃茄炒龍鬚菜（低醣生酮餐）（家常菜）（簡單料理）（快速料理）（方便素/全素）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15868934"
+  },
+  {
+    "id": "d1-289",
+    "tier": 1,
+    "num": 517,
+    "name": "剝皮辣椒香菇雞湯",
+    "analysis": "雞腿肉先汆燙去雜質，再與香菇、剝皮辣椒、薑片、拍蒜、米酒入鍋煮滾，加鹽轉小火燉煮 20 至 30 分鐘並以黑胡椒微調風味。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易剝皮辣椒香菇雞湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11945826"
+  },
+  {
+    "id": "lazy-298",
+    "tier": 1,
+    "num": 518,
+    "name": "南瓜雞肉沙拉（電鍋半成品簡化版）",
+    "isLazy": true,
+    "analysis": "南瓜與馬鈴薯以電鍋蒸熟去皮切塊，搭配超商即食水煮雞胸肉微波復熱與水煮蛋碎組裝，淋上市售千島沙拉醬即完成。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "南瓜沙拉 by 瑜瑜",
+    "recipeUrl": "https://icook.tw/recipes/493789"
+  },
+  {
+    "id": "d1-290",
+    "tier": 1,
+    "num": 519,
+    "name": "板豆腐米紙雞肉捲",
+    "analysis": "板豆腐壓乾水分與雞胸肉丁絞碎拌入蔥花，以沾水軟化的米紙包裹捲條，平底鍋四面煎焦或氣炸熟透後撒胡椒鹽享用。",
+    "reqs": {
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【煎】板豆腐雞肉捲",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26108215"
+  },
+  {
+    "id": "d1-291",
+    "tier": 1,
+    "num": 520,
+    "name": "和風柚子烤飯糰",
+    "analysis": "先炒蛋粒並將洋蔥與杏鮑菇丁炒香，加入毛豆與和風醬調味後拌入白飯捏成型，表面刷和風柚子醬小火慢煎兩面金黃撒芝麻。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "和風柚子飯糰 ［蔬食］",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17143063"
+  },
+  {
+    "id": "d1-292",
+    "tier": 1,
+    "num": 521,
+    "name": "甜不辣炒毛豆",
+    "analysis": "甜不辣切丁、毛豆汆燙 2 分鐘瀝乾；熱鍋先將甜不辣煎上色，再下蒜末與毛豆以鹽、白胡椒粉翻炒均勻起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "甜不辣炒毛豆",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24366659"
+  },
+  {
+    "id": "lazy-299",
+    "tier": 1,
+    "num": 522,
+    "name": "焗烤蛋馬鈴薯泥（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "馬鈴薯與紅蘿蔔以電鍋蒸熟壓泥拌入牛奶、鹽與義式香草，裝盤挖洞鋪香菇片打入生蛋，改以氣炸鍋加熱並撒乳酪絲烤融，免開烤箱。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "焗烤馬鈴薯泥(氣炸鍋)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24547364"
+  },
+  {
+    "id": "d1-293",
+    "tier": 1,
+    "num": 523,
+    "name": "清炒青江菜絲",
+    "analysis": "青江菜將菜梗與菜葉分開切絲、蒜頭切末；熱鍋爆香蒜末後先下菜梗炒軟，再投入菜葉與金針菇翻炒熟透並以鹽調味。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒青江菜絲",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24691618"
+  },
+  {
+    "id": "d1-294",
+    "tier": 1,
+    "num": 524,
+    "name": "清炒小黃瓜",
+    "analysis": "熱油鍋爆香蒜頭後下小黃瓜片，加入少許干貝粉快速拌炒至斷生上色即可盛盤。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒小黃瓜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25969173"
+  },
+  {
+    "id": "d1-295",
+    "tier": 1,
+    "num": 525,
+    "name": "香煎雞肉飯糰",
+    "analysis": "將雞胸肉切末煮熟後，與白飯、蔥花、胡蘿蔔末及鹽糖醬油拌勻塑形成團，平底鍋小火加蓋煎至兩面焦黃定型。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【便當料理】雞肉飯糰",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16482485"
+  },
+  {
+    "id": "lazy-300",
+    "tier": 1,
+    "num": 526,
+    "name": "巧克力慕斯（棉花糖免烤箱懶人版）",
+    "isLazy": true,
+    "analysis": "以棉花糖取代打發鮮奶油與泡發吉利丁，與牛奶、黑巧克力同鍋小火拌融至無氣泡，過篩入杯冷藏 4 至 6 小時凝固即成。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "只用3種食材做出巧克力慕斯｜免烤箱甜點",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16545484"
+  },
+  {
+    "id": "d1-296",
+    "tier": 1,
+    "num": 527,
+    "name": "南瓜牛奶鹽麴蒸蛋",
+    "analysis": "南瓜去皮去籽切丁鋪於深盤，淋入雞蛋、牛奶與鹽麴拌勻的蛋液，置入電鍋以外鍋 1.5 杯水蒸熟並燜 5 分鐘。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "南瓜牛奶鹽麴蒸蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25255357"
+  },
+  {
+    "id": "d1-297",
+    "tier": 1,
+    "num": 528,
+    "name": "紫菜蛋花貢丸湯麵",
+    "analysis": "冷水放入紫菜與貢丸煮滾後下麵條煮 3 分鐘，淋入打散蛋液成蛋花，起鍋前調入鹽、香油並撒蔥花即可。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "紫菜蛋花貢丸湯麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26753238"
+  },
+  {
+    "id": "d1-298",
+    "tier": 1,
+    "num": 529,
+    "name": "洋蔥炒櫛瓜",
+    "analysis": "櫛瓜與洋蔥順紋切條、蒜拍碎；小火爆香蒜末與洋蔥絲，加鹽黑胡椒蓋鍋蒸炒 3 分鐘出甜香，再下櫛瓜條快炒 2 分鐘保脆熟透。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "洋蔥炒櫛瓜  (銅板家常菜懶人包) by Amy's Kitchen",
+    "recipeUrl": "https://icook.tw/recipes/495669"
+  },
+  {
+    "id": "d1-299",
+    "tier": 1,
+    "num": 530,
+    "name": "味噌蝴蝶蚌湯",
+    "analysis": "以鰹魚湯包煮悶出簡易高湯，先煮軟洋蔥再下蝴蝶蚌煮至開口撈起去半殼；加入金針菇熄火過篩溶入味噌，最後蚌肉回鍋微煮 30 秒保嫩。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "味噌蝴蝶蚌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25996424"
+  },
+  {
+    "id": "lazy-301",
+    "tier": 1,
+    "num": 531,
+    "name": "蘋果豆漿麵包布丁（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "蛋液過篩兩次拌勻豆漿，淋在剪塊鋪排的厚片吐司與蘋果片上充分吸附，改以氣炸鍋 160°C 烤 10 分鐘後蓋鋁箔紙再烤 10 分鐘，擺莓果點綴。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "麵包布丁 / 零失敗氣炸鍋料理",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24353207"
+  },
+  {
+    "id": "lazy-302",
+    "tier": 1,
+    "num": 532,
+    "name": "拔絲地瓜（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "免油炸與炒糖漿，地瓜去皮切塊入袋與橄欖油、細砂糖搖勻，鋪鋁箔紙以氣炸鍋 180°C 烤 15 分鐘，視軟度補糖續烤 3 分鐘即成。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "拔絲地瓜氣炸鍋（超簡單）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15642734"
+  },
+  {
+    "id": "d1-300",
+    "tier": 1,
+    "num": 533,
+    "name": "義式香料脆皮雞腿排",
+    "analysis": "將去骨雞腿排拭乾表面水分並抹勻義式香料醃漬 10 分鐘，不沾鍋免加油皮朝下鋪烘焙紙並以鑄鐵鍋重壓小火煎 10 分鐘，翻面續煎 7 分鐘至皮酥肉熟。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "快速脆皮雞腿 - 義式香料口味｜家常菜｜快速料理",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16491400"
+  },
+  {
+    "id": "d1-301",
+    "tier": 1,
+    "num": 534,
+    "name": "素炒手撕杏鮑菇",
+    "analysis": "將杏鮑菇順纖維手撕成長條並切對半洗淨青江菜，乾鍋小火煸出杏鮑菇水分以增 Q 彈口感，再加油爆香蒜末與鹽、黑胡椒，下青江菜絲快炒至葉綠莖透即可。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "素炒手撕杏鮑菇  (簡單家常菜懶人包) by Amy's Kitchen",
+    "recipeUrl": "https://icook.tw/recipes/494161"
+  },
+  {
+    "id": "d1-302",
+    "tier": 1,
+    "num": 535,
+    "name": "醬燒荷包蛋",
+    "analysis": "先將雞蛋煎成荷包蛋盛出備用，原鍋爆香辣椒末、蒜末與蔥末後下米酒、醬油、蠔油、糖與白胡椒粉炒香，再放回荷包蛋燒至醬汁濃稠包覆。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "醬燒荷包蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16876109"
+  },
+  {
+    "id": "lazy-303",
+    "tier": 1,
+    "num": 536,
+    "name": "花椒櫛瓜烤雞（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將去骨雞腿肉切片以醬油、砂糖與蒜碎醃漬 10 分鐘，鋪在 0.5 公分厚櫛瓜片上放入氣炸烤箱以 180°C 烤 15 分鐘至熟透微焦，出爐撒花椒粉與蔥花即成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "櫛瓜烤雞_氣炸料理",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25445339"
+  },
+  {
+    "id": "d1-303",
+    "tier": 1,
+    "num": 537,
+    "name": "酪梨乾拌彩虹麵",
+    "analysis": "將彩虹麵以滾水煮 6 分鐘熟透撈起，拌入以 2:1 醬油白醋加香油與白芝麻調成的拌醬，最後鋪上現切酪梨片即可享用。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "10分鐘完成！酪梨乾拌彩虹麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26660389"
+  },
+  {
+    "id": "d1-304",
+    "tier": 1,
+    "num": 538,
+    "name": "咖哩牛肉炒麵",
+    "analysis": "牛五花先以醬油、蠔油與咖哩粉醃 10 分鐘，熱鍋爆香蒜末後煎至牛肉變色，下油麵用筷子拌散，再入空心菜、水與咖哩粉拌炒至收乾入味。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "咖哩牛肉炒麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26497275"
+  },
+  {
+    "id": "d1-305",
+    "tier": 1,
+    "num": 539,
+    "name": "清炒油菜花",
+    "analysis": "蒜頭切片、油菜花切段，熱油鍋爆香蒜片後放入油菜花大火快炒，滴入少許米酒提香並調味即可起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清炒油菜花 by 下班做料理",
+    "recipeUrl": "https://icook.tw/recipes/486982"
+  },
+  {
+    "id": "d1-306",
+    "tier": 1,
+    "num": 540,
+    "name": "羅勒番茄起司烤盅",
+    "analysis": "烤箱預熱至 250°C，將番茄對切排入烤盤並均勻撒上披薩起司烘烤約 30 分鐘，出爐後撒乾燥羅勒葉點綴即可。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "超簡單的零失敗料理「蘿勒蕃茄起司盅」",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2052575"
+  },
+  {
+    "id": "d1-307",
+    "tier": 1,
+    "num": 541,
+    "name": "涼拌梅味苦瓜",
+    "analysis": "將苦瓜洗淨、蘋果去皮後一同切成薄片，加入檸檬汁、梅子粉與適量鹽拌勻醃漬 1 小時即可開胃食用。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "中式家常"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "涼伴梅味苦瓜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26282177"
+  },
+  {
+    "id": "d1-308",
+    "tier": 1,
+    "num": 542,
+    "name": "辣味乳酪蛋吐司",
+    "analysis": "熱鍋開文火在鍋周圍撒滿乳酪絲並於中心打蛋與舀入辣椒醬，待蛋半熟推齊蓋上吐司，翻面以鍋中殘留辣油將兩片吐司煎烤至雙面酥香後對角切分。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "辣乳酪蛋吐司",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25182582"
+  },
+  {
+    "id": "d1-309",
+    "tier": 1,
+    "num": 543,
+    "name": "米紙起司蔬菜蛋煎餅",
+    "analysis": "將高麗菜切絲與調味蛋液入平底鍋，趁蛋未熟覆上越南米紙壓貼合，待底面定型翻面鋪上起司絲並對折，續煎至起司融化、米紙微焦酥脆即可起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "起司蔬菜蛋煎餅",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26985946"
+  },
+  {
+    "id": "lazy-304",
+    "tier": 1,
+    "num": 544,
+    "name": "藜麥地瓜粥（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將地瓜洗淨削皮與沖洗過的藜麥一同放入電鍋內鍋並加入 6 杯水，外鍋 1 杯水按下開關煮熟，跳起後再餘溫燜 5～10 分鐘即可免顧火成粥。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "藜麥地瓜粥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17184018"
+  },
+  {
+    "id": "d1-310",
+    "tier": 1,
+    "num": 545,
+    "name": "櫛瓜沙拉佐酸種麵包",
+    "analysis": "將櫛瓜用削皮刀刨成薄片，加鹽抓拌靜置 8～10 分鐘擠去水分，以橄欖油、胡椒與辣椒粉拌勻，最後鋪於烤香並抹上鷹嘴豆泥的酸種麵包片上即成。",
+    "reqs": {
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "櫛瓜沙拉 - 簡易快速早餐",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25008305"
+  },
+  {
+    "id": "d1-311",
+    "tier": 1,
+    "num": 546,
+    "name": "鮪魚高麗菜燕麥煎蛋",
+    "analysis": "高麗菜切小片少油炒軟後拌入瀝油鮪魚並暫時關火，倒入蛋液與燕麥拌勻，再開中小火慢煎至底面凝固翻面煎熟兩面。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鮪魚高麗菜燕麥煎蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/27015094"
+  },
+  {
+    "id": "d1-312",
+    "tier": 1,
+    "num": 547,
+    "name": "蝦仁清炒小白菜",
+    "analysis": "將小白菜梗葉分切、蝦仁橫剖兩半，中小火先將蝦仁煎至半熟盛出，轉大火爆香薑蒜並依序快炒菜梗與菜葉，調味後回鍋拌炒蝦仁即成。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蝦仁清炒小白菜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16585748"
+  },
+  {
+    "id": "d1-313",
+    "tier": 1,
+    "num": 548,
+    "name": "日式海帶豆腐味噌湯",
+    "analysis": "以水與高湯包煮 3 分鐘作底湯，利用湯匙與筷子將鰹魚味噌攪溶入湯，微滾後放入切塊火鍋豆腐與海帶芽隨即關火，微調鹹鮮並撒白芝麻即完成。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "新手也能成功！日式海帶味噌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26299701"
+  },
+  {
+    "id": "lazy-305",
+    "tier": 1,
+    "num": 549,
+    "name": "起司味噌豆皮（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將豆皮沖洗淨後抹上適量味噌並鋪上起司片，放入氣炸鍋以 180°C 烤 6 分鐘即可快速完成無油酥香小點。",
+    "reqs": {
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸起司味噌豆皮（無油無澱粉健康料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16842856"
+  },
+  {
+    "id": "lazy-306",
+    "tier": 1,
+    "num": 550,
+    "name": "起司馬鈴薯球（氣炸鍋免油炸版）",
+    "isLazy": true,
+    "analysis": "馬鈴薯切片泡水去澱粉後蒸 20 分鐘壓成泥，拌入玉米粉、乳酪絲、黑胡椒與少許油手工搓成球狀，以氣炸鍋 200°C 烤 25 分鐘取代傳統油炸。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "馬鈴薯球",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16906631"
+  },
+  {
+    "id": "d1-314",
+    "tier": 1,
+    "num": 551,
+    "name": "日式鮪魚美乃茲昆布飯糰",
+    "analysis": "將罐頭油浸鮪魚與美乃茲、昆布絲、白芝麻及醬油拌勻，再與放涼白飯混合均勻，裝入飯糰模具壓實脫模即成。",
+    "reqs": {
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "日式鮪魚美乃茲飯糰 (歐美篇)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26777497"
+  },
+  {
+    "id": "d1-315",
+    "tier": 1,
+    "num": 552,
+    "name": "辣醬鴻禧菇酪梨嫩蛋吐司",
+    "analysis": "先將鴻禧菇以橄欖油炒軟並同步烘烤雜糧吐司，再將加入乳酪絲的蛋液入高溫熱油鍋快炒至半熟滑嫩鋪於吐司上，疊放搗碎酪梨與炒菇並淋辣醬。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【10分鐘早餐】哈瓦那辣醬鴻禧菇酪梨蛋吐司",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26511881"
+  },
+  {
+    "id": "lazy-307",
+    "tier": 1,
+    "num": 553,
+    "name": "烤荷包蛋肉醬吐司（罐頭懶人版）",
+    "isLazy": true,
+    "analysis": "於吐司四周鋪上一圈市售罐頭肉醬作為邊框並在中央打入雞蛋，直接入烤箱開上火 250°C 烤 20 分鐘即成簡易烤吐司。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "烤箱-烤荷包蛋肉醬吐司",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15342981"
+  },
+  {
+    "id": "d1-316",
+    "tier": 1,
+    "num": 554,
+    "name": "清炒黑木耳小黃瓜",
+    "analysis": "將小黃瓜切輪狀、黑木耳與紅蘿蔔切適口片，先以橄欖油炒紅蘿蔔與黑木耳並淋少許水加蓋燜 2 分鐘，再下小黃瓜與味醂、雞粉及鹽快炒保留脆口。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒黑木耳小黃瓜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16852753"
+  },
+  {
+    "id": "lazy-308",
+    "tier": 1,
+    "num": 555,
+    "name": "鴨賞乾拌河粉（半成品懶人版）",
+    "isLazy": true,
+    "analysis": "以微滾水將河粉煮至軟 Q 撈起並同鍋汆燙青菜，直接拌入市售即食手作鴨賞、附贈醬汁與少許鹽即成快手乾拌麵。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鴨肉河粉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16699794"
+  },
+  {
+    "id": "lazy-309",
+    "tier": 1,
+    "num": 556,
+    "name": "蔬菜鹹水雞沙拉（市售雞胸微波懶人版）",
+    "isLazy": true,
+    "analysis": "將青花菜、高麗菜、玉米筍切洗汆燙放涼，搭配切段小黃瓜、西芹與剪塊市售現成鹹水雞胸肉；將蔥花或洋蔥末拌附贈蔥油包與十三香粉微波加熱 40～60 秒成蔥油醬，加蒜泥與香油拌勻即可。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "中式家常",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清爽解膩的自製鹹水雞沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25900347"
+  },
+  {
+    "id": "d1-317",
+    "tier": 1,
+    "num": 557,
+    "name": "竹筍黑蠔菇雞湯",
+    "analysis": "切塊雞肉搓鹽洗淨並以滾水汆燙去血水，冷水鍋先下竹筍片煮沸，續下雞肉與薑片煮滾轉中小火熬 15 分鐘，最後放入黑蠔菇再煮 3 分鐘加鹽調味。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "蒸燉": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "竹筍菇菇雞湯-簡易家常菜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16381229"
+  },
+  {
+    "id": "d1-318",
+    "tier": 1,
+    "num": 558,
+    "name": "吻仔魚炒蛋",
+    "analysis": "熱鍋下油將蛋液炒至蓬鬆散開，加入吻仔魚與米酒拌炒去腥增香，再入九層塔末略炒並以鹽、胡椒與香油調味起鍋。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "吻仔魚炒蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25749549"
+  },
+  {
+    "id": "d1-319",
+    "tier": 1,
+    "num": 559,
+    "name": "西芹火雞丁飯糰",
+    "analysis": "趁米飯溫熱拌入日式壽司醋與調味汁放涼再混拌飯料，另將熟烤火雞丁與西芹丁加蔥花、胡椒與鹽短時煸炒放涼，模具刷油後分層鋪飯夾餡壓緊脫模包上海苔。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "西芹· 火鸡丁饭团",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16329699"
+  },
+  {
+    "id": "d1-320",
+    "tier": 1,
+    "num": 560,
+    "name": "酪梨蛋沙拉醬",
+    "analysis": "蒸熟雞蛋放涼切碎，番茄切碎丁、紫洋蔥切碎泡冷水去辛嗆，並將酪梨切碎搗成泥狀，全部混合後以鹽與黑胡椒調味即成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "酪梨沙拉醬",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24975600"
+  },
+  {
+    "id": "d1-321",
+    "tier": 1,
+    "num": 561,
+    "name": "日式醋漬青龍椒",
+    "analysis": "將青龍椒少油以平底鍋煎至雙面金黃上色，浸泡入由紅辣椒丁、砂糖、味醂、醬油與米醋調勻的醬汁中 1 小時入味，盛盤撒白芝麻即可。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "夏日小菜同樂會-醋漬青龍",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25250886"
+  },
+  {
+    "id": "d1-322",
+    "tier": 1,
+    "num": 562,
+    "name": "黃金蝦XO醬乾拌麵",
+    "analysis": "將家常麵煮熟撈起並利用原鍋汆燙紅蘿蔔絲與手撕杏鮑菇絲，麵碗依序鋪上配菜後舀入黃金蝦 XO 醬、素蠔油、2 大匙煮麵水與蔥花拌勻即可。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "黃金蝦XO醬乾拌麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24955853"
+  },
+  {
+    "id": "d1-323",
+    "tier": 1,
+    "num": 563,
+    "name": "清炒嫩芥藍",
+    "analysis": "嫩芥藍去除粗梗洗淨後入加了少許油的滾水汆燙 1 分鐘去苦增嫩撈起，另熱油鍋爆香蒜末並下芥藍快速拌炒加鹽調味起鍋。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清炒嫩芥藍 by 角落媽媽的家常餐桌",
+    "recipeUrl": "https://icook.tw/recipes/490415"
+  },
+  {
+    "id": "d1-324",
+    "tier": 1,
+    "num": 564,
+    "name": "紅醋亞麻油拌麵",
+    "analysis": "將關廟麵煮熟瀝乾，與亞麻油、紅醋、米酒及醬油混合調成的酸香醬汁拌勻，盛盤撒上白芝麻即可享用。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "紅醋亞麻油拌麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25136367"
+  },
+  {
+    "id": "lazy-310",
+    "tier": 1,
+    "num": 565,
+    "name": "玫瑰鳳梨派（市售酥皮簡化版）",
+    "isLazy": true,
+    "analysis": "鳳梨切丁搭配玫瑰果醬與水小火煮軟成餡，包入市售冷凍起酥片壓邊劃刀後送入烤箱定溫烘烤至金黃酥脆。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鳳梨派",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13244060"
+  },
+  {
+    "id": "lazy-311",
+    "tier": 1,
+    "num": 566,
+    "name": "肉桂蘋果酥杯（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "蘋果去皮切丁過鹽水防氧化後拌入黑糖、玉米粉與肉桂粉，以微波爐快速加熱軟化收汁，最後撒上敲碎的現成餅乾取代傳統烤塔皮。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易蘋果酥塔（微波料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11181991"
+  },
+  {
+    "id": "lazy-312",
+    "tier": 1,
+    "num": 567,
+    "name": "優格酸奶糕（免烤箱懶人版）",
+    "isLazy": true,
+    "analysis": "牛奶、砂糖與無鹽奶油小火加熱融化後離火拌入泡軟吉利丁片與優格，入模冷藏凝固即可完成，免除烤箱烘烤步驟。",
+    "reqs": {
+      "火候": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "免烤箱，簡易甜點酸奶糕🍦",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24222517"
+  },
+  {
+    "id": "d1-325",
+    "tier": 1,
+    "num": 568,
+    "name": "豆腐蛋花湯",
+    "analysis": "滾水中放入雞湯塊與切塊豆腐煮沸，緩慢淋入蛋液形成蛋花，起鍋前試味微調鹽度並點綴蔥花與香油。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "豆腐蛋花湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17042458"
+  },
+  {
+    "id": "lazy-313",
+    "tier": 1,
+    "num": 569,
+    "name": "北非番茄蛋（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "將冷凍雜菜與番茄膏、番茄醬、花生醬及香草在碗中拌勻，打入雞蛋並刺破蛋黃後直接送入微波爐加熱至熟，取代傳統開火燉醬窩蛋工序。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "[微波爐食譜] 北非番茄煎蛋Shakshuka（簡易版）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2835741"
+  },
+  {
+    "id": "d1-326",
+    "tier": 1,
+    "num": 570,
+    "name": "起司粉荷包蛋",
+    "analysis": "平底鍋少油加熱後打入雞蛋煎至約八分熟，起鍋撒上起司粉增添鹹香奶味。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "起司🧀️荷包蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15394447"
+  },
+  {
+    "id": "d1-327",
+    "tier": 1,
+    "num": 571,
+    "name": "蝦皮清炒娃娃菜",
+    "analysis": "先以薑片、胡蘿蔔絲與蝦皮熱鍋爆香並嗆入米酒、魚露提鮮，再下娃娃菜翻炒並加少許熱水燜軟調味。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "蝦皮清炒娃娃菜 by 灶頭鑊尾",
+    "recipeUrl": "https://icook.tw/recipes/466556"
+  },
+  {
+    "id": "d1-328",
+    "tier": 1,
+    "num": 572,
+    "name": "南瓜玉米花枝漿濃湯",
+    "analysis": "南瓜切片蒸熟後與炒至半透明的洋蔥末加水打成濃湯泥，入鍋煮滾並下玉米粒與現成花枝漿煮熟，以鹽簡單調味即可。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "南瓜玉米花枝漿濃湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16005443"
+  },
+  {
+    "id": "d1-329",
+    "tier": 1,
+    "num": 573,
+    "name": "煎荷包蛋",
+    "analysis": "鍋中熱油後打入雞蛋，待蛋白由透明轉白定型再小心翻面，掌控蛋黃熟度不破裂並撒少許鹽調味。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "煎荷包蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15260968"
+  },
+  {
+    "id": "d1-330",
+    "tier": 1,
+    "num": 574,
+    "name": "清炒萵苣",
+    "analysis": "洗淨的萵苣入油鍋翻炒約一分鐘後加鹽，再轉小火借蔬菜自身出水燜軟即可起鍋。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清炒萵苣 by potoro",
+    "recipeUrl": "https://icook.tw/recipes/472958"
+  },
+  {
+    "id": "lazy-314",
+    "tier": 1,
+    "num": 575,
+    "name": "布丁起酥派（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "市售冷凍起酥皮退冰後切框交叉折疊成派底，放入現成烤布丁以氣炸鍋定溫烤至外皮蓬鬆酥脆。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "下午茶布丁起酥 氣炸篇",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12718571"
+  },
+  {
+    "id": "lazy-315",
+    "tier": 1,
+    "num": 576,
+    "name": "九層塔蒸蛋燉飯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "白飯拌入切碎九層塔、雞蛋與約兩倍水量，直接送入電鍋蒸熟，快速做出免開火拌炒的水嫩燉飯口感。",
+    "reqs": {
+      "蒸燉": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "水嫩九層塔寶寶蒸蛋燉飯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26701931"
+  },
+  {
+    "id": "d1-331",
+    "tier": 1,
+    "num": 577,
+    "name": "絲瓜蛋湯麵",
+    "analysis": "先將麵條煮熟備用，另起油鍋爆香薑絲並蓋鍋燜軟絲瓜，加水煮滾後淋入蛋液定型並以鹽調味，再淋於麵條上即可。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "絲瓜蛋彩虹湯麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26549528"
+  },
+  {
+    "id": "d1-332",
+    "tier": 1,
+    "num": 578,
+    "name": "芥末涼拌素螺肉",
+    "analysis": "乾海茸頭滾水加醬油燜煮五分鐘復水撈出，拌入薑末、香菜末、辣椒末與山葵芥末醬、醬油及香油即成爽脆涼拌菜。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【悶燒鍋料理-芥末素螺肉】-golden fire 火牌燜燒鍋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25500447"
+  },
+  {
+    "id": "lazy-316",
+    "tier": 1,
+    "num": 579,
+    "name": "杏仁千層酥條（市售酥皮簡化版）",
+    "isLazy": true,
+    "analysis": "市售冷凍酥皮切成長條後刷上蛋液，撒上原糖與杏仁片，以烤箱定溫烘烤至膨脹金黃並放涼呈現酥脆口感。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "杏仁酥條 Almond Puff Pastry",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15888478"
+  },
+  {
+    "id": "d1-333",
+    "tier": 1,
+    "num": 580,
+    "name": "芝麻烤地瓜糕",
+    "analysis": "地瓜削皮切塊以電鍋蒸熟後拌入少許糖與油揉成團，切出方形刷油撒白芝麻，再入烤箱定溫烘烤至表層微酥。",
+    "reqs": {
+      "蒸燉": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡單烤地瓜蛋糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15182787"
+  },
+  {
+    "id": "d1-334",
+    "tier": 1,
+    "num": 581,
+    "name": "紫菜蛋花湯",
+    "analysis": "無調味紫菜撕碎入水煮沸後淋入蛋液形成蛋花，加入鹽巴、芹菜珠與蒜風味油提香即成快手家常湯品。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "5分鐘-紫菜蛋花湯（快速清冰箱料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16714706"
+  },
+  {
+    "id": "d1-335",
+    "tier": 1,
+    "num": 582,
+    "name": "金黃裙邊太陽蛋",
+    "analysis": "小火熱油後貼近鍋底緩慢打入雞蛋，以鍋鏟將熱油推往蛋白邊緣煎出金黃酥脆裙邊，待蛋白全白凝固即可起鍋。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "有裙邊的太陽蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25704610"
+  },
+  {
+    "id": "lazy-317",
+    "tier": 1,
+    "num": 583,
+    "name": "豚肉味噌湯（即食湯包懶人版）",
+    "isLazy": true,
+    "analysis": "洋蔥切絲並與金針菇、即食味噌湯包一同入水煮沸，再放入豬五花肉片加蓋中火煮熟，省去熬製高湯與調和味噌步驟。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易豚肉味噌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16346735"
+  },
+  {
+    "id": "d1-336",
+    "tier": 1,
+    "num": 584,
+    "name": "蕃茄豆腐蛋花湯",
+    "analysis": "沸水中先將蕃茄丁煮軟出味，依序加入雞蛋豆腐塊、蔥段與蛋液，以鹽、胡椒粉及香油調味後關火微悶即成。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【湯】蕃茄蛋花湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26755226"
+  },
+  {
+    "id": "d1-337",
+    "tier": 1,
+    "num": 585,
+    "name": "咖哩毛豆時蔬煎蛋",
+    "analysis": "爆香蒜末後依序拌炒胡蘿蔔絲、高麗菜絲與燙熟毛豆仁，淋入蛋液並撒上咖哩粉、鹽與糖，加蓋小火燜熟再翻面收乾。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "咖哩毛豆胡蘿蔔高麗菜煎蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24618862"
+  },
+  {
+    "id": "lazy-318",
+    "tier": 1,
+    "num": 586,
+    "name": "番茄黃豆芽排骨湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "排骨汆燙洗淨後與切塊番茄、豆腐及去鬚黃豆芽同入電鍋，外鍋加一杯水一鍵燉至跳起再加鹽調味。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "電鍋料理-番茄黃豆芽排骨湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26969995"
+  },
+  {
+    "id": "lazy-319",
+    "tier": 1,
+    "num": 587,
+    "name": "三肉辣拌冷麵（半成品懶人版）",
+    "isLazy": true,
+    "analysis": "麵條煮熟後沖冷水瀝乾，拌入現成洋蔥辣醬、椒麻粉與醬油，直接鋪上現成紅燒肉、雞排與烤魚片撒黑胡椒即可享用。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "三牲辣乾拌冷麵（萬聖節料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26772071"
+  },
+  {
+    "id": "d1-338",
+    "tier": 1,
+    "num": 588,
+    "name": "聖誕花環水果沙拉",
+    "analysis": "貝比生菜洗淨脫水繞盤外圈排成花環，搭配平削捲繞的小黃瓜薄片與多色鮮果點綴擺盤，佐沙拉醬享用。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "聖誕花環沙拉3 by Mabel",
+    "recipeUrl": "https://icook.tw/recipes/497338"
+  },
+  {
+    "id": "lazy-320",
+    "tier": 1,
+    "num": 589,
+    "name": "黑胡椒脆皮馬鈴薯（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "馬鈴薯切滾刀塊後先加水微波預熟，瀝乾均勻裹油，再以氣炸鍋定溫分兩段烘烤並於中途翻面撒上鹽與黑胡椒。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "黑胡椒氣炸馬鈴薯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24581242"
+  },
+  {
+    "id": "lazy-321",
+    "tier": 1,
+    "num": 590,
+    "name": "鮮蝦蒸蛋（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "冷凍蝦仁解凍去尾剪段後與雞蛋、鮮味調味料及兩倍水直接拌勻，以微波爐分兩段高功率快速加熱至蛋液熟透凝固。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "微波爐湯蒸蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26803410"
+  },
+  {
+    "id": "d1-339",
+    "tier": 1,
+    "num": 591,
+    "name": "蒜香蝦米炒娃娃菜",
+    "analysis": "熱油鍋爆香蒜末與蝦米後倒入娃娃菜加鹽翻炒，補少許水加蓋燜軟，起鍋前以柴魚粉提鮮。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清炒娃娃菜 by 愛亂煮小娟",
+    "recipeUrl": "https://icook.tw/recipes/446858"
+  },
+  {
+    "id": "d1-340",
+    "tier": 1,
+    "num": 592,
+    "name": "雞肉豆卜味噌湯",
+    "analysis": "去骨雞腿切塊先與豆卜炒香，加水煮滾後放魚皮餃、料理酒與味醂轉小火燜煮，起鍋前加薑蒜蓉並關火溶入味噌。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "雞肉豆卜味噌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25642181"
+  },
+  {
+    "id": "d1-341",
+    "tier": 1,
+    "num": 593,
+    "name": "三色時蔬清湯",
+    "analysis": "將空心菜、皇宮菜與蕃薯葉分開菜梗與菜葉，水滾後先煮菜梗再下菜葉短時間燙熟，最後加少許油、鹽與味精調味成清爽菜湯。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒青菜湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24982885"
+  },
+  {
+    "id": "lazy-322",
+    "tier": 1,
+    "num": 594,
+    "name": "紅豆湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "洗淨紅豆免浸泡直接沖入熱水，以電鍋分兩段外鍋水蒸煮並各燜十五分鐘至綿軟，起鍋後再拌入糖調味。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【簡易大同電鍋】紅豆湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16450461"
+  },
+  {
+    "id": "d1-342",
+    "tier": 1,
+    "num": 595,
+    "name": "蒜香清炒白花菜",
+    "analysis": "中火熱油爆香拍蒜與紅蘿蔔絲，倒入白花菜翻炒並加鹽、味素與少許水，加蓋燜熟兩分鐘即可起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "零廚藝系列：清炒白花菜 by Mom of 4 daily",
+    "recipeUrl": "https://icook.tw/recipes/489312"
+  },
+  {
+    "id": "d1-343",
+    "tier": 1,
+    "num": 596,
+    "name": "柴魚漬梅三角飯糰",
+    "analysis": "漬梅去核切碎後與柴魚片、味醂及熟白芝麻拌成內餡，以保鮮膜輔助鋪飯包餡壓緊整成三角飯糰，再包覆海苔享用。",
+    "reqs": {
+      "刀工": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "漬梅飯糰",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16476825"
+  },
+  {
+    "id": "d1-344",
+    "tier": 1,
+    "num": 597,
+    "name": "奶油黑胡椒南瓜泥",
+    "analysis": "南瓜去皮切塊冷凍後直接以電鍋蒸至鬆軟，取出趁熱壓成細泥並拌入有鹽奶油、鹽與黑胡椒粒即成。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "(電鍋) 基本款南瓜泥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25358725"
+  },
+  {
+    "id": "lazy-323",
+    "tier": 1,
+    "num": 598,
+    "name": "蒜香娃娃菜蒸雞（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "去骨雞腿切塊以米酒、醬油與蒜末醃漬後，直接鋪在對切娃娃菜與生豆包上，不加水入電鍋一鍵蒸熟再滴香油撒蔥花。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "(懶人電鍋)娃娃菜雞肉蒸",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26449548"
+  },
+  {
+    "id": "lazy-324",
+    "tier": 1,
+    "num": 599,
+    "name": "吐司起司布丁（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "軟化奶油乳酪與雞蛋、牛奶及砂糖攪拌均勻後拌入剪塊吐司，直接放入氣炸鍋定溫烘烤二十分鐘即成奶香布丁。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸鍋-蜜糖吐司起司布丁",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25180015"
+  },
+  {
+    "id": "lazy-325",
+    "tier": 1,
+    "num": 600,
+    "name": "馬鈴薯豆腐味噌湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "馬鈴薯與豆腐切塊後與味噌醬及清水同放內鍋，直接以電鍋一鍵煮至跳起，省去顧火與分次調融味噌的步驟。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "馬鈴薯豆腐味增湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25727174"
+  },
+  {
+    "id": "d1-345",
+    "tier": 1,
+    "num": 601,
+    "name": "鮪魚雞蛋沙拉",
+    "analysis": "水煮蛋去殼切碎後與瀝乾油水的罐頭鮪魚混合，拌入適量美乃滋與黑胡椒粒即可完成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鮪魚雞蛋沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23853377"
+  },
+  {
+    "id": "d1-346",
+    "tier": 1,
+    "num": 602,
+    "name": "綜合野莓瑪芬",
+    "analysis": "室溫奶油與糖、香草糖及雞蛋打勻成糊，依序拌入麵粉、泡打粉、牛奶與冷凍野莓後入模，以烤箱定溫烘烤至膨脹金黃。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "野莓瑪芬 - 簡單零失敗 by 米仔在德國的家常菜",
+    "recipeUrl": "https://icook.tw/recipes/491724"
+  },
+  {
+    "id": "lazy-326",
+    "tier": 1,
+    "num": 603,
+    "name": "烤雞水果堅果沙拉（半成品懶人版）",
+    "isLazy": true,
+    "analysis": "以免洗生菜鋪底，直接手撕市售烤雞並搭配切塊水煮蛋、當季水果與堅果組裝淋醬，免開火即可快速上桌。",
+    "reqs": {
+      "備料": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "好市多組合沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24978817"
+  },
+  {
+    "id": "d1-347",
+    "tier": 1,
+    "num": 604,
+    "name": "香炒火腿菠菜",
+    "analysis": "菠菜洗淨剪去根部後將莖葉分切並切火腿片，爆香蒜末與火腿，依序下菜莖與葉菜拌炒並以鹽調味即成。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "香炒火腿菠菜（低醣生酮餐）（家常菜）（10分鐘快速料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15986217"
+  },
+  {
+    "id": "d1-348",
+    "tier": 1,
+    "num": 605,
+    "name": "椒麻肉燥豆腐",
+    "analysis": "絞肉先以醬油膏與椒麻醬拌醃，依序快炒肉燥與紅蘿蔔丁，再加入嫩豆腐與清水加蓋燜煮三分鐘入味。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "《簡單便當菜》椒麻肉燥豆腐",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14533393"
+  },
+  {
+    "id": "lazy-327",
+    "tier": 1,
+    "num": 606,
+    "name": "香菇蝦仁蒸蛋（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "將泡軟切丁的香菇、蔥花、蝦仁與香菇水及鹽拌入蛋液打散，直接送入微波爐以中低功率加熱凝固，免開火即可完成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易微波爐蒸蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11124116"
+  },
+  {
+    "id": "lazy-328",
+    "tier": 1,
+    "num": 607,
+    "name": "炸水餃與甜不辣（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "冷凍水餃洗去表面冰霜、甜不辣切條後各自噴油，放入氣炸鍋定溫分批氣炸並中途翻搖至酥脆，出鍋撒椒鹽粉即成。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "劉太太深夜食堂篇❤️氣炸餃子和甜不辣❤️",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16014576"
+  },
+  {
+    "id": "d1-349",
+    "tier": 1,
+    "num": 608,
+    "name": "番茄洋蔥炒蛋",
+    "analysis": "蛋液加少許白醋滑炒至七八分熟盛起，爆香蒜末與洋蔥丁後加番茄、番茄醬、糖與水燜煮出汁，回鍋拌入炒蛋與蔥花即成。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蕃茄洋蔥炒蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25583985"
+  },
+  {
+    "id": "lazy-329",
+    "tier": 1,
+    "num": 609,
+    "name": "葡萄乾米紙蝦餅（市售蝦漿懶人版）",
+    "isLazy": true,
+    "analysis": "以市售蝦漿拌入泡軟葡萄乾與滾水汆燙去鐵味的罐頭玉米，夾於兩片米紙間壓實封邊後以中小火兩面煎至焦黃酥脆。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "快手熱炒",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "免沾醬自製葡萄乾蝦餅 by Papala Lin",
+    "recipeUrl": "https://icook.tw/recipes/471842"
+  },
+  {
+    "id": "lazy-330",
+    "tier": 1,
+    "num": 610,
+    "name": "義式巧克力香腸（免烤箱懶人版）",
+    "isLazy": true,
+    "analysis": "將全麥餅乾壓碎並切碎開心果與椰棗，以微波加熱奶油與鮮奶油融化黑巧克力拌勻，用保鮮膜捲成圓柱冷凍定型後撒糖粉切片。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【異國甜點】義式巧克力香腸(免烤箱)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16027130"
+  },
+  {
+    "id": "lazy-331",
+    "tier": 1,
+    "num": 611,
+    "name": "香酥虱目魚肚（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "虱目魚肚擦乾水分後皮朝下墊烘焙紙入氣炸鍋定溫烘烤，翻面升溫逼出表面金黃酥香並撒胡椒鹽，免顧火也不怕煎魚油爆。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸虱目魚肚",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25756984"
+  },
+  {
+    "id": "lazy-332",
+    "tier": 1,
+    "num": 612,
+    "name": "廣式臘味飯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "白米洗淨後連同臘腸、肝腸與香腸放入電鍋蒸熟並燜透，取出臘味切斜片，米飯拌入醬油蠔油味醂醬汁與蒜葉再鋪回擺盤。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "臘味飯(電鍋版)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25644425"
+  },
+  {
+    "id": "d1-350",
+    "tier": 1,
+    "num": 613,
+    "name": "蔬菜味噌湯",
+    "analysis": "將高麗菜、花椰菜與洋蔥切塊煮軟，以篩網將味噌均勻化入湯中，再以少許砂糖、米酒與蔥花提鮮即成家常湯品。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蔬菜味噌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17192390"
+  },
+  {
+    "id": "lazy-333",
+    "tier": 1,
+    "num": 614,
+    "name": "和風親子丼（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "雞里肌切塊後以現成柚肉和風醬與蒜粉醃漬，先微波加熱熟透再鋪於熱飯上淋入蛋液二次微波至熟成，免開火速成單人丼飯。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易親子丼★微波爐做低脂版親子丼",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14730772"
+  },
+  {
+    "id": "lazy-334",
+    "tier": 1,
+    "num": 615,
+    "name": "起酥紅豆派（冷凍酥皮氣炸版）",
+    "isLazy": true,
+    "analysis": "市售冷凍起酥片分切後包入現成紅豆泥並以叉子壓緊封邊，表面刷蛋黃液撒黑芝麻，放入氣炸鍋定溫烤至蓬鬆酥脆。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "烘焙甜點",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "起酥紅豆派",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15372783"
+  },
+  {
+    "id": "d1-351",
+    "tier": 1,
+    "num": 616,
+    "name": "香蕉燕麥花生軟餅乾",
+    "analysis": "熟香蕉壓泥後與略打碎的燕麥片、花生醬、糖及堅果巧克力碎拌勻靜置，分等份壓扁並點綴無花果片，入烤箱定溫烘烤放涼。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "健康香蕉燕麥軟曲奇 (可素食)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16584709"
+  },
+  {
+    "id": "d1-352",
+    "tier": 1,
+    "num": 617,
+    "name": "蔥香剁椒蛋炒飯",
+    "analysis": "先以中小火將雞蛋炒至嫩滑盛出，另爆香蔥白並炒散白飯，淋入調和剁椒醬與醬油的醬汁炒勻上色，再回鍋拌入炒蛋與蔥綠。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蔥香剁椒蛋炒飯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26514207"
+  },
+  {
+    "id": "d1-353",
+    "tier": 1,
+    "num": 618,
+    "name": "海苔聖誕樹飯糰",
+    "analysis": "將熟白飯與海苔粉拌勻後以三角飯糰模壓出樹形，表面擠上美乃滋斜紋與番茄醬點綴，頂端放上星星魚板即可完成。",
+    "reqs": {
+      "塑形": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "零技巧「聖誕樹飯糰」不失敗的聖誕節餐點。",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17188712"
+  },
+  {
+    "id": "d1-354",
+    "tier": 1,
+    "num": 619,
+    "name": "番茄荷包蛋雞肉豆包煨麵",
+    "analysis": "先煎出兩面金黃的荷包蛋取出，爆香蒜末蔥白並炒軟番茄後調味加水煮滾，再放入煎蛋、雞胸片、豆包條與麵條小火燜熟。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "番茄荷包蛋雞肉豆包煨麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16722879"
+  },
+  {
+    "id": "lazy-335",
+    "tier": 1,
+    "num": 620,
+    "name": "香蕉蛋糕（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "將香蕉打泥與中筋麵粉、無糖豆漿、雞蛋及微波融化的奶油拌成麵糊，倒入抹油玻璃保鮮盒微波三分半即可免烤箱脫模切片。",
+    "reqs": {
+      "備料": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易微波香蕉蛋糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14890045"
+  },
+  {
+    "id": "d1-355",
+    "tier": 1,
+    "num": 621,
+    "name": "韓式泡菜炒豆腐",
+    "analysis": "板豆腐切適口塊狀後下鍋煎炒至表面微黃上色，再加入韓式泡菜一同翻炒至均勻吸附酸辣醬汁即可裝盤。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "新手也能完成！韓式泡菜炒豆腐",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26289316"
+  },
+  {
+    "id": "lazy-336",
+    "tier": 1,
+    "num": 622,
+    "name": "蒜香雞肉串（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "去骨雞腿切小塊後與蒜片、醬油、辣椒粉、黑胡椒及香油抓醃入味，以泡水竹籤串起，入氣炸鍋定溫分兩段氣炸熟透。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸雞肉串",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24570983"
+  },
+  {
+    "id": "d1-356",
+    "tier": 1,
+    "num": 623,
+    "name": "拌醬炒繽紛鮮蔬",
+    "analysis": "將紅蘿蔔、玉米筍、青花椰菜與木耳分切後依序入加油鹽的沸水汆燙保脆，再以薑絲爆香回鍋搭配拌醬與胡椒鹽嗆水快炒。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "繽紛鮮蔬炒拌麵醬",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26714505"
+  },
+  {
+    "id": "d1-357",
+    "tier": 1,
+    "num": 624,
+    "name": "地瓜蔬果胡麻沙拉",
+    "analysis": "將奇異果、蘋果與酪梨分切，紫洋蔥切絲泡冰水去嗆味瀝乾，與烤地瓜、水煮蛋及核桃依序排盤後淋上胡麻醬並撒白芝麻。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "日式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "地瓜蔬果輕食沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24981830"
+  },
+  {
+    "id": "d1-358",
+    "tier": 1,
+    "num": 625,
+    "name": "牛肉酪梨蛋馬芬堡",
+    "analysis": "備妥洋蔥絲與酪梨片後依序煎熟荷包蛋及牛五花洋蔥，將加熱後的馬芬堡夾入配料並以美乃滋、素蠔油與胡椒鹽調味組裝。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "牛肉酪梨馬芬堡",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26523748"
+  },
+  {
+    "id": "d1-359",
+    "tier": 1,
+    "num": 626,
+    "name": "香炒純素辣椒油",
+    "analysis": "新鮮辣椒洗淨切小圈後先入平底鍋以小火略炒收乾水氣，再倒入沙拉油轉中小火翻炒釋出辣香即成簡易純素辣椒醬。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "自製辣椒醬2/素/簡單/10分鐘/零失敗 by Helen（海倫小姐）",
+    "recipeUrl": "https://icook.tw/recipes/453512"
+  },
+  {
+    "id": "lazy-337",
+    "tier": 1,
+    "num": 627,
+    "name": "酥皮年糕（冷凍酥皮氣炸版）",
+    "isLazy": true,
+    "analysis": "以解凍的市售冷凍酥皮包裹切片年糕並壓實四邊戳孔，刷上蛋黃液後入氣炸鍋定溫烤至外酥內軟，免開油鍋即可享用。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸酥皮年糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15937872"
+  },
+  {
+    "id": "d1-360",
+    "tier": 1,
+    "num": 628,
+    "name": "涼拌沙拉綠竹筍",
+    "analysis": "帶殼綠竹筍冷水入鍋加鹽與生米煮熟去苦，關火原湯浸泡冷卻鎖住甜度後去殼修除粗纖維，切滾刀塊冰鎮佐美乃滋享用。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "沙拉筍 by 阿朵廚房",
+    "recipeUrl": "https://icook.tw/recipes/491657"
+  },
+  {
+    "id": "d1-361",
+    "tier": 1,
+    "num": 629,
+    "name": "番茄蛋花貢丸湯",
+    "analysis": "牛番茄切片先以油鍋炒軟釋出茄紅素，加水煮滾下貢丸煮五分鐘後轉小火畫圈淋入蛋液，最後以鹽、蔥花與香油調味。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "番茄蛋花貢丸湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25460037"
+  },
+  {
+    "id": "lazy-338",
+    "tier": 1,
+    "num": 630,
+    "name": "青江菜滑蛋（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "青江菜洗淨手撕成小塊加水微波燙熟瀝乾，直接拌入蛋液、鹽與白胡椒分段微波並反覆攪拌至凝固，全程免動刀免開火。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "青江菜+蛋 by Ting",
+    "recipeUrl": "https://icook.tw/recipes/495951"
+  },
+  {
+    "id": "d1-362",
+    "tier": 1,
+    "num": 631,
+    "name": "五香毛豆",
+    "analysis": "毛豆莢洗淨並剪去兩端邊角助入味，與八角及鹽冷水下鍋煮滾約三分鐘至喜愛軟度，熟成後立即撈出防泡爛。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "五香毛豆",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24765500"
+  },
+  {
+    "id": "d1-363",
+    "tier": 1,
+    "num": 632,
+    "name": "優格鮪魚玉米沙拉",
+    "analysis": "小黃瓜切小丁加鹽抓醃十分鐘逼出多餘水分，拌入瀝乾汁液的鮪魚罐頭、玉米粒與無調味優格即成清爽輕食沙拉。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "優格鮪魚玉米沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26100459"
+  },
+  {
+    "id": "d1-364",
+    "tier": 1,
+    "num": 633,
+    "name": "橄欖油鹽味毛豆",
+    "analysis": "毛豆洗淨瀝乾後投入加鹽滾水汆燙兩分鐘撈起，趁熱撒上海鹽並淋入橄欖油拌勻即可品嚐清爽原味。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鹽味毛豆",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24708258"
+  },
+  {
+    "id": "d1-365",
+    "tier": 1,
+    "num": 634,
+    "name": "烏醋紅蔥乾拌麵佐太陽蛋",
+    "analysis": "於碗底先調好烏醋、醬油與紅蔥酥油拌醬並煎出半熟太陽蛋，另煮熟陽春麵與小白菜徹底瀝乾趁熱拌勻，鋪上煎蛋上桌。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "烏醋乾拌麵佐太陽蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26745138"
+  },
+  {
+    "id": "d1-366",
+    "tier": 1,
+    "num": 635,
+    "name": "檸檬薄荷小黃瓜椰汁飲",
+    "analysis": "小黃瓜切塊與去籽檸檬汁、蜂蜜、椰汁、薄荷葉及冰塊入果汁機打勻，以細篩過濾果渣即成清涼消暑飲品。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "檸檬小黃瓜椰汁",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24919308"
+  },
+  {
+    "id": "d1-367",
+    "tier": 1,
+    "num": 636,
+    "name": "貢丸海帶芽枸杞蛋花湯",
+    "analysis": "冷凍貢丸冷水下鍋煮滾，投入泡發的海帶芽與枸杞並以鹽和白胡椒調味，攪出湯漩渦後順筷淋入蛋液關火燜出細緻蛋花。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "貢丸海帶枸杞蛋花湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26881825"
+  },
+  {
+    "id": "lazy-339",
+    "tier": 1,
+    "num": 637,
+    "name": "打拋風綠咖哩豬肉豆腐（調理包懶人版）",
+    "isLazy": true,
+    "analysis": "板豆腐切塊煎香並依序炒軟番茄丁、豬肉絲與豆干丁，倒入以熱水調勻的市售綠咖哩醬包與魚露小火煮十分鐘入味。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "快手熱炒",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易打拋豬（適合便當菜）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14730279"
+  },
+  {
+    "id": "d1-368",
+    "tier": 1,
+    "num": 638,
+    "name": "經典蛋沙拉吐司",
+    "analysis": "雞蛋冷水入鍋控時煮熟後冰鎮剝殼，將蛋黃拌勻美乃滋、鹽與黑胡椒再混入壓碎蛋白，厚塗於烤熱吐司中對切享用。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "蛋沙拉吐司 by 在美國廚房做菜的日常",
+    "recipeUrl": "https://icook.tw/recipes/352047"
+  },
+  {
+    "id": "d1-369",
+    "tier": 1,
+    "num": 639,
+    "name": "洋蔥炒雞柳",
+    "analysis": "雞柳切適口塊狀以醬油和少許油抓醃，先爆香蒜末炒軟洋蔥絲，平鋪雞柳嗆水加蓋燜一分鐘後翻面拌入蔥綠炒熟。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "洋蔥炒雞柳（家常菜）（一鍋到底之簡單料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15912442"
+  },
+  {
+    "id": "d1-370",
+    "tier": 1,
+    "num": 640,
+    "name": "蒜香小黃瓜炒黑輪蛋",
+    "analysis": "小黃瓜與黑輪切滾刀塊，爆香蒜頭先煎香黑輪，下小黃瓜撒胡椒鹽快拌兩下保脆，最後推至鍋邊滑炒雞蛋合勻起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "小黃瓜炒黑輪",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25004255"
+  },
+  {
+    "id": "d1-371",
+    "tier": 1,
+    "num": 641,
+    "name": "涼拌蒜香素雞",
+    "analysis": "素雞入滾水汆燙三分鐘後立即置入冰塊水冷卻保持彈嫩，切片與蒜末、蔥花、辣椒及醬油烏醋香油醬汁拌勻冷藏入味。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "涼拌素雞",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26681130"
+  },
+  {
+    "id": "lazy-340",
+    "tier": 1,
+    "num": 642,
+    "name": "麻辣毛豆肉絲（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "豬里肌絲以香油、醬油與太白粉抓拌後先微波熟成，另將花椒辣椒與櫻花蝦拌油微波爆香，最後合入毛豆與鹽水再微波三分鐘完成。",
+    "reqs": {
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "川菜",
+      "快手熱炒",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "麻辣毛豆炒肉絲",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24751953"
+  },
+  {
+    "id": "d1-372",
+    "tier": 1,
+    "num": 643,
+    "name": "肉鬆小羊造型飯糰",
+    "analysis": "以三角飯糰模包入肉鬆壓塑出飯糰主體，再剪裁海苔搭配起司片、黑芝麻與白飯團拼貼出小羊耳朵與五官造型。",
+    "reqs": {
+      "塑形": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "零技巧「小羊飯糰」咩咩咩～～",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16562716"
+  },
+  {
+    "id": "lazy-341",
+    "tier": 1,
+    "num": 644,
+    "name": "蜜糖酥脆吐司邊（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "吐司邊均勻抓裹融化奶油與蜂蜜液並分兩階段撒上二砂糖，以氣炸鍋兩段控溫烘烤至深金黃掛霜，出爐平鋪放涼即酥脆如餅乾。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "烘焙甜點",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸復刻：低糖版蜜糖吐司邊",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25436533"
+  },
+  {
+    "id": "d1-373",
+    "tier": 1,
+    "num": 645,
+    "name": "乾煎低脂雞肉末",
+    "analysis": "蒜頭與辣椒切碎後起鍋爆香，放入雞絞肉拌炒至金黃熟透，再淋入醬油膏與辣椒快炒均勻即可起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "《簡單便當菜》乾煎低脂雞肉末",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14753775"
+  },
+  {
+    "id": "d1-374",
+    "tier": 1,
+    "num": 646,
+    "name": "素香南瓜粥",
+    "analysis": "南瓜、洋蔥與木耳切丁後與雪白菇、高麗菜及油蔥酥依序炒香，加入高湯與熟白飯煮至軟綿，起鍋前灑芹菜珠與白胡椒鹽提味。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "素香南瓜粥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25254720"
+  },
+  {
+    "id": "lazy-342",
+    "tier": 1,
+    "num": 647,
+    "name": "泡菜香腸海苔手捲（免開火懶人版）",
+    "isLazy": true,
+    "analysis": "免開火直接以熟白飯鋪平於韓式海苔並留出收口，放上現成泡菜與香腸條緊實捲起對切即成快手宵夜。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "簡單零失敗｜宵夜手捲 by viola料理師",
+    "recipeUrl": "https://icook.tw/recipes/496987"
+  },
+  {
+    "id": "lazy-343",
+    "tier": 1,
+    "num": 648,
+    "name": "白菜豆腐味噌湯（即食湯粉懶人版）",
+    "isLazy": true,
+    "analysis": "白菜、板豆腐與胡蘿蔔切塊後分批下水煮滾，直接以即食味噌湯粉搭配少許鹽調味，盛碗撒蔥花即成。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "白菜豆腐味增湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24129082"
+  },
+  {
+    "id": "d1-375",
+    "tier": 1,
+    "num": 649,
+    "name": "醬香番茄炒蛋",
+    "analysis": "雞蛋先入鍋煎至半熟盛出，番茄切丁加水炒軟出汁後將蛋回鍋，以醬油與番茄醬拌勻試味起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蕃茄炒蛋🍅",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24905566"
+  },
+  {
+    "id": "d1-376",
+    "tier": 1,
+    "num": 650,
+    "name": "樹子小魚乾炒山蘇",
+    "analysis": "山蘇摘去硬梗洗淨、小魚乾沖洗瀝乾，爆香薑絲辣椒與小魚乾後下山蘇嗆料酒，加入捏裂破布子與少許水燜炒收汁。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "爆炒山蘇（低醣生酮餐）（家常菜）（下酒菜）（快速料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15899951"
+  },
+  {
+    "id": "d1-377",
+    "tier": 1,
+    "num": 651,
+    "name": "優格檸檬地瓜抹醬",
+    "analysis": "地瓜去皮以電鍋蒸熟放涼後壓成細泥，依序拌入檸檬汁、優格與橄欖油調勻即成清爽抹醬。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "地瓜抹醬",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14393274"
+  },
+  {
+    "id": "d1-378",
+    "tier": 1,
+    "num": 652,
+    "name": "香辣酸香萬用沾醬",
+    "analysis": "將辣油、醬油與完熟米醋依等比例調合拌勻，快速完成微辣解膩的家常佐餐沾醬。",
+    "reqs": {
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "台式"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "萬用沾醬 by 椒鹽貓",
+    "recipeUrl": "https://icook.tw/recipes/484060"
+  },
+  {
+    "id": "d1-379",
+    "tier": 1,
+    "num": 653,
+    "name": "優格小黃瓜鮪魚沙拉",
+    "analysis": "小黃瓜抹鹽搓揉靜置後沖洗擦乾刨薄片，與濾乾湯汁的水煮鮪魚及玉米粒混合，拌入無糖優格、胡椒鹽與義式香料即可。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "日式"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "小黃瓜鮪魚沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24900077"
+  },
+  {
+    "id": "d1-380",
+    "tier": 1,
+    "num": 654,
+    "name": "味噌貢丸蛋花湯",
+    "analysis": "貢丸劃十字刀入水同煮，味噌先以溫水調散後倒入湯鍋中火煮至貢丸綻開，淋入蛋液順時鐘攪出滑嫩蛋花。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "味增貢丸蛋花湯（簡單料理）（快速料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17215838"
+  },
+  {
+    "id": "lazy-344",
+    "tier": 1,
+    "num": 655,
+    "name": "地瓜Q餅（鬆餅機免炸版）",
+    "isLazy": true,
+    "analysis": "地瓜去皮蒸熟後與木薯粉以切碎調理機攪打成團並分切揉圓，放入預熱鬆餅機壓烤三至四分鐘，免油炸呈現Q彈口感。",
+    "reqs": {
+      "蒸燉": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "零技巧「地瓜Q餅」兩步驟兩材料簡單完成！",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16221490"
+  },
+  {
+    "id": "d1-381",
+    "tier": 1,
+    "num": 656,
+    "name": "焦邊家常荷包蛋",
+    "analysis": "室溫雞蛋貼近熱鍋鍋面打入防散開，以炒匙推油繞邊導熱煎出微焦裙邊，翻面煎熟後斜鍋瀝油即可盛盤。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "家常荷包蛋 (家常菜懶人包) by Amy's Kitchen",
+    "recipeUrl": "https://icook.tw/recipes/479564"
+  },
+  {
+    "id": "lazy-345",
+    "tier": 1,
+    "num": 657,
+    "name": "檸檬杯子蛋糕（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "檸檬皮屑拌糖後依序拌入蛋液、牛奶、麵粉泡打粉與融化奶油，分裝小杯以微波爐加熱兩分鐘再淋現擠檸檬汁與糖粉。",
+    "reqs": {
+      "備料": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "檸檬蛋糕 - 簡易微波爐版",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16048181"
+  },
+  {
+    "id": "lazy-346",
+    "tier": 1,
+    "num": 658,
+    "name": "南瓜紅蘿蔔蝦仁濃湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "南瓜與紅蘿蔔切塊加水入電鍋蒸至軟爛，以果汁機打泥過篩後小火煮熱，最後搭配煎香蝦仁與黑胡椒點綴上桌。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "南瓜紅蘿蔔蝦仁濃湯【電鍋MIX果汁機版】",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25350024"
+  },
+  {
+    "id": "d1-382",
+    "tier": 1,
+    "num": 659,
+    "name": "蒜炒小魚乾",
+    "analysis": "小魚乾先沖洗去除多餘鹽分瀝乾，下鍋與蒜碎拌炒後加開水中火翻炒收乾水分，起鍋前撒胡椒粉與青蔥花拌勻。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "👩🏻‍🍳蒜炒小魚干",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24699615"
+  },
+  {
+    "id": "d1-383",
+    "tier": 1,
+    "num": 660,
+    "name": "日式蔥蒜油拌麵",
+    "analysis": "麵條煮熟瀝乾，將白醋、蠔油與醬油混合蔥花蒜泥後淋上燒熱至冒煙的食用油熗香，拌入麵條再灑海苔絲與柴魚。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "日式油拌麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25135090"
+  },
+  {
+    "id": "lazy-347",
+    "tier": 1,
+    "num": 661,
+    "name": "青醬太陽酥（市售酥皮簡化版）",
+    "isLazy": true,
+    "analysis": "以市售冷凍酥皮裁圓夾入青醬，周邊放射狀切條並各扭轉兩次成太陽花造型，刷蛋液撒白芝麻後入烤箱高溫烤至金黃。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【超簡單小吃】青醬太陽酥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13228630"
+  },
+  {
+    "id": "d1-384",
+    "tier": 1,
+    "num": 662,
+    "name": "青紅椒洋蔥炒蛋",
+    "analysis": "雞蛋先炒至八分熟盛出，原鍋炒香洋蔥、蒜末、木耳絲與青紅椒至斷生，再倒回炒蛋加鹽並淋入醬油太白粉水快炒均勻。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "青紅椒洋蔥炒蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25813676"
+  },
+  {
+    "id": "lazy-348",
+    "tier": 1,
+    "num": 663,
+    "name": "韓式泡菜豬肉炊飯（電子鍋懶人版）",
+    "isLazy": true,
+    "analysis": "白米、豬肉片、韓式泡菜與泡菜汁全數放入電子鍋加水一鍵炊煮，開蓋拌勻試味微調鹹度並搭配荷包蛋即可。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "電子鍋「泡菜豬肉飯」一鍵搞定、超省事。",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26327408"
+  },
+  {
+    "id": "d1-385",
+    "tier": 1,
+    "num": 664,
+    "name": "櫛瓜洋蔥乳酪烤餅",
+    "analysis": "櫛瓜刨絲擰乾多餘水分，拌入洋蔥、玉米粒、蛋液、麵粉泡打粉與乳酪絲成團，捏成扁餅抹橄欖油高溫烘烤至金黃香酥。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "煎烤兩相宜，味如薯餅的櫛瓜洋蔥乳酪餅／三明治🥪",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17315994"
+  },
+  {
+    "id": "lazy-349",
+    "tier": 1,
+    "num": 665,
+    "name": "蒜香奶油金針菇（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "金針菇去根撕束與蒜末、無鹽奶油包入鋁箔紙中，以氣炸鍋定溫加熱十五分鐘後撒香料粉與蔥花並淋上融化奶油。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蒜香奶油金針菇（氣炸鍋料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24198391"
+  },
+  {
+    "id": "lazy-350",
+    "tier": 1,
+    "num": 666,
+    "name": "楓糖優格烤吐司（半成品懶人版）",
+    "isLazy": true,
+    "analysis": "直接以市售全麥吐司取代自製派皮，依序抹上楓糖漿與無糖優格後入預熱烤箱烤至表面微金黃即成快手點心。",
+    "reqs": {
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡單免烤全麥吐司甜點",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24963434"
+  },
+  {
+    "id": "lazy-351",
+    "tier": 1,
+    "num": 667,
+    "name": "皮蛋瘦肉粥（電子鍋懶人版）",
+    "isLazy": true,
+    "analysis": "豬肉絲抓醃後與白米及半份皮蛋入電子鍋以粥模式免顧火煮綿，完成後再拌入剩餘皮蛋、鹽、胡椒與芹菜增添口感層次。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "免顧火「皮蛋瘦肉粥」電子鍋煮出綿密口感。",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26440976"
+  },
+  {
+    "id": "lazy-352",
+    "tier": 1,
+    "num": 668,
+    "name": "炸蝦造型飯糰（半成品懶人版）",
+    "isLazy": true,
+    "analysis": "將冷凍炒飯微波覆熱並把現成炸蝦噴油氣炸酥脆，鋪於海苔上包捲後以起司片點綴出金魚眼睛與魚鱗造型即可。",
+    "reqs": {
+      "炸烤": 1,
+      "塑形": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "好上手「金魚飯糰」包了整尾炸蝦好好吃～",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17160209"
+  },
+  {
+    "id": "d1-386",
+    "tier": 1,
+    "num": 669,
+    "name": "酪梨馬鈴薯蛋沙拉",
+    "analysis": "馬鈴薯丁與雞蛋以電鍋蒸熟後壓泥切丁，酪梨搗泥拌檸檬汁防氧化，最後與沙拉醬、葡萄乾及香蒜胡椒海鹽拌勻即可。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "日式"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "酪梨馬鈴薯蛋沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24984263"
+  },
+  {
+    "id": "lazy-353",
+    "tier": 1,
+    "num": 670,
+    "name": "五香滷豆干（慢燉鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將豆干與醬油、二砂糖、油、八角、甘草及清水全數投入定時萃取鍋免顧火滷煮兩小時，再靜置浸泡三小時入味即成。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "零失敗的私藏豆干~簡單入味~全營養萃取鍋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2073621"
+  },
+  {
+    "id": "lazy-354",
+    "tier": 1,
+    "num": 671,
+    "name": "蒜頭蛤蜊雞湯（電鍋懶人版）",
+    "isLazy": true,
+    "parentName": "蒜頭蛤蜊雞湯（初級）",
+    "analysis": "去骨雞腿汆燙去血水後，與吐沙蛤蜊、拍碎蒜頭及薑絲同入電鍋以外鍋兩杯水免顧火蒸煮，跳起加鹽調味即完成。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蛤蜊雞湯（電鍋簡易版）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11972374"
+  },
+  {
+    "id": "lazy-355",
+    "tier": 1,
+    "num": 672,
+    "name": "大腸包小腸（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將市售糯米腸與香腸退冰噴油放入氣炸鍋定溫翻面烤熟，從尾部剪開米腸鋪上蒜片與九層塔再夾入香腸即可。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "大腸包小腸—新手0️⃣失敗 by 喬伊廚房",
+    "recipeUrl": "https://icook.tw/recipes/479443"
+  },
+  {
+    "id": "d1-387",
+    "tier": 1,
+    "num": 673,
+    "name": "沙茶梅花牛炒空心菜",
+    "analysis": "熱油爆香蒜片後下梅花牛肉片炒至變色，依序加入沙茶醬、醬油、米酒與糖鹽，最後下空心菜與辣椒拌炒熟軟入味即可。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "沙茶牛炒空心菜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25606955"
+  },
+  {
+    "id": "d1-388",
+    "tier": 1,
+    "num": 674,
+    "name": "蒜辣清蒸豬肉小黃瓜捲",
+    "analysis": "豬里肌肉片包捲小黃瓜塊，刷上黑麻油、醬油與蒜蔥辣末後入電鍋蒸熟，搭配涼拌小黃瓜絲、白煮蛋與蒸地瓜組合成盤。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "中式家常",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "豬里肌肉片捲小黃瓜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24958960"
+  },
+  {
+    "id": "lazy-356",
+    "tier": 1,
+    "num": 675,
+    "name": "氣炸香烤櫛瓜（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "櫛瓜洗淨切片鋪於烘焙紙上噴橄欖油，放入氣炸鍋定溫分段翻面烤熟，起鍋撒上綜合調味粉即可快速上菜。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸櫛瓜（超簡單！零廚藝）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16211656"
+  },
+  {
+    "id": "lazy-357",
+    "tier": 1,
+    "num": 676,
+    "name": "黑胡椒棒棒腿（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "棒棒腿劃刀或叉孔後以醬油、粗粒黑胡椒、蒜片與米酒冷藏翻面醃透，移入電鍋以外鍋一杯水蒸熟即成下飯主菜。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "黑胡椒棒棒腿（懶人下飯菜）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17296334"
+  },
+  {
+    "id": "lazy-358",
+    "tier": 1,
+    "num": 677,
+    "name": "肉桂烤蘋果（電子鍋懶人版）",
+    "isLazy": true,
+    "analysis": "蘋果去核挖空後層疊填入肉桂糖與奶油，加入水或白酒以電子鍋白米模式一鍵燜煮至軟嫩化口，佐冰淇淋享用。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "電子鍋「烤蘋果」節慶感甜品、入口即化。",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26993353"
+  },
+  {
+    "id": "d1-389",
+    "tier": 1,
+    "num": 678,
+    "name": "青花椰苗酪梨水果沙拉",
+    "analysis": "將青花椰苗洗淨鋪底，依序擺上切片酪梨、紅龍果、水煮蛋、藍莓、堅果與起司即成零開火清爽沙拉。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "日式"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "青花椰苗酪梨夏日沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26323296"
+  },
+  {
+    "id": "d1-390",
+    "tier": 1,
+    "num": 679,
+    "name": "涼拌和風芥子四季豆",
+    "analysis": "四季豆撕除老筋切段，入加鹽與少許油的沸水大火汆燙後立刻冰鎮鎖脆，徹底瀝乾拌入蒜丁、辣椒片、和風芥子醬與海苔香鬆。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "中式家常"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "涼拌和風四季豆(簡單料理)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26660077"
+  },
+  {
+    "id": "lazy-359",
+    "tier": 1,
+    "num": 680,
+    "name": "芝心馬鈴薯酥（抓餅氣炸簡化版）",
+    "isLazy": true,
+    "analysis": "馬鈴薯蒸煮壓泥加牛奶黑胡椒調味，與起司絲包入市售軟化手抓餅封口，刷蛋黃液撒黑芝麻以氣炸鍋定溫烤至外酥牽絲。",
+    "reqs": {
+      "蒸燉": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "芝心馬鈴薯酥",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16913977"
+  },
+  {
+    "id": "lazy-360",
+    "tier": 1,
+    "num": 681,
+    "name": "地瓜麻糬（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "糯米粉加水與油拌勻後以微波爐加熱成糰省去蒸搗工序，滾上玉米澱粉壓扁包入蒸熟地瓜收口並沾裹芝麻即成軟Q麻糬。",
+    "reqs": {
+      "蒸燉": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【簡易好食】地瓜麻糬",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16665976"
+  },
+  {
+    "id": "d1-391",
+    "tier": 1,
+    "num": 682,
+    "name": "地瓜飯",
+    "analysis": "將地瓜去皮切塊鋪於洗淨的白米上，淋入少許沙拉油增亮防沾，以米水 1:1 比例放入電鍋蒸熟即可。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "地瓜飯(簡單)",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13868322"
+  },
+  {
+    "id": "d1-392",
+    "tier": 1,
+    "num": 683,
+    "name": "洋蔥番茄排骨蛋花湯",
+    "analysis": "小排骨先汆燙去血水雜質後小火煮軟，再入番茄塊與洋蔥絲熬出清甜，最後調味並淋入蛋液與香油以餘溫燜熟。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "洋蔥番茄排骨蛋花湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16872047"
+  },
+  {
+    "id": "d1-393",
+    "tier": 1,
+    "num": 684,
+    "name": "橄欖油鹽味毛豆仁",
+    "analysis": "將洗淨的毛豆仁投入加鹽滾水中汆燙 3 分鐘至熟脆，撈起瀝乾水分後趁熱拌入橄欖油提香即成。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "台式"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "橄欖油鹽味毛豆仁",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15182446"
+  },
+  {
+    "id": "d1-394",
+    "tier": 1,
+    "num": 685,
+    "name": "豆腐味噌湯",
+    "analysis": "板豆腐切塊入滾水煮熟，再將味噌以 1:10 比例兌水調開倒入鍋中煮滾熄火，最後撒上蔥末即可。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "豆腐味噌湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17130352"
+  },
+  {
+    "id": "d1-395",
+    "tier": 1,
+    "num": 686,
+    "name": "小獅子肉鬆吐司",
+    "analysis": "去邊吐司切塊抹上美乃滋並疊放起司片烤至金黃，取出後於周圍抹醬沾裹肉鬆，再以海苔與美乃滋點綴成小獅子造型。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "好療癒「小獅子肉鬆吐司」簡單零技巧！！",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15584574"
+  },
+  {
+    "id": "d1-396",
+    "tier": 1,
+    "num": 687,
+    "name": "清炒蒜苔",
+    "analysis": "蒜苔切斜段後與蒜片熱油爆香拌炒，淋入半碗水加蓋燜煮約 2 分鐘至熟脆，開蓋以鹽調味即成。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒蒜苔",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16851796"
+  },
+  {
+    "id": "d1-397",
+    "tier": 1,
+    "num": 688,
+    "name": "青菜蛋花湯",
+    "analysis": "大陸妹洗淨切段入滾水煮 1 至 2 分鐘，順勢淋入蛋液並加入紫菜、鹽、胡椒粉與味醂調味，起鍋前滴香油提香。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "青菜蛋花湯（大陸妹）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25087902"
+  },
+  {
+    "id": "lazy-361",
+    "tier": 1,
+    "num": 689,
+    "name": "培根炒高麗菜（微波懶人版）",
+    "isLazy": true,
+    "analysis": "將高麗菜、培根與蒜頭拌入少許橄欖油，分兩段以 700W 微波加熱共 5 分鐘，中途翻拌並以鹽調味即免開火完成。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "高麗菜炒培根/微波料理/Gourlab/懶人食尚",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16580902"
+  },
+  {
+    "id": "lazy-362",
+    "tier": 1,
+    "num": 690,
+    "name": "人蔘枸杞雞腿湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將洗淨的雞腿與新鮮人蔘放入內鍋加水淹過，以電鍋外鍋 250cc 水一鍵燉熟，出鍋再放入枸杞、鹽與胡椒調味。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【大同電鍋】超簡易人蔘枸杞鷄腿湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16501740"
+  },
+  {
+    "id": "d1-398",
+    "tier": 1,
+    "num": 691,
+    "name": "剝皮辣椒蛋捲",
+    "analysis": "剝皮辣椒切碎混入打散的鹽味蛋液，入平底鍋小火煎至半凝後捲成型並煎熟，切塊即可上桌。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "剝皮辣椒蛋捲",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26832778"
+  },
+  {
+    "id": "d1-399",
+    "tier": 1,
+    "num": 692,
+    "name": "時蔬水果胡麻沙拉碗",
+    "analysis": "洋蔥切絲以冰水浸泡 10 分鐘去除辛辣，再將蒸地瓜、水煮蛋、番茄與蘋果切適口大小擺盤，撒白芝麻並淋上胡麻醬即成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "日式",
+      "西式／法餐"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "時蔬水果沙拉碗",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24971725"
+  },
+  {
+    "id": "d1-400",
+    "tier": 1,
+    "num": 693,
+    "name": "豆漿豆腐胡麻冷麵",
+    "analysis": "將麵條水煮 6 分鐘撈起入碗，再以果汁機把嫩豆腐、無糖豆漿、醬油、糖與胡麻醬打勻成濃郁冷湯底，鋪上小黃瓜絲、水煮蛋與雞胸肉即可享用。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "豆漿豆腐彩虹冷麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26531490"
+  },
+  {
+    "id": "d1-401",
+    "tier": 1,
+    "num": 694,
+    "name": "日式照燒烤飯糰",
+    "analysis": "將煮熟放涼的白飯拌香鬆手捏成緊實飯糰，以水、醬油與味醂調出照燒醬，入鍋小火慢煎各面並適時補醬煎出微焦米香。",
+    "reqs": {
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "烤飯糰",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16405714"
+  },
+  {
+    "id": "d1-402",
+    "tier": 1,
+    "num": 695,
+    "name": "薑絲炒皇宮菜",
+    "analysis": "皇宮菜摘除老梗洗淨瀝乾，先以小火將老薑絲煸香微皺並撒鹽，再放入皇宮菜加蓋蒸炒 1 分鐘後開蓋翻炒至翠綠。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1
+    },
+    "tags": [
+      "台式",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "炒皇宮菜  (簡單家常菜懶人包) by Amy's Kitchen",
+    "recipeUrl": "https://icook.tw/recipes/492867"
+  },
+  {
+    "id": "lazy-363",
+    "tier": 1,
+    "num": 696,
+    "name": "XO醬紅白蘿蔔湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "紅白蘿蔔去皮切塊後與香菇高湯粉、清水直接放入電鍋蒸煮至軟透，盛碗撒上蔥花並以熱湯沖淋市售魩魚 XO 醬提鮮。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "魩魚XO醬紅白蘿蔔湯 電鍋料理",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24964307"
+  },
+  {
+    "id": "d1-403",
+    "tier": 1,
+    "num": 697,
+    "name": "奶油煎蛋越式開放麵包",
+    "analysis": "將越式麵包剖開烤 3 分鐘後趁熱抹上奶油，另以橄欖油煎熟雞蛋，依序鋪疊生菜、番茄片、蘋果片與煎蛋組裝即成。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "炸烤": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "西式／法餐"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "開放式奶油蛋生菜越式麵包",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26538027"
+  },
+  {
+    "id": "d1-404",
+    "tier": 1,
+    "num": 698,
+    "name": "時蔬清炒板豆腐",
+    "analysis": "板豆腐切條先與蒜末乾煎出豆香，依序加入金針菇、海帶芽與少許水拌煮，最後下莧菜快炒並以鹽和粗黑胡椒粒調味。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "R2飲食 時蔬清炒豆腐",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25024226"
+  },
+  {
+    "id": "lazy-364",
+    "tier": 1,
+    "num": 699,
+    "name": "鰹魚清湯麵（高湯包懶人版）",
+    "isLazy": true,
+    "analysis": "以市售鰹魚高湯包取代手工熬高湯，滾水熬煮 3 至 5 分鐘並以鹽和味醂調出清爽湯底，另鍋煮麵與汆燙小松菜後組合即成。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清湯麵（鰹魚高湯風味）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26536327"
+  },
+  {
+    "id": "d1-405",
+    "tier": 1,
+    "num": 700,
+    "name": "家常甜不辣辣炒年糕",
+    "analysis": "將高湯煮滾後下入韓式年糕、甜不辣、蔬菜與辣醬、辣椒粉及糖拌煮，再放入水煮蛋轉中小火邊翻動防黏底，收至醬汁濃稠即可撒芝麻起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "韓式／南洋",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "(超簡單+零失敗) 辣炒年糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2222330"
+  },
+  {
+    "id": "d1-406",
+    "tier": 1,
+    "num": 701,
+    "name": "核桃酪梨開放式三明治",
+    "analysis": "歐包略烤酥香，另煮 8 分鐘水煮蛋並將蘋果切片泡鹽水防氧化，依序於麵包上鋪疊酪梨、蘋果、水煮蛋與藍莓，撒碎核桃淋蜂蜜即成。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "炸烤": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "碎核桃酪梨開放式三明治",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24987502"
+  },
+  {
+    "id": "lazy-365",
+    "tier": 1,
+    "num": 702,
+    "name": "養生香菇雞湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將雞肉與香菇先各自汆燙去雜質，連同薑片、紅棗與枸杞放入燉盅注入熱水封膜，以電鍋外鍋一杯水蒸熟後加鹽調味即湯清味甜。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "年菜募集-養生香菇雞湯（電鍋料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25360229"
+  },
+  {
+    "id": "d1-407",
+    "tier": 1,
+    "num": 703,
+    "name": "橄欖油涼拌毛豆薏仁",
+    "analysis": "毛豆仁水煮放涼，薏仁洗淨免浸泡以電鍋分兩次加水蒸熟燜軟，瀝乾後與特級初榨橄欖油、海鹽及黑胡椒拌勻即成。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "西式／法餐"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "橄欖油涼拌毛豆薏仁",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24563178"
+  },
+  {
+    "id": "d1-408",
+    "tier": 1,
+    "num": 704,
+    "name": "洋蔥味噌鱸魚湯",
+    "analysis": "洋蔥切丁與薑絲加水加蓋煮滾 10 分鐘釋出甜味，再放入洗淨的鱸魚片、味噌與米酒，待湯再次煮滾即熄火撒蔥末。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "洋蔥味噌鱸魚湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17177900"
+  },
+  {
+    "id": "d1-409",
+    "tier": 1,
+    "num": 705,
+    "name": "蒜香清炒菠菜",
+    "analysis": "先將菠菜入滾水微加油焯燙約 1 分鐘去除澀味並撈起，再熱鍋爆香蒜末，放入菠菜快速翻炒並以鹽調味即成。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清炒菠菜 by 角落媽媽的家常餐桌",
+    "recipeUrl": "https://icook.tw/recipes/490299"
+  },
+  {
+    "id": "lazy-366",
+    "tier": 1,
+    "num": 706,
+    "name": "木乃伊熱狗酥（市售酥皮簡化版）",
+    "isLazy": true,
+    "analysis": "以市售冷凍起酥片取代手工麵皮，將酥皮兩側切條交錯包覆半根熱狗並刷蛋液，以 170°C 烘烤 15 分鐘後點綴起司與黑芝麻作眼睛。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "免纏繞「木乃伊熱狗」小小孩也能一起做！！",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15653382"
+  },
+  {
+    "id": "lazy-367",
+    "tier": 1,
+    "num": 707,
+    "name": "綠豆薏仁湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "綠豆與薏仁洗淨後直接連同內鍋水冷藏浸泡過夜，放入電鍋以外鍋 3 杯水免顧火蒸熟並燜半小時，最後拌入砂糖即完成。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "綠豆薏仁（電鍋、微微糖）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25714839"
+  },
+  {
+    "id": "lazy-368",
+    "tier": 1,
+    "num": 708,
+    "name": "焗烤馬鈴薯蛋沙拉（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "將雞蛋與馬鈴薯蒸熟放涼後壓碎，拌入鹽、黑胡椒與沙拉醬鋪平，撒上乳酪絲以氣炸鍋 200°C 烘烤 7 分鐘至表面金黃焗香。",
+    "reqs": {
+      "蒸燉": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "焗烤馬鈴薯蛋沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16272802"
+  },
+  {
+    "id": "d1-410",
+    "tier": 1,
+    "num": 709,
+    "name": "綜合菇蘿蔔排骨湯",
+    "analysis": "排骨先汆燙去血水，與切塊的紅白蘿蔔、香菇、杏鮑菇及金針菇加水煮滾，轉小火燜煮 30 分鐘後以鹽與芹菜珠提香。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "綜合菇蘿蔔排骨湯-簡易料理",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/13048352"
+  },
+  {
+    "id": "d1-411",
+    "tier": 1,
+    "num": 710,
+    "name": "紫菜豆腐蛋花湯",
+    "analysis": "滾水先下紫菜攪散，待再次大滾時畫圈淋入蛋液並用筷子快攪形成細緻蛋花，最後放入豆腐塊、鹽、香油與蔥花即可起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "紫菜蛋花湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16674236"
+  },
+  {
+    "id": "d1-412",
+    "tier": 1,
+    "num": 711,
+    "name": "烤玉米筍牛肉捲",
+    "analysis": "玉米筍先汆燙 5 分鐘至半熟，逐一以牛小排火鍋肉片包捲並均勻撒上鹽與香料粉，送入 200°C 烤箱烘烤 15 分鐘即完成。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "零廚藝超簡單玉米筍牛肉捲",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16362671"
+  },
+  {
+    "id": "lazy-369",
+    "tier": 1,
+    "num": 712,
+    "name": "蒜香烤馬鈴薯香腸（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "帶皮馬鈴薯切塊與香腸先汆燙 3 分鐘預熟，拌入現炒蒜油、鹽與黑胡椒後移入氣炸鍋 180°C 烘烤 15 分鐘，中途翻拌並於出爐撒蔥花。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蒜香烤馬鈴薯香腸",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16910708"
+  },
+  {
+    "id": "d1-413",
+    "tier": 1,
+    "num": 713,
+    "name": "鹽昆布味噌涼拌豆腐",
+    "analysis": "板豆腐切適口方塊，將味噌兌少許水調開拌裹每塊豆腐後盛盤，最後鋪上鹽昆布、白芝麻並略提鮮即完成免開火涼拌小菜。",
+    "reqs": {
+      "刀工": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "中式家常"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易家常日式涼拌菜-鹽昆布味噌豆腐",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26568266"
+  },
+  {
+    "id": "lazy-370",
+    "tier": 1,
+    "num": 714,
+    "name": "酥香板豆腐（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "板豆腐切塊表面刷油，以氣炸鍋 200°C 兩面各烘烤 15 分鐘取代油炸出外酥內嫩口感，搭配蒜末、辣椒、醬油、烏醋與糖調成的沾醬享用。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸板豆腐",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24392790"
+  },
+  {
+    "id": "d1-414",
+    "tier": 1,
+    "num": 715,
+    "name": "清炒木耳花椰菜",
+    "analysis": "綠花椰菜切小朵與黑木耳切塊同入滾水汆燙 2 分鐘，再熱油爆香薑絲後下鍋清炒 3 分鐘並以鹽調味。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清炒木耳花椰菜 by 哩哩愛煮",
+    "recipeUrl": "https://icook.tw/recipes/486430"
+  },
+  {
+    "id": "lazy-371",
+    "tier": 1,
+    "num": 716,
+    "name": "蒜香奶油馬鈴薯（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "帶皮刷淨的馬鈴薯先以電鍋蒸熟，劃刀刷上融化蒜末與義大利香料奶油，再入氣炸鍋 200°C 烤 12 分鐘並中途翻面。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蒜香奶油氣炸馬鈴薯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25596562"
+  },
+  {
+    "id": "d1-415",
+    "tier": 1,
+    "num": 717,
+    "name": "章魚造型飯糰",
+    "analysis": "明太子魚香腸汆燙對切並於底部劃三刀不切斷，白飯以模具壓出小飯糰，組合海苔條、黑芝麻與美乃滋完成章魚造型。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "塑形": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "超可愛「章魚飯糰」小朋友好愛♡",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17135731"
+  },
+  {
+    "id": "d1-416",
+    "tier": 1,
+    "num": 718,
+    "name": "免粉玉米豬肉餅",
+    "analysis": "豬絞肉加米酒與鹽拌出黏性，混入洋蔥細丁與瀝乾玉米粒分 6 份拍緊成球，入油鍋壓扁兩面煎至微焦熟透。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "《簡單便當菜》\n不用加粉的玉米肉餅",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14844987"
+  },
+  {
+    "id": "d1-417",
+    "tier": 1,
+    "num": 719,
+    "name": "花生芽沙茶湯麵",
+    "analysis": "搓去花生芽外皮並備妥時蔬，熱油炒香紅蘿蔔後加水與沙茶醬燜煮出味，依序下麵條、小白菜、花生芽及生豆包豆皮加鹽煮熟。",
+    "reqs": {
+      "刀工": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "綠豆芽？黃豆芽？這次花生芽😎\n 花生芽沙茶湯麵🍜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26870709"
+  },
+  {
+    "id": "d1-418",
+    "tier": 1,
+    "num": 720,
+    "name": "芒果蔬果沙拉",
+    "analysis": "萵苣生菜與小番茄洗淨瀝乾打底，擺入削皮切塊的芒果、蘋果片、水煮蛋、蒸地瓜與核桃，最後淋上日式和風醬即可。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "統籌": 1
+    },
+    "tags": [
+      "日式",
+      "西式／法餐"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "芒果蔬果沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25857784"
+  },
+  {
+    "id": "lazy-372",
+    "tier": 1,
+    "num": 721,
+    "name": "酥皮起司素熱狗（冷凍酥皮氣炸版）",
+    "isLazy": true,
+    "analysis": "冷凍酥皮對切略擀寬，將起司片包捲素熱狗後再以酥皮捲緊收口，表面劃三刀刷蛋液，入氣炸烤箱 170°C 烘烤 10 分鐘。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "[氣炸烤箱]酥皮起司素熱狗",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12918231"
+  },
+  {
+    "id": "d1-419",
+    "tier": 1,
+    "num": 722,
+    "name": "鮮菇炒蛋",
+    "analysis": "鮮香菇洗淨切片、雞蛋加鹽打勻；起油鍋將香菇炒至變色出汁收乾並加鹽調味，再倒入蛋液拌炒凝固熟透。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鮮菇炒蛋（低醣生酮餐）（家常菜）（10分鐘快速料理）（簡單料理）（清冰箱料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16534487"
+  },
+  {
+    "id": "d1-420",
+    "tier": 1,
+    "num": 723,
+    "name": "薑絲清炒小白菜",
+    "analysis": "小白菜洗淨切段並分開梗葉、嫩薑切細絲；大火熱油爆香薑絲後先下菜梗快炒至半透明，再入菜葉與鹽快炒 30 秒保翠綠起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒小白菜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26533949"
+  },
+  {
+    "id": "lazy-373",
+    "tier": 1,
+    "num": 724,
+    "name": "醬香無油炸雞（微波爐懶人版）",
+    "isLazy": true,
+    "analysis": "雞腿肉塊以花生醬、燒肉醬、美乃滋、蒜泥與芥末醃漬 15 分鐘，灑麵粉裹勻後以 1000W 微波加熱 7 分鐘熟透，換盤撒芝麻即成。",
+    "reqs": {
+      "備料": 1,
+      "火候": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "簡易微波爐醬油炸雞",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14763666"
+  },
+  {
+    "id": "d1-421",
+    "tier": 1,
+    "num": 725,
+    "name": "蒜香清炒芥蘭",
+    "analysis": "芥蘭芽撕去老莖粗絲洗淨，油熱後爆香蒜片，下芥蘭與辣椒片快炒 1 分鐘，嗆入米酒略炒並加鹽調味起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "清炒芥蘭 by 下班做料理",
+    "recipeUrl": "https://icook.tw/recipes/489667"
+  },
+  {
+    "id": "lazy-374",
+    "tier": 1,
+    "num": 726,
+    "name": "蒜香奶油鮭魚炊飯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "洗米入電鍋加醬油與玉米按鍵炊煮，鮭魚可先以奶油蒜蓉略煎增香，於煮飯結束前 10 分鐘擺上飯面續燜熟，起鍋淋蒜香醬油拌勻。",
+    "reqs": {
+      "備料": 1,
+      "煎炒": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "麵點主食",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "蒜香日式三文魚燉飯 ❤️ 電飯煲食譜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25398039"
+  },
+  {
+    "id": "lazy-375",
+    "tier": 1,
+    "num": 727,
+    "name": "紅棗地瓜薑湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "地瓜去皮切塊與紅棗、薑片加水入電鍋，外鍋 1 杯水蒸至鬆軟，跳起後加二砂再以外鍋半杯水續蒸融糖並微調甜度。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "紅棗地瓜薑湯（簡單料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12656218"
+  },
+  {
+    "id": "d1-422",
+    "tier": 1,
+    "num": 728,
+    "name": "泡菜高湯煮小黃瓜",
+    "analysis": "小黃瓜切 5mm 厚片汆燙 30 秒放涼，泡菜洗淨擰乾；小鍋煮滾泡菜、清酒、味醂與蠔油出香，入小黃瓜裹味後加昆布柴魚高湯拌煮收汁。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "中式家常"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "自製泡菜煮小黃瓜",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25035428"
+  },
+  {
+    "id": "lazy-376",
+    "tier": 1,
+    "num": 729,
+    "name": "玉米蛋花湯（罐頭高湯懶人版）",
+    "isLazy": true,
+    "analysis": "水煮滾後加入雞湯塊與市售玉米高湯罐頭拌勻，淋入打散蛋液成蛋花，再倒入玉米罐頭略調鹹淡即完成。",
+    "reqs": {
+      "蒸燉": 1,
+      "調味": 1,
+      "湯汁": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "玉米蛋花湯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17090557"
+  },
+  {
+    "id": "d1-423",
+    "tier": 1,
+    "num": 730,
+    "name": "番茄鮭魚炒蛋",
+    "analysis": "番茄與鮭魚切小塊、雞蛋加鹽打散；熱鍋先將鮭魚炒熟，下番茄炒出汁後倒入蛋液拌至凝固，撒蔥花與黑胡椒起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "火候": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "番茄鮭魚炒蛋",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25664894"
+  },
+  {
+    "id": "d1-424",
+    "tier": 1,
+    "num": 731,
+    "name": "蒜香清炒蘆筍",
+    "analysis": "蘆筍削去底部粗纖維切段、蒜頭切碎；熱油轉中火爆香蒜碎，下蘆筍、少許水與鹽拌炒約 3 分鐘至軟脆起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒蘆筍",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16916733"
+  },
+  {
+    "id": "lazy-377",
+    "tier": 1,
+    "num": 732,
+    "name": "奶油香蒜馬鈴薯片（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "馬鈴薯切薄片拌入融化奶油與鹽，氣炸鍋預熱 200°C 後先以 200°C 氣炸 6 分鐘，翻面再以 195°C 續炸 6 分鐘。",
+    "reqs": {
+      "刀工": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸鍋 奶油香蒜馬鈴薯",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23854167"
+  },
+  {
+    "id": "lazy-378",
+    "tier": 1,
+    "num": 733,
+    "name": "味噌鮭魚（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "鮭魚片以味噌醬、鹽與胡椒粉均勻醃漬 2 小時以上，入氣炸鍋 180°C 氣炸 15 分鐘並中途翻面，最後以 200°C 續烤 5 分鐘至表面微焦。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸味噌鮭魚",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25181997"
+  },
+  {
+    "id": "lazy-379",
+    "tier": 1,
+    "num": 734,
+    "name": "蓮藕蘋果排骨湯（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "排骨滾水汆燙洗淨，蘋果去皮切滾刀塊、蓮藕去皮切厚片，全部放入電鍋內鍋加水淹過食材，外鍋 1 杯水燉至跳起後加鹽調味。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "電鍋料理-蓮藕蘋果燉排骨",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26956116"
+  },
+  {
+    "id": "d1-425",
+    "tier": 1,
+    "num": 735,
+    "name": "薑絲清炒黑葉白菜",
+    "analysis": "黑葉白菜洗淨切段瀝乾，起油鍋爆香薑絲後先下菜梗再入菜葉，嗆料酒並灑鹽翻炒均勻起鍋。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "煎炒": 1,
+      "調味": 1
+    },
+    "tags": [
+      "中式家常",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "清炒黑葉白菜（家常菜）（素食料理）（簡單料理）（10分鐘快速料理）",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16692150"
+  },
+  {
+    "id": "d1-426",
+    "tier": 1,
+    "num": 736,
+    "name": "百香果酪梨水果沙拉",
+    "analysis": "酪梨、芒果與蘋果分別去皮切塊，挖取新鮮百香果果肉與果汁，全部入碗輕拌均勻即成清爽水果沙拉。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "酪梨水果沙拉 by 風曉晰",
+    "recipeUrl": "https://icook.tw/recipes/493123"
+  },
+  {
+    "id": "lazy-380",
+    "tier": 1,
+    "num": 737,
+    "name": "燒肉醬玉米筍肉捲（氣炸鍋懶人版）",
+    "isLazy": true,
+    "analysis": "玉米筍先汆燙再以肉片緊密包捲，排入氣炸鍋淋上適量燒肉醬，以 170°C 加熱 10 分鐘熟透。",
+    "reqs": {
+      "備料": 1,
+      "炸烤": 1,
+      "調味": 1,
+      "塑形": 1
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "氣炸鍋「玉米筍肉卷」超簡單！！",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26661160"
+  },
+  {
+    "id": "lazy-381",
+    "tier": 1,
+    "num": 738,
+    "name": "涼拌綠竹筍（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "竹筍削去底部粗面並開背，放入電鍋內鍋加水沒過、外鍋 2.5 杯水蒸熟，放涼削除粗皮即可搭配沙拉醬食用，餘筍泡原湯冷藏保鮮。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "蒸燉": 1
+    },
+    "tags": [
+      "台式",
+      "中式家常",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "夏日涼筍沙拉—新手0️⃣失敗 by 喬伊廚房",
+    "recipeUrl": "https://icook.tw/recipes/478659"
+  },
+  {
+    "id": "d1-427",
+    "tier": 1,
+    "num": 739,
+    "name": "希臘優格雞蛋沙拉",
+    "analysis": "水煮蛋切碎後拌入希臘優格、鹽與黑胡椒粒攪拌均勻，直接享用或夾抹吐司皆適宜。",
+    "reqs": {
+      "刀工": 1,
+      "備料": 1,
+      "調味": 1
+    },
+    "tags": [
+      "西式／法餐",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "優格雞蛋沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24974934"
+  },
+  {
+    "id": "d1-428",
+    "tier": 1,
+    "num": 740,
+    "name": "地瓜雞蛋沙拉",
+    "analysis": "地瓜去皮切塊與洗淨雞蛋同入電鍋蒸熟，蛋白切丁、蛋黃與地瓜加美乃滋壓泥拌勻，再混入蛋白丁以鹽與黑胡椒調味冷藏入味。",
+    "reqs": {
+      "刀工": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "西式／法餐"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "地瓜蛋沙拉 by 懶人蘿阿姨",
+    "recipeUrl": "https://icook.tw/recipes/494600"
+  },
+  {
+    "id": "lazy-382",
+    "tier": 1,
+    "num": 741,
+    "name": "豆腐溫沙拉（電鍋懶人版）",
+    "isLazy": true,
+    "analysis": "豆腐、蛋、冷凍花椰菜、洋蔥與紅蘿蔔絲排上瀝水托盤，電鍋外鍋加半杯水一鍵蒸熟，再將豆腐搗碎拌入配料並撒黑胡椒調味。",
+    "reqs": {
+      "備料": 1,
+      "蒸燉": 1,
+      "調味": 1
+    },
+    "tags": [
+      "日式",
+      "中式家常",
+      "懶人簡化"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "懶人料理|豆腐溫沙拉",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26881966"
+  },
+  {
     "id": "d2-1",
     "tier": 2,
     "num": 1,
@@ -21853,6 +27462,1610 @@
     "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14764213"
   },
   {
+    "id": "d3-105",
+    "tier": 3,
+    "num": 109,
+    "name": "蟹釀橙",
+    "analysis": "鮮蟹大火初蒸後放涼細拆蟹肉並剔除胃、腮、腸與心，將甜橙切蓋挖空果肉成盅，蟹肉拌勻黃酒、黑醋、鹽與鮮橙汁釀回橙中，再入鍋大火二次蒸熟鎖鮮。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 3,
+      "蒸燉": 3,
+      "調味": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "秋之蟹宴: 蟹釀橙 古代宮廷菜 (附影片 by 蝸煮",
+    "recipeUrl": "https://icook.tw/recipes/354208"
+  },
+  {
+    "id": "d3-106",
+    "tier": 3,
+    "num": 110,
+    "name": "烏魚米粉",
+    "analysis": "烏魚塊醃漬沾番薯粉炸酥，另鍋炒香蝦米、香菇、蔥蒜薑絲後加大骨熬煮鮮湯，續入紅蘿蔔與炸芋頭燉出甜味；同時另鍋燙熟米粉，最後調入烏醋、蔥油酥與炸蛋組裝上桌。",
+    "reqs": {
+      "刀工": 2,
+      "炸烤": 2,
+      "湯汁": 2,
+      "統籌": 3
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "麵點主食"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "香噴噴烏魚米粉 by 郭妹妹的廚房日記",
+    "recipeUrl": "https://icook.tw/recipes/359640"
+  },
+  {
+    "id": "d3-107",
+    "tier": 3,
+    "num": 111,
+    "name": "龍井蝦仁",
+    "analysis": "蝦仁剔除腸泥後以打發起泡的蛋白與太白粉上漿，先入鍋煎至半熟盛出；洗淨鍋具以小火慢炒泡開的龍井茶葉出香，再回鍋下蝦仁轉大火熗入紹興酒與鹽快炒收汁。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "煎炒": 2,
+      "調味": 2
+    },
+    "tags": [
+      "江浙／魯豫",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "龍井蝦仁 by 名古屋人妻（小廚房大料理）",
+    "recipeUrl": "https://icook.tw/recipes/399383"
+  },
+  {
+    "id": "d3-108",
+    "tier": 3,
+    "num": 112,
+    "name": "紅燒元蹄",
+    "analysis": "整隻豬蹄以蔥薑米酒汆燙擦乾，均勻抹生抽靜置一小時後入油鍋炸至兩面金黃走油定型；再爆香紅蔥頭、八角、桂皮與甘草，加醬油冰糖與清水文火慢燉兩小時至軟嫩不散。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "蒸燉": 3,
+      "炸烤": 3,
+      "調味": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "紅燒元蹄 by 波堤加加",
+    "recipeUrl": "https://icook.tw/recipes/284021"
+  },
+  {
+    "id": "d3-109",
+    "tier": 3,
+    "num": 113,
+    "name": "川味口水雞",
+    "analysis": "去骨雞腿冷水下香料鍋煮沸撇沫，轉小火微煮並關火燜泡熟透，立即冰水拔涼使皮爽肉嫩，抹薑黃油增色切塊；再以油潑辣子、陳醋、糖、蒜末與原雞湯調出麻辣酸鮮料汁淋拌。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "調味": 3
+    },
+    "tags": [
+      "川菜",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "川渝名菜口水雞 by 灶頭鑊尾",
+    "recipeUrl": "https://icook.tw/recipes/472144"
+  },
+  {
+    "id": "d3-110",
+    "tier": 3,
+    "num": 114,
+    "name": "賽螃蟹",
+    "analysis": "白菇撕絲燙熟與魚肉碎拌入蛋白，鹹蛋黃混生蛋黃調成金黃蛋液；分鍋以中小火慢炒蛋白魚肉碎呈蓬鬆蟹肉狀，再炒蛋黃醬鋪頂並淋薑末糖醋汁仿蟹鮮。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "煎炒": 3,
+      "調味": 2
+    },
+    "tags": [
+      "江浙／魯豫",
+      "快手熱炒"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "賽螃蟹 by Eileen",
+    "recipeUrl": "https://icook.tw/recipes/343949"
+  },
+  {
+    "id": "d3-111",
+    "tier": 3,
+    "num": 115,
+    "name": "荔枝肉",
+    "analysis": "豬後腿肉切三角塊並精準刻出不斷裂的十字花刀醃漬，彩椒洋蔥高油溫瞬時過油；肉塊沾麵粉與太白粉後手捏定型入鍋炸至捲曲金黃如荔枝，再裹上勾芡糖醋醬拌勻。",
+    "reqs": {
+      "刀工": 3,
+      "火候": 3,
+      "炸烤": 3,
+      "湯汁": 2
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "荔枝肉 by 趙梓翔",
+    "recipeUrl": "https://icook.tw/recipes/343794"
+  },
+  {
+    "id": "d3-112",
+    "tier": 3,
+    "num": 116,
+    "name": "紅蟳米糕宴客套餐",
+    "analysis": "糯米浸泡後挖孔蒸至八分熟，拌入麻油爆香燉煮的香菇干貝蝦米油飯；紅蟳刷洗拆殼除胃保蟹黃切塊覆於米糕上，與過篩兩次的蝦仁海膽蒸蛋同步上籠計時蒸熟，再另鍋快炒娃娃菜成套出餐。",
+    "reqs": {
+      "備料": 3,
+      "煎炒": 2,
+      "蒸燉": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "台式",
+      "國宴功夫菜",
+      "麵點主食"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "自己在家也能辦桌！一人饗宴：紅蟳米糕套餐 by 【天使姊姊Angel廚房】",
+    "recipeUrl": "https://icook.tw/recipes/442027"
+  },
+  {
+    "id": "lazy-270",
+    "tier": 3,
+    "num": 117,
+    "name": "胡椒豬肚雞湯（壓力鍋簡化版）",
+    "isLazy": true,
+    "analysis": "豬肚修除肥油後以鹽與白醋反覆搓洗去黏液除腥並汆燙，白胡椒粒略打碎小火炒香；全料入壓力鍋免顧火燉煮一小時至豬肚軟嫩，剪條回鍋撈油濾渣調味。",
+    "reqs": {
+      "備料": 3,
+      "蒸燉": 2,
+      "調味": 2
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "燉滷煲湯",
+      "懶人簡化"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "胡椒豬肚雞湯 / 壓力鍋 by Amy's Kitchen",
+    "recipeUrl": "https://icook.tw/recipes/405908"
+  },
+  {
+    "id": "d3-113",
+    "tier": 3,
+    "num": 118,
+    "name": "上海生煎包",
+    "analysis": "自揉酵母麵糰冷藏發酵兩小時，豬絞肉攪打起黏性並包前拌入蔥花香油；分割擀皮包餡醒發後入平底鍋煎至底黃，淋麵粉水加蓋水煎收乾並撒熟芝麻。",
+    "reqs": {
+      "火候": 3,
+      "煎炒": 3,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "保證好吃-上海生煎包",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2048055"
+  },
+  {
+    "id": "d3-114",
+    "tier": 3,
+    "num": 119,
+    "name": "青蔥蟹殼黃",
+    "analysis": "豬油拌製冷藏油酥與發酵油皮分別分割，油皮包油酥鬆弛後擀捲折壓成酥皮，包入豬油蔥花餡並沾糖水黏白芝麻，200°C 中層烤熟再移上層上色。",
+    "reqs": {
+      "炸烤": 3,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "麵點主食",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "青蔥蟹殼黃 by 草莓海豚的鮮滋味",
+    "recipeUrl": "https://icook.tw/recipes/480470"
+  },
+  {
+    "id": "d3-115",
+    "tier": 3,
+    "num": 120,
+    "name": "草莓巧克力千層蛋糕",
+    "analysis": "融化奶油與可可麵糊打勻過篩，養鍋控溫以平底鍋逐張轉鍋攤煎出薄厚一致的可麗餅皮放涼，再打發巧克力鮮奶油與新鮮草莓逐層抹平堆疊成型。",
+    "reqs": {
+      "火候": 3,
+      "煎炒": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "日式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "*日式點心-草莓巧克力千層蛋糕 by Cindy",
+    "recipeUrl": "https://icook.tw/recipes/330818"
+  },
+  {
+    "id": "d3-116",
+    "tier": 3,
+    "num": 121,
+    "name": "泰式辣炒螃蟹佐冬蔭海鮮湯",
+    "analysis": "雙鍋同步製作一蟹兩吃：石蟹拆洗去鰓切塊、草蝦去腸泥分頭，先乾鍋大火煸出蟹殼與蝦頭香氣入湯鍋熬煮南薑檸檬葉海鮮冬蔭椰奶湯；另鍋快炒蟹腳配紅咖哩椰奶並轉小火畫圈淋全蛋成濃郁滑蛋，兩道精準同步擺盤。",
+    "reqs": {
+      "備料": 3,
+      "煎炒": 3,
+      "湯汁": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "韓式／南洋",
+      "快手熱炒",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "火辣泰式協奏曲:辣炒螃蟹、螃蟹草蝦冬蔭湯 by Justina 賈斯汀娜",
+    "recipeUrl": "https://icook.tw/recipes/354093"
+  },
+  {
+    "id": "d3-117",
+    "tier": 3,
+    "num": 122,
+    "name": "荷葉糯米雞",
+    "analysis": "荷葉泡軟汆燙消毒分切，糯米以雞高湯浸泡三小時後蒸熟；雞腿去骨切丁抓醃，爆香香菇蝦米翻炒雞肉調味勾薄芡收汁，再以荷葉包覆雙層糯米、雞肉餡與鹹蛋黃折緊回蒸入味。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 2,
+      "煎炒": 2,
+      "蒸燉": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "荷葉糯米雞 by 蘿拉廚房",
+    "recipeUrl": "https://icook.tw/recipes/378118"
+  },
+  {
+    "id": "d3-118",
+    "tier": 3,
+    "num": 123,
+    "name": "排骨酥湯",
+    "analysis": "豬小排加蛋、五香粉與蒜末抓醃隔夜，裹濕地瓜粉漿先以 100 至 120°C 低油溫慢炸熟透，末段升中大火高溫搶酥逼油；同時開蓋熬煮清澈雙色蘿蔔湯，起鍋前入排骨酥微火回溫配蒜酥香菜。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "蒸燉": 2,
+      "炸烤": 3
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "排骨酥湯 by 廚房女漢子Rita's",
+    "recipeUrl": "https://icook.tw/recipes/481397"
+  },
+  {
+    "id": "d3-119",
+    "tier": 3,
+    "num": 124,
+    "name": "椒麻雞",
+    "analysis": "自煉紅青雙花椒香料油（文火乾焙再加薑蒜紅蔥頭與八角低溫慢榨濾出），無骨雞腿醃漬後先拍中筋麵粉回潮再沾太白粉以花椒油炸至酥脆，切塊鋪於冰鎮洋蔥絲上淋檸檬烏醋酸辣醬。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "炸烤": 3,
+      "調味": 3
+    },
+    "tags": [
+      "韓式／南洋",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "椒麻雞 by Iris玩轉廚房",
+    "recipeUrl": "https://icook.tw/recipes/479711"
+  },
+  {
+    "id": "d3-120",
+    "tier": 3,
+    "num": 125,
+    "name": "千層蔥油酥餅",
+    "analysis": "溫水和麵醒發 30 分鐘，並以熱油澆淋麵粉、蔥花與五香粉製熱油酥；麵皮擀圓抹酥後自中心切一刀順時針捲成圓錐、收口壓扁再擀圓，小火慢烙加蓋煎至層次酥香。",
+    "reqs": {
+      "火候": 2,
+      "煎炒": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "千層蔥油酥餅 by Bernice🍽",
+    "recipeUrl": "https://icook.tw/recipes/275699"
+  },
+  {
+    "id": "d3-121",
+    "tier": 3,
+    "num": 126,
+    "name": "鳳梨酥",
+    "analysis": "軟化奶油拌糖鹽後分次乳化蛋液，分次壓拌過篩低粉、起士粉與奶粉成糰冷藏鬆弛；依皮餡比精準分割包入鳳梨餡與鹹蛋黃並整形刷過篩蛋液，以 190/170°C 烘烤並適時覆紙防焦。",
+    "reqs": {
+      "備料": 2,
+      "炸烤": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "鳳梨酥 by 瑜瑜",
+    "recipeUrl": "https://icook.tw/recipes/490461"
+  },
+  {
+    "id": "d3-122",
+    "tier": 3,
+    "num": 127,
+    "name": "菊花糖漿甜糯八寶飯",
+    "analysis": "糯米浸泡後先蒸熟趁熱拌油與糖，於抹油圓碗底排布紅棗堅果乾，分層壓實糯米夾入紅豆沙後二次回蒸 30 分鐘；另熬煮過濾胎菊糖漿並以玉米粉勾薄芡，倒扣淋漿上桌。",
+    "reqs": {
+      "蒸燉": 3,
+      "湯汁": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "健康版甜糯八寶飯| 做法簡單、步驟詳細 by 蜜斯Ann的美食日記",
+    "recipeUrl": "https://icook.tw/recipes/454083"
+  },
+  {
+    "id": "d3-123",
+    "tier": 3,
+    "num": 128,
+    "name": "港式菠蘿包",
+    "analysis": "分別製作含牛奶、雞蛋與奶油的高筋酵母主麵糰，以及融合奶油、蛋黃、淡奶、煉奶與泡打粉的港式酥脆菠蘿皮，經發酵包覆酥皮塑形後入爐烤出龜裂金黃脆殼與鬆軟麵包體。",
+    "reqs": {
+      "備料": 2,
+      "炸烤": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "港式菠蘿包 by little hands 廚房",
+    "recipeUrl": "https://icook.tw/recipes/425745"
+  },
+  {
+    "id": "d3-124",
+    "tier": 3,
+    "num": 129,
+    "name": "港式曲奇蛋撻",
+    "analysis": "自製奶油曲奇塔皮壓模推塑貼合烤模，將熱糖水沖入全蛋、蛋黃與蒸餾奶水並過篩三次成細膩蛋液；入預熱烤箱烤至微鼓即關火開縫門以餘溫燜熟，確保塔皮酥脆且蛋芯滑嫩不塌陷。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "港式蛋撻-自製冷凍蛋撻皮 by 維臨阿姨",
+    "recipeUrl": "https://icook.tw/recipes/344347"
+  },
+  {
+    "id": "d3-125",
+    "tier": 3,
+    "num": 130,
+    "name": "馬賽魚湯（Bouillabaisse）",
+    "analysis": "以韭蔥綁製香料束熬煮番紅花、茴香酒、番茄與魚高湯並打碎過篩成濃郁湯底，同步在研缽中以熟馬鈴薯、蛋黃與橄欖油乳化出番紅花辣醬（Rouille），最後依魚肉緊實度分批浸熟四種海魚與淡菜，搭烤法國麵包丁上桌。",
+    "reqs": {
+      "火候": 3,
+      "蒸燉": 3,
+      "調味": 3,
+      "湯汁": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Bouillabaisse",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/bouillabaisse"
+  },
+  {
+    "id": "d3-126",
+    "tier": 3,
+    "num": 131,
+    "name": "法式紅酒燉雞（Coq au Vin）",
+    "analysis": "分批將煙燻培根、珍珠洋蔥與去皮雞腿胸肉煎至焦香上色，嗆入白蘭地刮起鍋底精華後，加紅酒、雞高湯與香料束小火慢燉一小時，最後逐塊拌入奶油麵粉糊收濃醬汁並搭高火快炒栗子蘑菇。",
+    "reqs": {
+      "火候": 3,
+      "煎炒": 2,
+      "蒸燉": 3,
+      "調味": 3,
+      "湯汁": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Coq au vin",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/coq-au-vin"
+  },
+  {
+    "id": "d3-127",
+    "tier": 3,
+    "num": 132,
+    "name": "優格迷迭香烤羊腿佐羅馬花椰菜與醃核桃醬汁",
+    "analysis": "去骨羊腿先以原味優格與迷迭香冷藏隔夜嫩化，煎香表面後入爐高溫烤至理想熟度並靜置回溫；同步爐烤羅馬花椰菜厚片、將邊角碎料拌醃核桃製成蔬菜小米，最後把羊高湯與核桃醃醋濃縮成醬汁佐餐。",
+    "reqs": {
+      "備料": 3,
+      "火候": 3,
+      "炸烤": 3,
+      "湯汁": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Marinated lamb leg, romanesco & pickled walnuts",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/marinated-lamb-leg-romanesco-pickled-walnuts"
+  },
+  {
+    "id": "d3-128",
+    "tier": 3,
+    "num": 133,
+    "name": "紅酒燉鴨肉醬寬扁麵（Duck Ragu Pappardelle）",
+    "analysis": "去皮鴨胸煎上色後以洋蔥、茴香籽、紅酒與番茄小火慢燉約四十五分鐘至軟嫩手撕成絲，拌入紅酒醋與葡萄乾平衡酸甜，最後與現煮寬扁麵及蕪菁薄帶藉煮麵水拌合乳化並撒烤松子與帕瑪森起司。",
+    "reqs": {
+      "火候": 2,
+      "煎炒": 2,
+      "蒸燉": 3,
+      "調味": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Duck ragu with pappardelle & swede",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/duck-ragu-pappardelle-swede"
+  },
+  {
+    "id": "d3-129",
+    "tier": 3,
+    "num": 134,
+    "name": "西班牙海鮮燉飯（Seafood Paella）",
+    "analysis": "將帶殼大蝦去殼開背並以蝦頭蝦殼炒香熬煮、打碎過篩成濃郁海鮮高湯，再於寬口鍋煎香鮟鱇魚塊、炒米並釋放煙燻紅椒粉與番紅花香氣，分批鋪入海鮮、淡菜與青豆燜煮至米心微彈且淡菜全開。",
+    "reqs": {
+      "備料": 3,
+      "火候": 3,
+      "煎炒": 2,
+      "調味": 3,
+      "湯汁": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Seafood paella",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/seafood-paella"
+  },
+  {
+    "id": "d3-130",
+    "tier": 3,
+    "num": 135,
+    "name": "米蘭燉小牛膝（Ossobuco）",
+    "analysis": "保留帶骨厚切小牛膝外膜裹粉煎至金黃，以奶油炒軟紅蘿蔔與西洋芹並猛火濃縮干白酒，再加入泡發牛肝菌、菌水與番茄泥小火慢煨兩小時至骨髓軟滑、肉質酥嫩不散形且醬汁濃稠。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "蒸燉": 3,
+      "湯汁": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Ossobuco",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/ossobucco"
+  },
+  {
+    "id": "d3-131",
+    "tier": 3,
+    "num": 136,
+    "name": "摩洛哥香料烤羊排佐北非小米",
+    "analysis": "以哈里薩辣醬、孜然、薑黃、紅椒粉與檸檬汁塗抹整排羊肋排，入高溫烤箱精準烤至粉紅熟度並靜置回溫，同步爐烤紅蘿蔔拌入高湯燜熟的柑橘香草北非小米，佐烤杏仁片與希臘優格上桌。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "調味": 2,
+      "統籌": 2
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Roast rack of lamb with Moroccan spices",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/roast-rack-lamb-moroccan-spices"
+  },
+  {
+    "id": "d3-132",
+    "tier": 3,
+    "num": 137,
+    "name": "法式焦糖洋蔥湯佐帕瑪森脆片",
+    "analysis": "將大量洋蔥切極薄片以小火慢炒三十五分鐘軟化，再轉大火炒至深褐焦糖化，拌入乾炒上色的麵粉與煮滾白酒刮起鍋底焦香熬湯，搭配爐烤蒜香麵包丁、格呂耶爾起司與百里香帕瑪森脆片。",
+    "reqs": {
+      "刀工": 2,
+      "火候": 3,
+      "炸烤": 2,
+      "湯汁": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "The ultimate makeover: French onion soup",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/ultimate-makeover-french-onion-soup"
+  },
+  {
+    "id": "d3-133",
+    "tier": 3,
+    "num": 138,
+    "name": "法式生牛肉韃靼（Steak Tartare）",
+    "analysis": "嚴選新鮮菲力牛排剔淨筋膜並以重刀手工細切，拌入細切紅蔥頭、法式酸黃瓜、酸豆、巴西里、第戎芥末與辣醬提味，盛於冰鎮餐盤整圓挖窩放上生蛋黃即刻享用。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 3,
+      "調味": 3,
+      "統籌": 2
+    },
+    "tags": [
+      "西式／法餐"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Steak tartare",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/steak-tartare"
+  },
+  {
+    "id": "d3-134",
+    "tier": 3,
+    "num": 139,
+    "name": "南洋仁當燉牛肉佐薑黃飯（Beef Rendang）",
+    "analysis": "將泡軟去籽乾辣椒、紅蔥頭、南薑與香茅打成辛香醬炒香，加入牛腱與椰漿無蓋慢燉兩小時半，期間乾炒椰絲打碎並與羅望子、檸檬葉入鍋續煨至油脂析出收濃，搭配芥末籽薑黃燜飯享用。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "蒸燉": 3,
+      "調味": 3,
+      "湯汁": 3
+    },
+    "tags": [
+      "韓式／南洋",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Beef rendang",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/beef-rendang-turmeric-rice"
+  },
+  {
+    "id": "d3-135",
+    "tier": 3,
+    "num": 140,
+    "name": "檸檬糖霜千層可麗餅蛋糕",
+    "analysis": "將可麗餅麵糊靜置後以平底鍋逐張煎出十二片薄嫩金黃餅皮，打發馬斯卡彭與鮮奶油至恰可抹平的柔順濃稠度，逐層均勻塗抹堆疊冷藏定型，修齊邊緣後淋上現煮檸檬糖漿。",
+    "reqs": {
+      "火候": 2,
+      "煎炒": 3,
+      "湯汁": 1,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Lemon drizzle mille crêpe cake",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/lemon-drizzle-mille-crepe-cake"
+  },
+  {
+    "id": "d3-136",
+    "tier": 3,
+    "num": 141,
+    "name": "德式迷你史多倫方塊（Stollen Bites）",
+    "analysis": "將荳蔻、肉豆蔻與肉桂香料酵母麵糰揉至光滑有彈性，拌入泡軟葡萄乾、糖漬櫻桃與檸檬皮進行兩段發酵，上下兩片麵皮夾入擀平杏仁膏封邊烤至金黃，放涼切方塊刷融化奶油並厚裹糖粉。",
+    "reqs": {
+      "炸烤": 2,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Stollen bites",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/stollen-bites"
+  },
+  {
+    "id": "d3-137",
+    "tier": 3,
+    "num": 142,
+    "name": "香草馬斯卡彭蔓越莓辮子麵包（Babka）",
+    "analysis": "以香草莢溫奶、奶油與馬斯卡彭揉出彈性麵糰並冷藏隔夜發酵，另熬濃縮柳橙香料蔓越莓果醬；擀開抹餡捲起後對半縱切編扭成經典麻花造型，二次發酵烤至金黃並抹香草起司糖霜。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 3,
+      "塑形": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Vanilla mascarpone & cranberry babka",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/mascarpone-cranberry-babka"
+  },
+  {
+    "id": "d3-138",
+    "tier": 3,
+    "num": 143,
+    "name": "開心果酸櫻桃火焰冰淇淋蛋糕（Baked Alaska）",
+    "analysis": "將開心果打細烤製海綿蛋糕並裁成圓底，另將開心果冰淇淋填壓入碗模冷凍定型；現打硬性發泡蛋白霜後把握時間迅速組裝酸櫻桃果醬、蛋糕底與冰淇淋圓頂，完整抹覆蛋白霜並噴槍炙烤上色即刻享用。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 2,
+      "塑形": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Pistachio & sour cherry baked alaska",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/pistachio-sour-cherry-baked-alaska"
+  },
+  {
+    "id": "d3-139",
+    "tier": 3,
+    "num": 144,
+    "name": "法式巧克力閃電泡芙（Chocolate Éclairs）",
+    "analysis": "燙麵拌入蛋液至垂落濃稠度，依參考線擠成長條以先高後降溫分兩段烘烤並戳孔倒扣烘乾，再填入自製香草卡士達拌打發鮮奶油的絲滑內餡，表面淋上隔水融化的苦甜巧克力甘納許。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "湯汁": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Chocolate eclairs",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/chocolate-eclairs"
+  },
+  {
+    "id": "lazy-274",
+    "tier": 3,
+    "num": 145,
+    "name": "法式焦糖西洋梨翻轉塔（市售酥皮簡化版）",
+    "isLazy": true,
+    "analysis": "以市售奶油酥皮省去開酥步驟，專注將西洋梨於鍋中與八角、荳蔻、奶油焦糖炒至深褐並淋白蘭地火焰嗆香，排花覆蓋酥皮入爐兩段烘烤、中途瀝除多餘汁液後趁溫熱俐落倒扣脫模。",
+    "reqs": {
+      "火候": 3,
+      "煎炒": 2,
+      "炸烤": 3,
+      "湯汁": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "懶人簡化"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Pear tarte tatin",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/pear-tarte-tatin"
+  },
+  {
+    "id": "d3-140",
+    "tier": 3,
+    "num": 146,
+    "name": "黑森林布朗尼聖代（自製苦甜巧克力冰淇淋）",
+    "analysis": "以鮮奶油沖入蛋黃慢煮至掛勺成法式蛋奶醬，拌入苦甜巧克力冷卻攪打成自製冰淇淋，同步烘烤杏仁巧克力布朗尼並以櫻桃白蘭地濃縮櫻桃糖漿，層疊鮮奶油與巧克力碎組合成聖代。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 2,
+      "湯汁": 3,
+      "塑形": 2,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Black Forest sundaes with brownies",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/black-forest-sundaes-brownies"
+  },
+  {
+    "id": "d3-141",
+    "tier": 3,
+    "num": 147,
+    "name": "英式蘇格蘭蛋（Scotch Eggs）",
+    "analysis": "精準水煮溏心蛋五分鐘後迅速冰鎮剝殼，先纏上汆燙培根條，再裹粉以調味香腸肉餡均勻無縫包覆並依序沾蛋液與麵包糠冷藏定型，最後精控油溫油炸五分鐘，確保外層豬肉熟透而蛋黃仍軟滑。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Scotch eggs",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/scotch-eggs"
+  },
+  {
+    "id": "d3-142",
+    "tier": 3,
+    "num": 148,
+    "name": "聖誕柑橘帕夫洛娃蛋白霜蛋糕（Pavlova）",
+    "analysis": "將蛋白分次緩慢加入細砂糖打發至光澤硬挺，拌入玉米粉與白酒醋穩定結構後塑成圓餅，以 140°C 低溫慢烤個半小時並於熄火烤箱內燜涼兩小時防裂，再鋪上蘭姆果乾大理石鮮奶油與柑橘堅果。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Christmas pavlova",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/christmas-pavlova"
+  },
+  {
+    "id": "d3-143",
+    "tier": 3,
+    "num": 149,
+    "name": "手工菠菜瑞可塔義式餃子佐鼠尾草焦化奶油（Homemade Ravioli）",
+    "analysis": "以 00 麵粉與全蛋、蛋黃手工揉醒並以壓麵機壓出極薄麵皮，包裹炒乾調味的菠菜瑞可塔起司餡並確實排空空氣壓邊封口，水煮浮起後拌入現煎至榛果焦香的鼠尾草焦化奶油與帕瑪森起司。",
+    "reqs": {
+      "火候": 3,
+      "煎炒": 2,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Homemade ravioli",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/homemade-ravioli"
+  },
+  {
+    "id": "d3-144",
+    "tier": 3,
+    "num": 150,
+    "name": "紅酒慢燉牛肋排佐蔥香烤肉醬",
+    "analysis": "以煙燻紅椒等乾香料抹勻整排牛肋排，淋紅酒加鋁箔封蓋以 140°C 慢煨四小時至軟爛；濾出燉汁去油濃縮，與薑蔥燒烤醬融合刷滿肋排再入爐烤至焦香亮澤，撒香菜、辣椒與白芝麻上桌。",
+    "reqs": {
+      "火候": 3,
+      "蒸燉": 3,
+      "炸烤": 2,
+      "湯汁": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Braised short ribs, spring onion & coriander",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/braised-short-ribs-spring-onion-coriander"
+  },
+  {
+    "id": "d3-145",
+    "tier": 3,
+    "num": 151,
+    "name": "法式白酒淡菜佐現炸薯條與自製美乃滋（Moules Frites）",
+    "analysis": "先備妥蛋黃油醋乳化的自製美乃滋與生薯條，將刷淨去足絲的新鮮淡菜與爆香蔬菜、百里香大火燜蒸，嗆白酒與茴香酒濃縮湯汁；趁淡菜瀝汁同步現炸香辣薯條，最後以法式酸奶油乳化淡菜湯汁拌勻熱騰上桌。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "炸烤": 2,
+      "湯汁": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Moules frites",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/moules-frites"
+  },
+  {
+    "id": "d3-146",
+    "tier": 3,
+    "num": 152,
+    "name": "紅燒排骨",
+    "analysis": "排骨冷水加蔥薑料酒焯去血沫並瀝乾；小火慢炒冰糖至棗紅糖色，下排骨翻炒上色後入八角、桂皮與生老抽蠔油，加熱水中小火燉45分鐘並大火收汁。",
+    "reqs": {
+      "備料": 1,
+      "火候": 3,
+      "蒸燉": 2,
+      "調味": 2,
+      "湯汁": 3
+    },
+    "tags": [
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "紅燒排骨 by 大吃四方",
+    "recipeUrl": "https://icook.tw/recipes/490727"
+  },
+  {
+    "id": "d3-147",
+    "tier": 3,
+    "num": 153,
+    "name": "紅豆天使蛋糕",
+    "analysis": "蛋白加細砂糖打發至八分發並調入檸檬汁與香草精，分次切拌過篩低筋麵粉、玉米粉與蜜紅豆防消泡，以上火180度、下火150度烘烤30分鐘後倒扣放涼定型。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "紅豆天使蛋糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11559825"
+  },
+  {
+    "id": "d3-148",
+    "tier": 3,
+    "num": 154,
+    "name": "紅燒豬肉麵",
+    "analysis": "豬肋排冷水加薑酒焯淨，與大塊梅花肉分次煎上色；炒香蒜頭、洋蔥與辣豆瓣醬後回鍋拌炒並入滷包、蘿蔔小火燜一小時再關火續燜，最後同步煮麵、燙青菜並配酸菜組裝出碗。",
+    "reqs": {
+      "刀工": 2,
+      "備料": 2,
+      "火候": 2,
+      "蒸燉": 3,
+      "調味": 2,
+      "統籌": 3
+    },
+    "tags": [
+      "台式",
+      "燉滷煲湯",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "紅燒豬肉麵",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25273685"
+  },
+  {
+    "id": "d3-149",
+    "tier": 3,
+    "num": 155,
+    "name": "紅麴茶壺造型包子",
+    "analysis": "中筋麵粉加紅麴粉與酵母反覆揉擀折疊至細緻，擀成中厚邊薄皮包餡滾圓，另分取小麵糰捏塑壺蓋、壺柄與錐孔壺嘴組裝，38度發酵40分鐘後水開蒸17分鐘並燜3分鐘。",
+    "reqs": {
+      "火候": 2,
+      "蒸燉": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "茶壺包子",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24896958"
+  },
+  {
+    "id": "d3-150",
+    "tier": 3,
+    "num": 156,
+    "name": "手工半燙麵酥底鍋貼",
+    "analysis": "以70度熱水與冷水揉製半燙麵糰鬆弛，豬絞肉甩打至起黏性並拌入鹽漬擠乾的高麗菜碎；手工旋轉擀出圓皮包成長形鍋貼，於平底鍋淋麵粉水半煎半蒸收乾成酥脆底。",
+    "reqs": {
+      "刀工": 2,
+      "備料": 2,
+      "火候": 2,
+      "煎炒": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "鍋貼",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/4987555"
+  },
+  {
+    "id": "d3-151",
+    "tier": 3,
+    "num": 157,
+    "name": "經典法式檸檬塔",
+    "analysis": "手工揉製甜塔皮經兩段冷藏鬆弛、擀薄貼模修邊叉洞後以180度烤成塔殼；內餡以檸檬皮屑搓糖混蛋隔水攪煮濃稠不沸，降溫至60度再分次打入大量無鹽奶油乳化並冷藏凝固。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "炸烤": 2,
+      "湯汁": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "愛戀檸檬塔",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11860866"
+  },
+  {
+    "id": "d3-152",
+    "tier": 3,
+    "num": 158,
+    "name": "四股辮巧克力丹麥吐司",
+    "analysis": "高筋可可麵糰採冷藏水合並手工甩摔出筋，另以小火熬煮黑巧克力卡士達內餡；包餡冷凍後擀長剖半、切口朝上編成四股辮入模發酵至八分滿，以190度蓋模並中途轉向烘烤熟成。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 3,
+      "湯汁": 2,
+      "塑形": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "巧克力丹麥吐司",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25238285"
+  },
+  {
+    "id": "d3-153",
+    "tier": 3,
+    "num": 159,
+    "name": "古早味純米蘿蔔糕",
+    "analysis": "爆香泡發香菇絲、蝦皮、油蔥酥並嗆米酒，下大量白蘿蔔絲蓋鍋小火煨煮20分鐘至透明；依蘿蔔含水量校準純在來米粉水比例，熄火分次拌漿震模並蒸炊60分鐘後靜置收水定型。",
+    "reqs": {
+      "備料": 2,
+      "火候": 2,
+      "煎炒": 2,
+      "蒸燉": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "台式",
+      "蒸烤油炸",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "純米蘿蔔糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25414766"
+  },
+  {
+    "id": "d3-154",
+    "tier": 3,
+    "num": 160,
+    "name": "五穀黑芝麻手揉饅頭",
+    "analysis": "採隔夜冷藏水合麵糰結合高筋麵粉、五穀粉與酵母揉勻，隔溫水發酵並中途排氣揉光；分割整形後於蒸籠調換上下層完成二次發酵，墊布防滴水並水滾蒸15分鐘、關火燜5分鐘。",
+    "reqs": {
+      "火候": 2,
+      "蒸燉": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "怎麼樣都可以✌️饅頭",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16771670"
+  },
+  {
+    "id": "d3-155",
+    "tier": 3,
+    "num": 161,
+    "name": "手工原味圓頂吐司",
+    "analysis": "高筋麵粉與牛奶、酵母揉成團後加入油脂摔打至光滑，經基礎發酵、拉伸捲起捏緊收口入12兩模並二次發酵至高過模緣，表面灑水以200度烘烤35至40分鐘後立即脫模。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "圓頂吐司－基底",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25182867"
+  },
+  {
+    "id": "d3-156",
+    "tier": 3,
+    "num": 162,
+    "name": "生乳戚風杯子蛋糕",
+    "analysis": "以油粉拌合法製成滑順蛋黃糊，將蛋白加檸檬汁打發至小彎勾狀態並分次轉盆切拌防消泡，以150/170度烘烤22分鐘放涼，最後打發動物性鮮奶油挖洞填入生乳餡。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "戚風杯子蛋糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16882907"
+  },
+  {
+    "id": "d3-157",
+    "tier": 3,
+    "num": 163,
+    "name": "雙層巧克力蛋糕吐司",
+    "analysis": "結合水合法手揉發酵吐司與燙麵可可戚風雙重工藝：麵糰摔打出筋整形發酵至兩倍大後，同步打發蛋白霜切拌巧克力蛋糕糊淋於其上，以180度中途劃刀烘烤使雙層均勻熟透。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "巧克力蛋糕吐司",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25253601"
+  },
+  {
+    "id": "d3-158",
+    "tier": 3,
+    "num": 164,
+    "name": "雪人造型馬林糖餅乾棒",
+    "analysis": "採瑞士蛋白霜手法將蛋白與糖粉隔水加熱至40至50度打發至直立尖角，調色裝袋於餅乾棒上精細擠出雪人頭身、圍巾與五官並綴棉花糖，最後以果乾機55度低溫烘乾6小時。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "好療癒「雪人馬林糖餅乾棒」小巧可愛♡",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/27029716"
+  },
+  {
+    "id": "d3-159",
+    "tier": 3,
+    "num": 165,
+    "name": "新加坡黑炒蘿蔔糕",
+    "analysis": "自製白蘿蔔在來米漿小火炒至八分熟後加壓蒸透冷卻切丁，先直火烘乾表皮水氣，再起鍋爆香蒜末與菜脯，依序合炒蘿蔔糕、蛋液、豆芽菜、菜脯水與老抽成星洲黑炒風味。",
+    "reqs": {
+      "刀工": 2,
+      "火候": 2,
+      "煎炒": 2,
+      "塑形": 2,
+      "統籌": 3
+    },
+    "tags": [
+      "韓式／南洋",
+      "快手熱炒",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "新加坡炒蘿蔔糕  黑",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16853261"
+  },
+  {
+    "id": "d3-160",
+    "tier": 3,
+    "num": 166,
+    "name": "日式抹茶卡士達泡芙",
+    "analysis": "先以熱牛奶分次沖入蛋黃並回火煮稠成抹茶卡士達冷藏備用；泡芙殼經沸水奶燙麵翻煮至鍋底結膜、分次拌蛋達倒三角稠度後擠花，以200度烤膨再留爐悶5分鐘定型並戳孔灌餡。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "湯汁": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "日式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "日式抹茶泡芙",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16281513"
+  },
+  {
+    "id": "d3-161",
+    "tier": 3,
+    "num": 167,
+    "name": "花椰菜造型包子",
+    "analysis": "中筋麵糰揉擀至切面細緻後分取部分以菠菜粉調色製作葉片與葉脈，主麵糰包餡滾圓並貼合花球、以牙籤戳出花蕾紋理，38度發酵40分鐘再水開蒸16分鐘、關火燜3分鐘定型。",
+    "reqs": {
+      "火候": 2,
+      "蒸燉": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "花菜包子",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24899812"
+  },
+  {
+    "id": "d3-162",
+    "tier": 3,
+    "num": 168,
+    "name": "蔓越莓瑪芬可頌",
+    "analysis": "高筋麵糰經手揉甩打至出現薄膜並發酵90分鐘，分割後擀成薄片抹軟化奶油與紅莓乾捲緊，縱向剖半使切面朝外盤捲入馬芬模再次發酵，以180度中途轉盤烘烤出酥香層次。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "Cruffin 瑪芬可頌",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12983186"
+  },
+  {
+    "id": "d3-163",
+    "tier": 3,
+    "num": 169,
+    "name": "法式脆皮泡芙",
+    "analysis": "先拌製奶油糖粉脆皮滾圓冷藏切片，再將水、油、鹽煮滾燙麵並小火炒至 70°C 鍋底起白膜，分次拌入蛋液擠花覆脆皮後高溫烘烤定型防內凹。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3,
+      "統籌": 2
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "脆皮泡芙",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14175618"
+  },
+  {
+    "id": "d3-164",
+    "tier": 3,
+    "num": 170,
+    "name": "可可貝果",
+    "analysis": "將高筋麵粉、可可粉與蜂蜜酵母打至光滑並進行基本發酵，分割排氣後擀捲捏合包成環狀二次發酵，經 80°C 熱水雙面各燙 20–30 秒再以 210°C 烘烤。",
+    "reqs": {
+      "火候": 3,
+      "蒸燉": 2,
+      "炸烤": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "可可貝果",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15309702"
+  },
+  {
+    "id": "d3-165",
+    "tier": 3,
+    "num": 171,
+    "name": "珍珠糖泡芙",
+    "analysis": "水、無鹽奶油與鹽煮滾後轉小火快速拌入中筋麵粉燙熟，移盆趁熱分次吃入蛋液至刮刀提起呈倒三角狀，擠花沾水壓平尖端撒珍珠糖，以 200°C 烤 20 分鐘。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "珍珠糖泡芙",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16340241"
+  },
+  {
+    "id": "d3-166",
+    "tier": 3,
+    "num": 172,
+    "name": "青醬乳酪辮子麵包",
+    "analysis": "採後油法將全麥高筋麵團打至完成階段並基本發酵，分割滾圓鬆弛後反覆擀捲搓長編三股辮，末發後抹青醬撒起司，入爐噴水製造蒸氣並中途掉頭烘烤。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3,
+      "統籌": 2
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "青醬乳酪辮子麵包",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25323801"
+  },
+  {
+    "id": "d3-167",
+    "tier": 3,
+    "num": 173,
+    "name": "造型鮮肉小包子",
+    "analysis": "豬絞肉拌入蔥薑水與醬油香油成餡冷凍備用，鮮奶酵母麵團過壓麵機反覆壓光分割擀皮，包餡捏摺並製作造型配件，經最後發酵後足汽蒸 12 分鐘出爐。",
+    "reqs": {
+      "火候": 2,
+      "蒸燉": 3,
+      "調味": 1,
+      "塑形": 3
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "壓麵機版-造型小包子",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16178825"
+  },
+  {
+    "id": "d3-168",
+    "tier": 3,
+    "num": 174,
+    "name": "海鹽起司奶蓋戚風蛋糕",
+    "analysis": "先烤製 8 吋戚風蛋糕倒扣放涼並削平頂部，另將奶油乳酪、煉乳、鮮奶、鮮奶油與海鹽精準打發至緩慢滴落狀，斜切蛋糕中心灌餡並以抹刀拉出水滴奶蓋造型與水果裝飾。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 3,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "海鹽起司奶蓋蛋糕 Sea Salt Cream Cake",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24278423"
+  },
+  {
+    "id": "d3-169",
+    "tier": 3,
+    "num": 175,
+    "name": "馬林糖奶油乳霜海綿蛋糕",
+    "analysis": "分次加糖打發蛋白至硬挺並以三色裱花袋擠出馬林糖，以 120°C 低溫烤乾 60 分鐘；另烤三色全蛋海綿蛋糕並打發奶油乳酪霜，冷卻後分層抹霜與馬林糖組裝。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "馬林糖x奶油乳霜x繽紛海綿蛋糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/6170984"
+  },
+  {
+    "id": "d3-170",
+    "tier": 3,
+    "num": 176,
+    "name": "爆漿巧克力貝果",
+    "analysis": "手揉可可高筋麵團至光滑並控溫基本發酵與醒麵，包入巧克力塊整成環狀進行二次發酵，於冒小泡的巧克力糖水中雙面各燙 30 秒，再以 210°C 烘烤並中途掉頭。",
+    "reqs": {
+      "火候": 3,
+      "蒸燉": 2,
+      "炸烤": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "巧克力貝果",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15360505"
+  },
+  {
+    "id": "d3-171",
+    "tier": 3,
+    "num": 177,
+    "name": "三色手工夾心三明治餅乾",
+    "analysis": "軟化奶油分次吃入室溫蛋液乳化後，分別篩拌原味、抹茶與可可粉冷藏鬆弛，擀至 0.3 公分壓模以 150°C 烘烤放涼，再將隔水融化並降溫微稠的黑白草莓巧克力擠餡夾合。",
+    "reqs": {
+      "火候": 2,
+      "炸烤": 2,
+      "塑形": 3,
+      "統籌": 2
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "手工三明治餅乾",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16447997"
+  },
+  {
+    "id": "d3-172",
+    "tier": 3,
+    "num": 178,
+    "name": "煉奶輕乳酪蛋糕",
+    "analysis": "將奶油乳酪、牛油與牛奶隔水加熱乳化後拌入過篩粉類、蛋黃與煉奶過篩，與打發至濕性發泡的蛋白霜輕手切拌入模，採水浴法四段漸降溫烘烤並關火燜熟。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "日式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "煉奶輕乳酪蛋糕",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23977098"
+  },
+  {
+    "id": "d3-173",
+    "tier": 3,
+    "num": 179,
+    "name": "優格薑黃咖哩雞丁",
+    "analysis": "雞胸肉切方丁以希臘優格、紅椒粉、薑黃、咖哩粉與橄欖油冷藏醃漬嫩化四小時以上，雙面煎上色後炒香洋蔥與醃汁煮滾調味，最後下青紅椒丁大火收汁。",
+    "reqs": {
+      "刀工": 2,
+      "備料": 3,
+      "煎炒": 2,
+      "調味": 3
+    },
+    "tags": [
+      "韓式／南洋",
+      "快手熱炒"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "薑黃咖哩雞丁",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25178841"
+  },
+  {
+    "id": "d3-174",
+    "tier": 3,
+    "num": 180,
+    "name": "炒糖色五香滷豆干",
+    "analysis": "先將砂糖炒出焦香糖色並另起油鍋將豆干炸至外層起酥吸汁，再加水與八角、月桂葉、陳皮、甘草、小茴香及木香等複方香料滷煮收味。",
+    "reqs": {
+      "火候": 3,
+      "蒸燉": 2,
+      "炸烤": 2,
+      "調味": 3,
+      "湯汁": 3
+    },
+    "tags": [
+      "台式",
+      "中式家常",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "滷味豆干",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16888217"
+  },
+  {
+    "id": "d3-175",
+    "tier": 3,
+    "num": 181,
+    "name": "乾炒牛河",
+    "analysis": "嫩牛肉上漿滑炒至半熟、豆芽另炒防出水；猛火熱鑊輕柔翻炒河粉均勻沾裹生抽與老抽，回鍋牛肉、豆芽與韭黃合炒出鑊氣，做到粉不斷裂且盤底乾爽不積油。",
+    "reqs": {
+      "刀工": 2,
+      "備料": 2,
+      "火候": 3,
+      "煎炒": 3,
+      "調味": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "快手熱炒",
+      "麵點主食"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "乾炒牛河",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E4%B9%BE%E7%82%92%E7%89%9B%E6%B2%B3"
+  },
+  {
+    "id": "d3-176",
+    "tier": 3,
+    "num": 182,
+    "name": "廣式蜜汁叉燒",
+    "analysis": "選用半肥瘦梅頭豬肉切條，以生抽、南乳、蒜蓉、五香粉、米酒與麥芽糖調成叉燒醬深醃入味；高溫爐烤並反覆刷糖上色，烤至表皮焦香亮紅、內裡軟嫩多汁。",
+    "reqs": {
+      "備料": 2,
+      "火候": 3,
+      "炸烤": 3,
+      "調味": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "叉燒",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E5%8F%89%E7%87%92"
+  },
+  {
+    "id": "d3-177",
+    "tier": 3,
+    "num": 183,
+    "name": "老上海生煎饅頭",
+    "analysis": "七分瘦夾心肉調鮮肉餡（亦可摻皮凍），以老酵面揉發加鹼中和、擀製中厚邊薄皮捏摺沾芝麻；平底鍋熱油下鍋並分次噴水燜煎至底焦金脆、皮鬆餡嫩，起鍋撒蔥花。",
+    "reqs": {
+      "火候": 3,
+      "煎炒": 3,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "麵點主食"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "生煎馒头",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E7%94%9F%E7%85%8E%E9%A6%92%E5%A4%B4"
+  },
+  {
+    "id": "d3-178",
+    "tier": 3,
+    "num": 184,
+    "name": "聖誕香橙烤全鴨",
+    "analysis": "全鴨插孔排油並塞入柳橙，先以 160°C 慢烤再升 220°C 搶脆外皮後靜置回溫；另將去白膜焯水的橙皮絲與黑糖、巴薩米克醋、柑曼怡橙酒濃縮成糖漿，並以撇油鴨汁、高湯與白酒勾芡打入奶油成肉汁，佐奶油炒菠菜上桌。",
+    "reqs": {
+      "備料": 3,
+      "火候": 3,
+      "炸烤": 3,
+      "調味": 3,
+      "湯汁": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Orange-stuffed Christmas duck",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/orange-stuffed-christmas-duck"
+  },
+  {
+    "id": "d3-179",
+    "tier": 3,
+    "num": 185,
+    "name": "奧法經典酵母咕咕霍夫（Gugelhupf）",
+    "analysis": "將富含奶油與蛋香的酵母麵糰揉出筋性並控溫發酵，填入抹油撒杏仁片的皇冠環形深模中均勻烘烤，成品組織鬆軟綿密且帶有清雅香草與柑橘芬芳。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Gugelhupf",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Gugelhupf"
+  },
+  {
+    "id": "d3-180",
+    "tier": 3,
+    "num": 186,
+    "name": "廣式叉燒包",
+    "analysis": "以酵母結合泡打粉製成鬆軟微彈的發酵麵皮，包入以蠔油、海鮮醬與紹興酒勾芡凝結的蜜汁叉燒丁餡，猛火足汽蒸至雪白蓬鬆且自然開口爆香。",
+    "reqs": {
+      "備料": 2,
+      "蒸燉": 3,
+      "調味": 3,
+      "湯汁": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Cha siu bao",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Cha_siu_bao"
+  },
+  {
+    "id": "d3-181",
+    "tier": 3,
+    "num": 187,
+    "name": "傳統端午手工粽",
+    "analysis": "將浸泡調味的糯米與五花肉、鹹蛋黃、栗子、花生或豆沙等餡料，以植物粽葉折捲成緊實尖角狀並以綿繩綑綁，經長時間水煮或蒸透至米粒軟糯黏香。",
+    "reqs": {
+      "備料": 3,
+      "蒸燉": 3,
+      "調味": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "中式家常",
+      "麵點主食"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "粽",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E7%B2%BD"
+  },
+  {
     "id": "d4-1",
     "tier": 4,
     "num": 1,
@@ -22107,6 +29320,1143 @@
     "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/10695981"
   },
   {
+    "id": "d4-12",
+    "tier": 4,
+    "num": 12,
+    "name": "古法鹽焗雞",
+    "analysis": "傳統廣東客家工藝名菜，全雞淨膛晾乾後於腔內均勻塗抹鹽與沙薑，以玉扣紙或草紙嚴密包覆防漏，埋入炒透的滾燙粗鹽堆中以文火慢焗至骨肉皆熟，保留皮爽肉香本味。",
+    "reqs": {
+      "備料": 3,
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "鹽焗雞",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E9%B9%BD%E7%84%97%E9%9B%9E"
+  },
+  {
+    "id": "d4-13",
+    "tier": 4,
+    "num": 13,
+    "name": "巧克力蛋黃酥",
+    "analysis": "生鹹蛋黃刷米酒預烤去腥，以融化巧克力拌白豆沙包覆成餡；油皮手工摔打鬆弛後包油酥進行兩次擀捲開酥，擀圓包餡以 190°C 烘烤並於中途兩次刷蛋黃液上色。",
+    "reqs": {
+      "備料": 2,
+      "炸烤": 3,
+      "塑形": 4
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "巧克力蛋黃酥/伴手禮/中秋節 by Helen（海倫小姐）",
+    "recipeUrl": "https://icook.tw/recipes/482875"
+  },
+  {
+    "id": "d4-14",
+    "tier": 4,
+    "num": 14,
+    "name": "咖哩滷肉綠豆椪",
+    "analysis": "先乾炒咖哩豬肉餡放涼並包入奶油綠豆沙成雙層餡；以無水奶油製油皮與冷藏咖哩油酥，包酥後完成兩次擀捲與鬆弛開酥，包餡整圓 175°C 烘烤並於末段刷蛋液上色。",
+    "reqs": {
+      "煎炒": 2,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "台式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "咖哩滷肉綠豆椪 by Amy廚房",
+    "recipeUrl": "https://icook.tw/recipes/467362"
+  },
+  {
+    "id": "d4-15",
+    "tier": 4,
+    "num": 15,
+    "name": "反沙芋頭",
+    "analysis": "芋頭切均勻方塊低油溫炸至微黃濾乾；炒香柳橙皮加水與砂糖熬煮至水分收乾、糖漿起泡反白臨界點瞬間熄火，迅速倒入芋頭不停翻炒降溫使糖液結晶掛霜，撒蔥白提香。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 2,
+      "調味": 2,
+      "湯汁": 4
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "反沙芋頭 by Chang Yiyin",
+    "recipeUrl": "https://icook.tw/recipes/345495"
+  },
+  {
+    "id": "d4-16",
+    "tier": 4,
+    "num": 16,
+    "name": "蘿蔔絲酥餅",
+    "analysis": "爆香蝦米拌炒紅白蘿蔔絲調味放涼；製作冷藏防出筋油酥與室溫發酵兩小時的酵母油皮，包酥後進行兩次擀捲與鬆弛開酥，細心包緊濕潤蘿蔔餡，刷蛋白沾芝麻 200°C 烤至千層酥脆。",
+    "reqs": {
+      "煎炒": 2,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "麵點主食",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "蘿蔔絲酥餅(影片) by 安木白。Amber",
+    "recipeUrl": "https://icook.tw/recipes/356522"
+  },
+  {
+    "id": "d4-17",
+    "tier": 4,
+    "num": 17,
+    "name": "練切和菓子・朝顏",
+    "analysis": "將紅豆練切餡分色揉勻並以微蒸收水的紅豆沙作芯，以指腹將白與粉紅兩色練切細膩渲染漸層，覆濕布壓塑牽牛花花心凹紋；另熬煮寒天錦玉羹至垂滴稠度凝固定型切丁綴如朝露。",
+    "reqs": {
+      "湯汁": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "日式",
+      "烘焙甜點"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "【Tomiz小食堂】練切和菓子 朝顏 by 富澤商店．Tomiz",
+    "recipeUrl": "https://icook.tw/recipes/160348"
+  },
+  {
+    "id": "d4-18",
+    "tier": 4,
+    "num": 18,
+    "name": "香酥芋泥鴨",
+    "analysis": "半隻菜鴨反覆搓抹五香紹興醃料冷藏隔夜後大火蒸熟，趁微涼精細剔除底部鴨骨保留完整肉排；蒸熟芋頭壓泥拌糖與豬油緊密壓覆塑形於鴨身，兩面拍太白粉高溫油炸至金黃酥脆再切塊。",
+    "reqs": {
+      "刀工": 4,
+      "備料": 3,
+      "蒸燉": 3,
+      "炸烤": 4,
+      "塑形": 4
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "國宴功夫菜",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "香酥芋泥鴨 by Emma",
+    "recipeUrl": "https://icook.tw/recipes/437051"
+  },
+  {
+    "id": "d4-19",
+    "tier": 4,
+    "num": 19,
+    "name": "鳳梨脆皮烤雞",
+    "analysis": "全雞先鹽水漬兩小時再塗醬冷藏隔夜，隔天架立澆淋滾水燙皮並吹風機風乾表皮；腹腔塞鳳梨封口、翅腿包鋁箔防焦，先 165°C 低溫烤 50 分鐘分段刷蜂蜜奶油醬，末段轉 230°C 高溫催脆上色。",
+    "reqs": {
+      "備料": 4,
+      "火候": 4,
+      "炸烤": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "愛料理 iCook",
+    "recipeTitle": "鳳梨脆皮烤雞 by 麵阿央不專業廚房",
+    "recipeUrl": "https://icook.tw/recipes/382776"
+  },
+  {
+    "id": "d4-20",
+    "tier": 4,
+    "num": 20,
+    "name": "勃根地紅酒燉牛肉佐芹菜根泥（Beef Bourguignon）",
+    "analysis": "以鵝油分批煎封大塊牛腱至深金黃，同鍋炒香培根、珍珠洋蔥、蘑菇、香料束與番茄糊，沖入整瓶勃根地紅酒刮淨鍋底焦香，覆法式壓紙蓋入 150°C 烤箱慢燉三小時並濾料濃縮醬汁，佐迷迭香荳蔻慢煨芹菜根泥。",
+    "reqs": {
+      "煎炒": 3,
+      "蒸燉": 4,
+      "調味": 3,
+      "湯汁": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Beef bourguignon with celeriac mash",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/beef-bourguignon-celeriac-mash"
+  },
+  {
+    "id": "d4-21",
+    "tier": 4,
+    "num": 21,
+    "name": "法式奶油燉小牛肉（Blanquette de Veau）",
+    "analysis": "以小牛高湯、白酒與法式辛香蔬菜溫火煨軟小牛肉與蘑菇，精準控溫沖入蛋黃鮮奶油勾芡（Liaison）避免過熱結塊，離火乳化奶油並以檸檬皮汁與辣根醬提鮮，搭配捲成圓筒狀的寬扁麵盛盤。",
+    "reqs": {
+      "火候": 4,
+      "蒸燉": 3,
+      "調味": 3,
+      "湯汁": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Blanquette of veal",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/blanquette-veal"
+  },
+  {
+    "id": "d4-22",
+    "tier": 4,
+    "num": 22,
+    "name": "法式白豆燉鴨肉鍋（Cassoulet）",
+    "analysis": "將隔夜浸泡的乾白豆與細捲切丁豬皮、培根汆燙去雜質，以鵝油慢炒蔬菜與香料束並加蒜味香腸，入 120°C 低溫烤箱無蓋慢煨兩小時釋出膠質，再埋入油封鴨腿並撒蒜香麵包粉續烤兩小時至綿密酥香。",
+    "reqs": {
+      "刀工": 2,
+      "備料": 3,
+      "火候": 4,
+      "蒸燉": 4,
+      "調味": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "French cassoulet",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/raymond-blancs-cassoulet"
+  },
+  {
+    "id": "d4-23",
+    "tier": 4,
+    "num": 23,
+    "name": "義式脆皮香料烤豬肉捲（Porchetta）",
+    "analysis": "於豬五花皮面精準劃菱格紋並以小蘇打水汆燙助脆，內側抹炒磨茴香辣椒鹽冷藏醃製一日，捲入茴香豬絞肉、橙皮與杏桃內餡以棉繩捆紮並無蓋風乾過夜，最後採先中溫慢烤兩小時、再高溫爆皮與靜置回溫完成。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 4,
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 3,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Porchetta",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/stuffed-festive-porchetta"
+  },
+  {
+    "id": "d4-24",
+    "tier": 4,
+    "num": 24,
+    "name": "法式焗烤龍蝦（Lobster Thermidor）",
+    "analysis": "將整隻熟龍蝦剖半保留完整外殼，敲開大螯並以擀麵棍壓出細腳蝦肉；以碎殼與蝦膏加紅蔥頭炒香，嗆白酒與鮮奶油魚高湯濃縮並壓篩榨汁，拌入黃芥末與法式香草填回蝦殼撒起司高火炙烤上色。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 3,
+      "炸烤": 2,
+      "調味": 3,
+      "湯汁": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Lobster thermidor",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/next-level-lobster-thermidor"
+  },
+  {
+    "id": "d4-25",
+    "tier": 4,
+    "num": 25,
+    "name": "英式冬日燭光翻糖水果蛋糕",
+    "analysis": "以熱蘋果汁與黑蘭姆酒浸泡大量果乾過夜，拌入香料麵糊以雙段低溫慢烤逾三小時並連續數週澆酒熟成；最後依序包覆杏仁膏與平滑無皺摺白色翻糖，刻出燭槽並以肉桂棒及月桂迷迭香環飾成節慶蛋糕。",
+    "reqs": {
+      "備料": 3,
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Midwinter candle cake",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/midwinter-candle-cake"
+  },
+  {
+    "id": "d4-26",
+    "tier": 4,
+    "num": 26,
+    "name": "經典法式起司舒芙蕾（Cheese Soufflé）",
+    "analysis": "以洋蔥、八角與丁香浸煮香料牛奶，拌入冰鎮奶油麵粉糊與三種熟成起司製成濃郁基底，將蛋白打發輕柔切拌入餡並夾入布里起司，於向上刷油沾粉的模具中分兩段溫烤至筆直蓬起、趁中心微晃即刻上桌。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Classic cheese souffle",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/classic-cheese-souffle"
+  },
+  {
+    "id": "d4-27",
+    "tier": 4,
+    "num": 27,
+    "name": "法式義式蛋白霜檸檬塔（Lemon Meringue Pie）",
+    "analysis": "自製香草甜塔皮分兩段盲烤至酥脆，注入蛋奶檸檬餡以 140°C 低溫烤至中心微晃定型；另熬含葡萄糖漿糖水精準控溫至 118°C，同步沖入打發蛋白製成光澤穩定的義式蛋白霜，擠花後以噴槍炙烤上色。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Lemon meringue pie",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/lemon-meringue-pie"
+  },
+  {
+    "id": "d4-28",
+    "tier": 4,
+    "num": 28,
+    "name": "法式榛果泡芙圈（Paris-Brest）",
+    "analysis": "結合三道經典法式甜點工藝：先擀製兩毫米冷凍榛果菠蘿脆皮壓圈，再燙麵擠出中空泡芙圈覆蓋脆皮烘烤至中空酥乾，最後將榛果卡士達與打發奶油乳化成絲滑慕斯林奶油霜，剖半擠花夾心撒糖粉。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 4,
+      "湯汁": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Paris-Brest",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/paris-brest"
+  },
+  {
+    "id": "d4-29",
+    "tier": 4,
+    "num": 29,
+    "name": "全黑麥天然酸種麵包（Rye Sourdough）",
+    "analysis": "從第一天起連續六日每日餵養培育野生黑麥天然酵種並以浮水測試判別活性，再以全黑麥粉混合酵種分階段發酵與低溫熟成，入 230°C 高溫烤箱輔以蒸氣烘烤至中心達 98°C，出爐靜置四小時定型。",
+    "reqs": {
+      "備料": 4,
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Rye sourdough bread",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/rye-sourdough-bread"
+  },
+  {
+    "id": "d4-30",
+    "tier": 4,
+    "num": 30,
+    "name": "德式年輪蛋糕（Baumkuchen）",
+    "analysis": "將杏仁膏與鮮奶油打勻拌入奶油蛋黃糊，再輕柔切拌硬性打發蛋白；於 220°C 上火炙烤模式逐次舀入薄層麵糊、每層精準烤約三分鐘至金黃定型，反覆堆烤約十層形成樹輪紋理，最後淋上巧克力甘納許糖霜。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 2,
+      "塑形": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Baumkuchen",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/baumkuchen"
+  },
+  {
+    "id": "d4-31",
+    "tier": 4,
+    "num": 31,
+    "name": "維也納經典沙哈蛋糕（Sachertorte）",
+    "analysis": "以八顆分蛋打發蛋白霜與苦甜巧克力奶油糊輕柔拌烤成經典維也納蛋糕體，橫切夾入過篩杏桃酒果醬並薄抹外層定型；再煮糖漿結合鮮奶油與高濃度黑巧克力無刀痕傾淋淋面，趁未乾擠線拉出羽狀條紋。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "湯汁": 4,
+      "塑形": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Sachertorte",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/classic-sachertorte"
+  },
+  {
+    "id": "d4-32",
+    "tier": 4,
+    "num": 32,
+    "name": "法式手工巧克力可頌（Pain au Chocolat）",
+    "analysis": "以高脂奶油壓製冷片包入冷藏發酵麵糰，透過多次低溫擀壓與書本折、三折開酥建立分明酥層，精準裁切包入雙條黑巧克力棒，嚴控於 26–29°C 發酵防奶油融出後烘烤出蜂窩酥脆口感。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Pain au chocolat",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/pain-au-chocolat"
+  },
+  {
+    "id": "d4-33",
+    "tier": 4,
+    "num": 33,
+    "name": "英式棋盤格巴滕伯格蛋糕（Battenberg Cake）",
+    "analysis": "分別烤製杏仁香草與玫瑰粉紅共四片等重杏仁海綿蛋糕，冷藏定型後精準裁切三層同心圓環交錯重組，以過篩玫瑰杏桃果醬層層疊黏，最後以繩量距擀開大張杏仁膏無接縫包覆成切開呈棋盤紋理的英式名點。",
+    "reqs": {
+      "刀工": 3,
+      "炸烤": 2,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Peek-a-boo battenberg cake",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/peek-boo-battenberg-cake"
+  },
+  {
+    "id": "d4-34",
+    "tier": 4,
+    "num": 34,
+    "name": "英式雞肉杏桃熱水派皮豬肉派（Pork Pie）",
+    "analysis": "自製傳統英式豬油熱水派皮並趁溫熱塑形貼合烤模，依序緊密層疊調味豬肉餡、雞柳與杏桃乾再蓋皮捏花、插設金屬蒸氣口分兩段烘烤個半小時，徹底放涼後由孔口緩緩灌入吉利丁高湯凍冷藏定型。",
+    "reqs": {
+      "備料": 3,
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 3,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Chicken, apricot & pork pie",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/chicken-apricot-pork-pie"
+  },
+  {
+    "id": "d4-35",
+    "tier": 4,
+    "num": 35,
+    "name": "手工酥脆可頌",
+    "analysis": "麵團室溫發酵並冷藏過夜後包入低溫片狀無鹽奶油，反覆經三折與四折冷藏開酥鬆弛，擀平切長三角形捲起末發，刷兩次蛋液以 210°C 轉 190°C 烤至起酥。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "外皮酥脆之可頌牛角包",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12369092"
+  },
+  {
+    "id": "d4-36",
+    "tier": 4,
+    "num": 36,
+    "name": "法式薄荷檸檬塔佐綠番茄凍",
+    "analysis": "跨日依序製備隔夜薄荷糖漿與綠番茄凍，隔日完成杏仁塔皮、硬性蛋白霜手指餅乾，並精準控溫82–85°C煮出乳化薄荷檸檬奶油，分層組裝後以鏡面果膠與食用花點綴。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 3,
+      "調味": 3,
+      "湯汁": 4,
+      "塑形": 3,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "Cookpad 台灣",
+    "recipeTitle": "【名店食譜】薄荷檸檬塔佐綠番茄凍",
+    "recipeUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11999013"
+  },
+  {
+    "id": "d4-37",
+    "tier": 4,
+    "num": 37,
+    "name": "廣式炭爐燒鵝",
+    "analysis": "全鵝淨膛填塞複合香料醃漬、燙皮掛脆皮糖水並風乾脫水；懸掛入炭爐高溫燒烤，精控爐溫使表皮棗紅酥脆且肉汁豐沛不帶腥味，佐酸梅醬解膩。",
+    "reqs": {
+      "備料": 4,
+      "火候": 4,
+      "炸烤": 4,
+      "調味": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "燒鵝",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E7%87%92%E9%B5%9D"
+  },
+  {
+    "id": "d4-38",
+    "tier": 4,
+    "num": 38,
+    "name": "廣式白切雞",
+    "analysis": "嚴選鮮嫩全雞極簡調味，水沸熄火控於約 90°C 提頸三提三放使雞腔內外均衡受熱，再低溫浸熟至骨香肉嫩剛斷生，過冷水爽皮風乾後斬件佐薑蓉。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 3,
+      "火候": 4,
+      "蒸燉": 3,
+      "調味": 2
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "白切雞",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E7%99%BD%E5%88%87%E9%9B%9E"
+  },
+  {
+    "id": "d4-39",
+    "tier": 4,
+    "num": 39,
+    "name": "西湖醋魚",
+    "analysis": "鮮活草魚須餓養去土腥並徹底清淨血塊黑膜，整魚精準改刀後以微沸水溫短時汆煮剛斷生，淋上原湯調成的濃郁米醋糖芡，酸甜平衡且魚肉鮮嫩似蟹。",
+    "reqs": {
+      "刀工": 4,
+      "備料": 4,
+      "火候": 4,
+      "蒸燉": 3,
+      "調味": 3,
+      "湯汁": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "西湖醋鱼",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E6%B9%96%E9%86%8B%E9%B1%BC"
+  },
+  {
+    "id": "d4-40",
+    "tier": 4,
+    "num": 40,
+    "name": "烤全羊",
+    "analysis": "選用兩歲小羊淨膛處理，全身均勻塗抹蛋黃、孜然、胡椒、鹽與麵粉調成的香料糊；懸掛於熾熱饢坑內密封坑口燜烤約一小時至通體金黃酥香，片肉分食。",
+    "reqs": {
+      "備料": 4,
+      "火候": 4,
+      "炸烤": 4,
+      "調味": 3,
+      "統籌": 4
+    },
+    "tags": [
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "烤全羊",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E7%83%A4%E5%85%A8%E7%BE%8A"
+  },
+  {
+    "id": "d4-41",
+    "tier": 4,
+    "num": 41,
+    "name": "生炒糯米飯",
+    "analysis": "生糯米隔夜浸泡瀝乾不預蒸，先炒熟臘味、冬菇備用；生米下鑊慢炒並反覆少量多次灑水控溫，長時翻炒至米粒乾爽熟透、軟硬適中再合入配料調味。",
+    "reqs": {
+      "備料": 2,
+      "火候": 4,
+      "煎炒": 4,
+      "調味": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "生炒糯米飯",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E7%94%9F%E7%82%92%E7%B3%AF%E7%B1%B3%E9%A3%AF"
+  },
+  {
+    "id": "d4-42",
+    "tier": 4,
+    "num": 42,
+    "name": "淮揚砂鍋獅子頭",
+    "analysis": "嚴選肥瘦約三比七五花肉細切粗斬，拌入荸薺、蟹粉或蝦泥手工摔打塑成拳頭大肉丸；入砂鍋於極窄微沸溫區文火慢燜，成菜鬆軟化口且丸形飽滿不散。",
+    "reqs": {
+      "刀工": 4,
+      "火候": 4,
+      "蒸燉": 4,
+      "調味": 3,
+      "塑形": 4
+    },
+    "tags": [
+      "江浙／魯豫",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "狮子头 (菜肴)",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E7%8B%AE%E5%AD%90%E5%A4%B4_(%E8%8F%9C%E8%82%B4)"
+  },
+  {
+    "id": "d4-43",
+    "tier": 4,
+    "num": 43,
+    "name": "避風塘炒蟹",
+    "analysis": "鮮蟹斬件拉油鎖汁，關鍵在於將極細蒜粒精準控火炒炸至金黃甘香、脆如薯片而不焦苦（火候僅數秒之差）；再與豆豉、辣椒、蔥段與香茅猛火合炒乾爽裹香。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 3,
+      "火候": 4,
+      "煎炒": 4,
+      "炸烤": 3,
+      "調味": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "快手熱炒"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "避風塘炒蟹",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E9%81%BF%E9%A2%A8%E5%A1%98%E7%82%92%E8%9F%B9"
+  },
+  {
+    "id": "d4-44",
+    "tier": 4,
+    "num": 44,
+    "name": "普羅旺斯馬賽魚湯（Bouillabaisse）",
+    "analysis": "以多款地中海帶骨岩魚與貝類，搭配橄欖油、茴香、番紅花、陳皮與香草熬煮乳化魚湯；依魚肉質地分批入鍋滾沸轉微火控熟，傳統分盤呈現並佐烤麵包與手工番紅花蒜味蛋黃醬（Rouille）。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 3,
+      "火候": 3,
+      "蒸燉": 4,
+      "調味": 4,
+      "湯汁": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Bouillabaisse",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Bouillabaisse"
+  },
+  {
+    "id": "d4-45",
+    "tier": 4,
+    "num": 45,
+    "name": "法式拿破崙千層派（Mille-feuille）",
+    "analysis": "手工低溫折疊製作法式千層開酥派皮（Pâte Feuilletée）並壓重烘烤至極致酥脆平整；與細滑法式卡士達餡（Crème Pâtissière）三皮兩餡疊組，表面淋翻糖與巧克力拉出大理石羽毛紋。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Mille-feuille",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Mille-feuille"
+  },
+  {
+    "id": "d4-46",
+    "tier": 4,
+    "num": 46,
+    "name": "法式歌劇院蛋糕（Opéra）",
+    "analysis": "以多片薄烤杏仁海綿蛋糕（Joconde）刷浸咖啡糖酒液，精準層疊咖啡法式奶油霜與絲滑巧克力甘納許；冷藏定型後澆淋鏡面巧克力淋面並俐落裁邊，呈現多層建築美學。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 3,
+      "湯汁": 4,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Opera cake",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Opera_cake"
+  },
+  {
+    "id": "d4-47",
+    "tier": 4,
+    "num": 47,
+    "name": "法式國王派（King Cake）",
+    "analysis": "主顯節經典節慶糕點，法式版本以手工低溫開酥派皮包覆濃郁杏仁奶油餡（Frangipane）並藏入瓷偶，嚴密封邊、表面刷蛋液並以刀尖刻劃放射雕紋烘烤至酥脆金黃。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "King cake",
+    "recipeUrl": "https://en.wikipedia.org/wiki/King_cake"
+  },
+  {
+    "id": "d4-48",
+    "tier": 4,
+    "num": 48,
+    "name": "布列塔尼焦糖奶油酥（Kouign-amann）",
+    "analysis": "遵循布列塔尼傳統高比例（麵糰 40%、奶油 30%、砂糖 30%），將奶油與砂糖低溫反覆折疊開酥包入酵母麵糰；入模慢烤使奶油水汽撐起酥層並讓砂糖焦糖化成酥脆琥珀外殼。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Kouign-amann",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Kouign-amann"
+  },
+  {
+    "id": "d4-49",
+    "tier": 4,
+    "num": 49,
+    "name": "米蘭傳統長時發酵潘納托尼（Panettone）",
+    "analysis": "米蘭經典節慶高身甜麵包，揉入高比例奶油、蛋黃、葡萄乾與蜜漬柑橘皮，歷經近 20 小時三段精準控溫發酵；烘烤成高聳圓頂與輕盈拉絲組織，出爐即刻倒掛定型防塌陷。",
+    "reqs": {
+      "備料": 3,
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Panettone",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Panettone"
+  },
+  {
+    "id": "d4-50",
+    "tier": 4,
+    "num": 50,
+    "name": "法式羅西尼牛排（Tournedos Rossini）",
+    "analysis": "厚切菲力牛排以奶油精煎至中心粉紅，置於香煎脆吐司底上，於出餐最後一刻瞬煎新鮮肥鴨肝疊放；刨上黑松露薄片並澆淋濃縮馬德拉酒褐醬（Sauce Madère），考驗多重火候同步統籌。",
+    "reqs": {
+      "刀工": 3,
+      "火候": 4,
+      "煎炒": 4,
+      "調味": 4,
+      "湯汁": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Tournedos Rossini",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Tournedos_Rossini"
+  },
+  {
+    "id": "d4-51",
+    "tier": 4,
+    "num": 51,
+    "name": "法式碧緹維耶千層派（Pithivier）",
+    "analysis": "兩片手工低溫開酥圓派皮將堆高於中央的杏仁餡（或鹹餡）密閉包覆防漏餡，邊緣壓出貝殼花邊、頂部以刀尖精準刻劃螺旋放射紋，刷蛋液或撒糖粉焦糖化烘烤至層次立體亮澤。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Pithivier",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Pithivier"
+  },
+  {
+    "id": "d4-52",
+    "tier": 4,
+    "num": 52,
+    "name": "土耳其傳統果仁蜜餅（Baklava）",
+    "analysis": "將手工擀製薄如蟬翼的數十層菲洛酥皮（Filo）層層刷油，夾入碎堅果並斜切菱形烘烤至通體金黃酥鬆；把握溫差澆淋濃稠蜂蜜糖漿，使內裡潤香而外皮依然酥脆不軟爛。",
+    "reqs": {
+      "刀工": 2,
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 3,
+      "塑形": 4
+    },
+    "tags": [
+      "烘焙甜點",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Baklava",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Baklava"
+  },
+  {
+    "id": "d4-53",
+    "tier": 4,
+    "num": 53,
+    "name": "法式經典開酥可頌（Croissant）",
+    "analysis": "將片狀奶油低溫包入酵母麵糰反覆擀壓折疊開酥，精控冷藏鬆弛與後發溫度防奶油融混，切三角捲成新月狀高溫烘烤，呈現酥鬆金黃外殼與細密蜂窩氣孔。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "麵點主食"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Croissant",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Croissant"
+  },
+  {
+    "id": "d4-54",
+    "tier": 4,
+    "num": 54,
+    "name": "五香慢烤脆皮豬五花佐肉汁",
+    "analysis": "以五香、紹興酒與醬油僅醃漬豬五花肉面，豬皮抹鹽保持乾燥冷藏隔夜脫水；先以 150°C 慢烤兩小時再升至 230°C 刷油高溫爆出起泡脆皮，並將撇油過篩的烤肉汁勾芡佐食。",
+    "reqs": {
+      "備料": 3,
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 2,
+      "統籌": 3
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Slow-roast five-spice pork belly & gravy",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/slow-roast-five-spice-pork-belly-gravy"
+  },
+  {
+    "id": "d4-55",
+    "tier": 4,
+    "num": 55,
+    "name": "威靈頓鹿肉佐波特酒醬汁（Venison Wellington）",
+    "analysis": "將鹿菲力大火封煎抹芥末冷藏，蘑菇泥加白蘭地徹底炒乾防濕皮；以帕瑪火腿與保鮮膜緊實捲裹定型後再嚴密包入酥皮排氣劃紋，於預熱烤盤 220°C 烤至外酥內粉並佐雙重濃縮波特酒肉汁。",
+    "reqs": {
+      "火候": 4,
+      "煎炒": 3,
+      "炸烤": 4,
+      "湯汁": 3,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Venison wellington",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/venison-wellington"
+  },
+  {
+    "id": "d4-56",
+    "tier": 4,
+    "num": 56,
+    "name": "手工三折開酥丹麥麵包（Danish Pastries）",
+    "analysis": "以發酵麵團包裹整片奶油，經敲壓擀平、九十度轉向並重複三次低溫冷藏三折開酥，再分別塑形成胡桃楓糖風車酥、杏桃卡士達折酥與香料葡萄乾螺旋捲，經二次發酵刷蛋液烤至層次金黃酥脆。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Danish pastries",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/danish-pastries"
+  },
+  {
+    "id": "d4-57",
+    "tier": 4,
+    "num": 57,
+    "name": "法式香草冰淇淋焦糖泡芙（Profiteroles）",
+    "analysis": "以滾水奶油糊化麵粉並分次拌入蛋液擠烤出酥脆空心泡芙殼，另以六顆蛋黃與香草莢慢煮無澱粉英式蛋奶醬冷卻攪打成冰淇淋，急速填入泡芙冷凍定型後淋上干邑焦糖醬享用。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 3,
+      "湯汁": 3,
+      "塑形": 3,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Iced vanilla & caramel profiteroles",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/iced-vanilla-caramel-profiteroles"
+  },
+  {
+    "id": "d4-58",
+    "tier": 4,
+    "num": 58,
+    "name": "法式白蘭地雞肝慕斯佐番紅花蘋果果醬（Chicken Liver Parfait）",
+    "analysis": "將雞肝浸泡牛奶隔夜去腥，以干邑火焰燒酒並將波特酒與馬德拉酒濃縮三分之二後拌入雞肝、蛋黃與奶油打勻過篩去筋，墊紙以 90–110°C 低溫水浴慢烤至中心微顫，冷藏後以香草奶油封頂並佐自煮焦糖番紅花蘋果醬。",
+    "reqs": {
+      "備料": 3,
+      "火候": 4,
+      "蒸燉": 4,
+      "調味": 4,
+      "湯汁": 3,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Chicken liver parfait with apple & saffron chutney",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/chicken-liver-parfait-apple-saffron-chutney"
+  },
+  {
+    "id": "d4-59",
+    "tier": 4,
+    "num": 59,
+    "name": "法式去骨釀肉捲（Ballotine）",
+    "analysis": "將雞或鴨腿精準去骨並保留完整外皮，填入細緻肉茸與香料內餡後以棉繩綑綁或縫合重塑腿形，再透過烘烤、燜燉或水波煮至外香內嫩。",
+    "reqs": {
+      "刀工": 4,
+      "備料": 3,
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Ballotine",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Ballotine"
+  },
+  {
+    "id": "d4-60",
+    "tier": 4,
+    "num": 60,
+    "name": "瑞典杏仁膏圓頂公主蛋糕（Prinsesstårta）",
+    "analysis": "將輕盈海綿蛋糕與卡士達醬、果醬交錯疊層，於頂部塑出飽滿圓頂鮮奶油，再以擀薄的綠色杏仁膏無皺褶平整包覆並綴以糖粉與杏仁膏玫瑰。",
+    "reqs": {
+      "炸烤": 3,
+      "調味": 3,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Princess cake",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Princess_cake"
+  },
+  {
+    "id": "d4-61",
+    "tier": 4,
+    "num": 61,
+    "name": "法式修女泡芙塔（Religieuse）",
+    "analysis": "烘烤大小兩顆飽滿空心泡芙並灌入巧克力或摩卡卡士達醬，頂部沾裹光亮甘納許淋面後上下精準堆疊，再以奶油霜擠花領邊黏合定型。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 4,
+      "調味": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Religieuse",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Religieuse"
+  },
+  {
+    "id": "d4-62",
+    "tier": 4,
+    "num": 62,
+    "name": "法式夏洛特巴伐利亞蛋糕（Charlotte）",
+    "analysis": "以手指餅乾、海綿蛋糕或奶油吐司緊密貼合模具內壁，填入絲滑巴伐利亞奶油或慢熬果泥蛋奶餡，冷藏或低溫烘烤定型後淋面完整脫模。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "塑形": 4,
+      "統籌": 3
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Charlotte (cake)",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Charlotte_(cake)"
+  },
+  {
+    "id": "d4-63",
+    "tier": 4,
+    "num": 63,
+    "name": "杭州古法泥煨叫化雞",
+    "analysis": "將醃漬入味並填入餡料的整雞以荷葉嚴密包裹，外層厚敷封泥或麵殼密封鎖汁，再以低溫慢煨烘烤數小時至骨酥肉嫩、開殼荷香四溢。",
+    "reqs": {
+      "備料": 3,
+      "火候": 4,
+      "炸烤": 4,
+      "調味": 3,
+      "塑形": 3
+    },
+    "tags": [
+      "江浙／魯豫",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Beggar's chicken",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Beggar%27s_chicken"
+  },
+  {
+    "id": "d4-64",
+    "tier": 4,
+    "num": 64,
+    "name": "法式堅果蛋白霜達克瓦茲蛋糕（Dacquoise）",
+    "analysis": "將烘香杏仁與榛果粉輕柔拌入打發蛋白霜烤成外酥內軟的堅果蛋白餅，再與絲滑奶油霜或巧克力奶油夾層堆疊冷藏，展現法式甜點酥鬆與綿密交織的層次。",
+    "reqs": {
+      "火候": 3,
+      "炸烤": 3,
+      "調味": 3,
+      "塑形": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Dacquoise",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Dacquoise"
+  },
+  {
+    "id": "d4-65",
+    "tier": 4,
+    "num": 65,
+    "name": "阿爾薩斯麵封三肉白葡萄酒燉鍋（Baeckeoffe）",
+    "analysis": "將牛、羊、豬三種肉塊以阿爾薩斯白酒與杜松子隔夜醃漬入味，與馬鈴薯片和香料層疊入陶鍋，鍋緣以麵糰條嚴密封口後低溫慢煨數小時至酒香滲透、肉質酥爛。",
+    "reqs": {
+      "備料": 3,
+      "火候": 3,
+      "蒸燉": 4,
+      "調味": 3,
+      "塑形": 2
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Baeckeoffe",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Baeckeoffe"
+  },
+  {
     "id": "d5-1",
     "tier": 5,
     "num": 1,
@@ -22340,6 +30690,405 @@
     "recipeSource": "中文維基百科（工藝條目）",
     "recipeTitle": "懷石料理",
     "recipeUrl": "https://zh.wikipedia.org/wiki/%E6%87%B7%E7%9F%B3%E6%96%99%E7%90%86"
+  },
+  {
+    "id": "d5-11",
+    "tier": 5,
+    "num": 11,
+    "name": "鯉魚焙麵",
+    "analysis": "豫菜經典名菜，將整尾黃河鯉魚精準改刀並高溫油炸定型，再以酸甜平衡的糖醋濃汁軟溜烹製，並搭配手工拉製、細如髮絲且油炸至酥脆的龍鬚焙麵蘸汁同食。",
+    "reqs": {
+      "刀工": 4,
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 4,
+      "塑形": 5,
+      "統籌": 4
+    },
+    "tags": [
+      "江浙／魯豫",
+      "國宴功夫菜",
+      "蒸烤油炸"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "鯉魚焙麵",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E9%AF%89%E9%AD%9A%E7%84%99%E9%BA%B5"
+  },
+  {
+    "id": "d5-12",
+    "tier": 5,
+    "num": 12,
+    "name": "蟹黃湯包",
+    "analysis": "江蘇傳統名點功夫工藝，將手拆鮮蟹黃、蟹肉與醇厚原味雞湯凝凍入餡，以皮薄如紙且韌而不破的極致擀皮與精細捏摺手法包製，精準控汽蒸熟使湯汁充盈、提之不破。",
+    "reqs": {
+      "備料": 4,
+      "火候": 4,
+      "蒸燉": 4,
+      "湯汁": 4,
+      "塑形": 5
+    },
+    "tags": [
+      "江浙／魯豫",
+      "國宴功夫菜",
+      "麵點主食"
+    ],
+    "recipeSource": "中文維基百科（工藝條目）",
+    "recipeTitle": "蟹黄汤包",
+    "recipeUrl": "https://zh.wikipedia.org/wiki/%E8%9F%B9%E9%BB%84%E6%B1%A4%E5%8C%85"
+  },
+  {
+    "id": "d5-13",
+    "tier": 5,
+    "num": 13,
+    "name": "法式焦糖泡芙塔（Croquembouche）",
+    "analysis": "橫跨三日完成的法式宴會經典甜點：先燙麵烘烤約七十五顆迷你泡芙並切口排氣烘乾，再煮製檸檬甜酒卡士達餡逐一填餡，以自製圓錐模和融化白巧克力層層堆築定型，最後熬煮不反砂琥珀焦糖黏飾糖霜杏仁與玫瑰並手工拉淋焦糖絲。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "湯汁": 4,
+      "塑形": 5,
+      "統籌": 5
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "BBC Good Food",
+    "recipeTitle": "Croquembouche",
+    "recipeUrl": "https://www.bbcgoodfood.com/recipes/croquembouche"
+  },
+  {
+    "id": "d5-14",
+    "tier": 5,
+    "num": 14,
+    "name": "義式那不勒斯千層貝殼酥（Sfogliatella）",
+    "analysis": "那不勒斯極致點心工藝（Sfogliatella Riccia），將低水合麵糰反覆擀壓拉延至近乎透光薄片、抹油緊捲冷藏後切片，純手工以拇指推塑成多層貝殼錐形包入乳酪甜餡，高溫烤出極致酥脆千層。",
+    "reqs": {
+      "火候": 4,
+      "炸烤": 4,
+      "調味": 3,
+      "塑形": 5,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Sfogliatella",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Sfogliatella"
+  },
+  {
+    "id": "d5-15",
+    "tier": 5,
+    "num": 15,
+    "name": "日式蒲燒鰻魚（Kabayaki）",
+    "analysis": "鮮鰻依關東背開或關西腹開精準去骨切塊串籤；關東流先白燒、再清蒸逼油軟化，反覆沾浸甜鹹醬汁炭火慢烤，關西流則直火長烤控焦香，極度考驗刀工、串打與炭火功力。",
+    "reqs": {
+      "刀工": 4,
+      "備料": 4,
+      "火候": 5,
+      "蒸燉": 3,
+      "炸烤": 5,
+      "湯汁": 3
+    },
+    "tags": [
+      "日式",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Kabayaki",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Kabayaki"
+  },
+  {
+    "id": "d5-16",
+    "tier": 5,
+    "num": 16,
+    "name": "三禽套釀烤火雞（Turducken）",
+    "analysis": "將火雞、鴨與雞三隻全禽完整脫骨且保持外皮無破損，依序填入香料麵包屑或香腸肉餡層層套釀縫合，再經長時低溫精準慢烤至三層肉質同步熟透多汁。",
+    "reqs": {
+      "刀工": 5,
+      "備料": 4,
+      "火候": 4,
+      "炸烤": 4,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Turducken",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Turducken"
+  },
+  {
+    "id": "d5-17",
+    "tier": 5,
+    "num": 17,
+    "name": "法式脫骨釀禽肉凍捲（Galantine）",
+    "analysis": "將整隻禽鳥精細脫骨並保持外皮完整，填入細緻肉茸餡捲壓成圓柱形低溫慢煮定型，冷卻重壓後覆上晶瑩澄清肉凍並華麗飾面冷食。",
+    "reqs": {
+      "刀工": 5,
+      "火候": 4,
+      "蒸燉": 4,
+      "湯汁": 4,
+      "塑形": 4,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Galantine",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Galantine"
+  },
+  {
+    "id": "d5-18",
+    "tier": 5,
+    "num": 18,
+    "name": "俄法宮廷多層酥皮鮭魚派（Coulibiac）",
+    "analysis": "以薄可麗餅分隔鮭魚或鱘魚排、炒蘑菇、米飯或蕎麥、水煮蛋與蒔蘿等多層內餡防止滲水，外層嚴密包覆布里歐或千層酥皮烘烤至外酥不斷層、魚肉鮮嫩。",
+    "reqs": {
+      "刀工": 4,
+      "火候": 4,
+      "炸烤": 5,
+      "塑形": 5,
+      "統籌": 5
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Coulibiac",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Coulibiac"
+  },
+  {
+    "id": "d5-19",
+    "tier": 5,
+    "num": 19,
+    "name": "西西里宮廷鼓型酥皮麵派（Timballo）",
+    "analysis": "在鼓型深模內鋪設酥皮或薄餅外殼，層疊填入義大利麵或米飯、野禽肉醬、白醬、蔬菜與起司蛋液黏合劑，烘烤定型後完整倒扣成巍峨圓頂宴席大菜。",
+    "reqs": {
+      "炸烤": 4,
+      "調味": 4,
+      "湯汁": 4,
+      "塑形": 5,
+      "統籌": 5
+    },
+    "tags": [
+      "西式／法餐",
+      "麵點主食",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Timballo",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Timballo"
+  },
+  {
+    "id": "d5-20",
+    "tier": 5,
+    "num": 20,
+    "name": "墨西哥多椒堅果慢熬莫雷醬（Mole）",
+    "analysis": "將多種乾辣椒、堅果、辛香料、水果與陳麵包分批烘烤炒香，細磨成泥後加入高湯與黑巧克力小火慢熬乳化，煉就數十種風味渾然一體的濃醇名醬。",
+    "reqs": {
+      "備料": 4,
+      "火候": 4,
+      "調味": 5,
+      "湯汁": 5,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Mole (sauce)",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Mole_(sauce)"
+  },
+  {
+    "id": "d5-21",
+    "tier": 5,
+    "num": 21,
+    "name": "里昂梭魚慕斯丸佐南圖亞醬（Quenelle de Brochet）",
+    "analysis": "細心剔除梭魚繁密叉刺後結合白醬麵糊過細篩製成極致滑嫩魚茸，手塑成橢圓丸狀微沸水波煮至膨鬆輕盈，再淋上螯蝦南圖亞醬或奶油醬焗烤上色。",
+    "reqs": {
+      "刀工": 4,
+      "備料": 4,
+      "火候": 4,
+      "湯汁": 4,
+      "塑形": 5
+    },
+    "tags": [
+      "西式／法餐",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Quenelle",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Quenelle"
+  },
+  {
+    "id": "d5-22",
+    "tier": 5,
+    "num": 22,
+    "name": "摩洛哥千層薄皮鴿肉酥派（Pastilla）",
+    "analysis": "以番紅花與香料慢燉鴿肉或雞肉拆絲，燉汁收濃打入蛋液成滑順醬餡，再與烘香肉桂杏仁碎層層包入極薄沃卡麵皮烘烤至酥脆，呈現鹹甜交織的北非宮廷風味。",
+    "reqs": {
+      "蒸燉": 4,
+      "炸烤": 4,
+      "調味": 4,
+      "塑形": 5,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "蒸烤油炸",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Pastilla",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Pastilla"
+  },
+  {
+    "id": "d5-23",
+    "tier": 5,
+    "num": 23,
+    "name": "匈牙利七層焦糖多博什蛋糕（Dobos Torte）",
+    "analysis": "烤製多片極薄均勻的海綿蛋糕體，層層抹上絲滑巧克力奶油霜並於側邊裹滿堅果碎，頂層覆蓋精準熬煮且趁熱俐落分切的晶亮琥珀硬焦糖片。",
+    "reqs": {
+      "火候": 5,
+      "炸烤": 4,
+      "調味": 4,
+      "塑形": 5,
+      "統籌": 4
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Dobos torte",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Dobos_torte"
+  },
+  {
+    "id": "d5-24",
+    "tier": 5,
+    "num": 24,
+    "name": "廣式水晶蝦餃（十三褶工藝）",
+    "analysis": "以沸水精準燙熟澄麵拍出薄如蟬翼且具韌性的透明餃皮，包入爽脆多汁的鮮蝦餡並手工捏出十至十三道均勻細褶，猛火足汽蒸至晶瑩不破不黏。",
+    "reqs": {
+      "刀工": 3,
+      "備料": 4,
+      "火候": 3,
+      "蒸燉": 4,
+      "塑形": 5
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "麵點主食",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Har gow",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Har_gow"
+  },
+  {
+    "id": "d5-25",
+    "tier": 5,
+    "num": 25,
+    "name": "廣式古法多層大盆菜（Poon Choi）",
+    "analysis": "耗時數日漲發鮑魚、花膠、瑤柱與冬菇等珍饈乾貨，將十餘種禽畜海鮮分別燒燜炆烤熟後依序由下而上層疊入大盆，澆上濃醇高湯收煨使百味相融不互搶。",
+    "reqs": {
+      "備料": 5,
+      "蒸燉": 4,
+      "調味": 4,
+      "湯汁": 4,
+      "統籌": 5
+    },
+    "tags": [
+      "粵菜／閩菜",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Poon choi",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Poon_choi"
+  },
+  {
+    "id": "d5-26",
+    "tier": 5,
+    "num": 26,
+    "name": "韓國宮廷九折坂（Gujeolpan）",
+    "analysis": "將八種五色肉類、菌菇、海鮮與時蔬精細切出長短粗細一致的細絲並分別清炒調味，環繞中央攤煎如紙薄的麵煎餅排盤於八角漆盒，盡顯朝鮮宮廷刀工與配色美學。",
+    "reqs": {
+      "刀工": 5,
+      "火候": 4,
+      "煎炒": 4,
+      "調味": 4,
+      "統籌": 5
+    },
+    "tags": [
+      "韓式／南洋",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Gujeolpan",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Gujeolpan"
+  },
+  {
+    "id": "d5-27",
+    "tier": 5,
+    "num": 27,
+    "name": "韓國宮廷神仙爐（Sinseollo）",
+    "analysis": "備齊多達二十餘種牛豬禽魚、鮑魚海參、手工肉丸、煎餅與堅果，精切整齊分層排入中央燃炭的環形神仙爐中，注入清澈濃郁高湯桌邊慢煨呈味。",
+    "reqs": {
+      "刀工": 4,
+      "備料": 4,
+      "蒸燉": 4,
+      "調味": 4,
+      "湯汁": 4,
+      "統籌": 5
+    },
+    "tags": [
+      "韓式／南洋",
+      "燉滷煲湯",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Sinseollo",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Sinseollo"
+  },
+  {
+    "id": "d5-28",
+    "tier": 5,
+    "num": 28,
+    "name": "西西里七重紗冠軍巧克力蛋糕（Torta Setteveli）",
+    "analysis": "融合無粉杏仁海綿蛋糕、榛果巧克力穀物脆底、皮埃蒙特榛果巴伐利亞奶油、單品黑巧克力慕斯與極薄調溫巧克力片等七重精緻夾層，以世界盃級控溫與組裝工藝打造極致口感對比。",
+    "reqs": {
+      "火候": 5,
+      "炸烤": 4,
+      "調味": 4,
+      "塑形": 5,
+      "統籌": 5
+    },
+    "tags": [
+      "西式／法餐",
+      "烘焙甜點",
+      "國宴功夫菜"
+    ],
+    "recipeSource": "English Wikipedia（工藝條目）",
+    "recipeTitle": "Torta setteveli",
+    "recipeUrl": "https://en.wikipedia.org/wiki/Torta_setteveli"
   }
 ];
 })(window.CulinaryApp = window.CulinaryApp || {});

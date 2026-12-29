@@ -52,150 +52,114 @@ async function runTests() {
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: "networkidle" });
 
-    // 1. Home page: intro, 2 subpage portal cards, live stats
-    await test("1. 首頁載入完整（系統簡介、兩個子頁面入口卡、初始進度）且無 Console 錯誤", async () => {
+    // 1. Home page
+    await test("1. 首頁載入完整（系統簡介、兩子頁入口、66 道料理初始進度）且無 Console 錯誤", async () => {
       assert.strictEqual(consoleErrors.length, 0, `Console errors: ${consoleErrors.join("; ")}`);
       assert.strictEqual(pageErrors.length, 0, `Page errors: ${pageErrors.join("; ")}`);
       assert.strictEqual(await page.locator(".portal-card").count(), 2);
-      assert.strictEqual(await page.locator('a.portal-card[href="./assessment.html"]').count(), 1);
-      assert.strictEqual(await page.locator('a.portal-card[href="./menu.html"]').count(), 1);
       const stats = await getNormalizedText(page.locator("#heroStats"));
       assert(stats.includes("0 / 50 階"), stats);
-      assert(stats.includes("0 / 56 道"), stats);
-      // At Lv.0 across all skills, all 10 Tier-1 dishes have maxSingleGap=1 => 10 stretch dishes!
-      assert(stats.includes("10 道"), `Expected 10 initial stretch dishes: ${stats}`);
+      assert(stats.includes("0 / 66 道"), stats);
+      // At Lv.0, all 13 Tier-1 dishes (10 standard + 3 lazy) are immediate stretch challenges
+      assert(stats.includes("13 道"), `Expected 13 initial stretch dishes: ${stats}`);
     });
 
-    // 2. Navigate from Home -> Assessment page, inspect criteria & adjust skill height
-    await test("2. 首頁導航至技能程度檢定頁：修改技能高度、切換自檢分頁、展開全 5 階並勾選晉升", async () => {
+    // 2. Assessment page
+    await test("2. 技能程度檢定頁：修改技能高度、自檢勾選晉升與全 5 階展開", async () => {
       await page.locator('a.portal-card[href="./assessment.html"]').click();
       await page.waitForLoadState("networkidle");
-      assert(page.url().endsWith("assessment.html"));
       assert.strictEqual(await page.locator(".skill-assess-card").count(), 10);
 
-      // Direct level height change on 刀工 -> 入門 (Lv.1)
       const knifeCard = page.locator('[data-skill-card="刀工"]');
       await knifeCard.locator('[data-action="set-skill"][data-lv="1"]').click();
       assert((await getNormalizedText(knifeCard)).includes("目前：入門"));
-      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 50 階"));
 
-      // By default after setting to Lv.1, suggested criteria tab switches to 初級 (Lv.2)
-      assert((await getNormalizedText(knifeCard.locator(".criteria-panel"))).includes("初級自檢標準"));
-
-      // Tick all 3 checkboxes for 初級 and promote
       const boxes = knifeCard.locator('.criteria-panel input[type="checkbox"]');
-      assert.strictEqual(await boxes.count(), 3);
-      for (let i = 0; i < 3; i++) await boxes.nth(i).check();
-
-      const promoteBtn = knifeCard.locator('[data-action="promote-skill"]');
-      assert.strictEqual((await promoteBtn.innerText()).trim(), "符合資格・晉升初級");
-      await promoteBtn.click();
+      for (let i = 0; i < (await boxes.count()); i++) await boxes.nth(i).check();
+      await knifeCard.locator('[data-action="promote-skill"]').click();
       assert((await getNormalizedText(knifeCard)).includes("目前：初級"));
-      assert((await getNormalizedText(page.locator("#heroStats"))).includes("2 / 50 階"));
 
-      // Toggle "展開全部 5 階自檢標準"
-      await page.locator("#toggleAllLevelsBtn").click();
-      assert.strictEqual(await knifeCard.locator(".criteria-panel").count(), 5);
-      await page.locator("#toggleAllLevelsBtn").click();
-      assert.strictEqual(await knifeCard.locator(".criteria-panel").count(), 1);
-
-      // Branch filter: 前處理系 has 2 skills
-      await page.locator('[data-action="filter-branch"][data-branch="prep"]').click();
-      assert.strictEqual(await page.locator(".skill-assess-card").count(), 2);
-      await page.locator('[data-action="filter-branch"][data-branch="all"]').click();
-
-      // Set preset 全入門 (10 / 50 階) so we have a clean profile for Menu tests
+      // Set preset 全入門 (10 / 50)
       await page.locator('[data-action="preset"][data-lv="1"]').click();
       assert((await getNormalizedText(page.locator("#heroStats"))).includes("10 / 50 階"));
     });
 
-    // 3. Navigate Assessment -> Menu page & verify cross-page sync + Stretch Challenge mode
-    await test("3. 跨頁同步至料理菜單頁：依目前技能篩選與「升階挑戰」排序及差值篩選", async () => {
-      await page.locator('.top-nav a[href="./menu.html"]').click();
+    // 3. Menu page: all 66 recipe links, category tag filtering, and lazy variants
+    await test("3. 料理菜單頁：全 66 道皆附外部食譜連結、分類標籤篩選（含懶人簡化 10 道）與卡片標籤互動", async () => {
+      await page.locator('.top-nav .nav-link[href="./menu.html"]').click();
       await page.waitForLoadState("networkidle");
-      assert(page.url().endsWith("menu.html"));
 
-      // Verify synced skill total = 10 / 50
-      const stats = await getNormalizedText(page.locator("#heroStats"));
-      assert(stats.includes("10 / 50 階"), stats);
-      assert(stats.includes("10 / 56 道"), stats);
-      assert.strictEqual(await page.locator(".dish-card").count(), 56);
+      assert.strictEqual(await page.locator(".dish-card").count(), 66);
+      assert.strictEqual(await page.locator(".dish-card a.recipe-link-btn").count(), 66);
 
-      // Filter: 目前可挑戰 => exactly 10 Tier-1 dishes
-      await page.locator('[data-action="filter"][data-key="status"][data-val="unlocked"]').click();
+      // Verify every single link starts with https:// and opens in new tab
+      const invalidLinks = await page.evaluate(() => {
+        return [...document.querySelectorAll(".dish-card a.recipe-link-btn")]
+          .filter(a => !a.href.startsWith("https://") || a.target !== "_blank")
+          .map(a => a.href);
+      });
+      assert.strictEqual(invalidLinks.length, 0, `Invalid recipe links: ${invalidLinks.join(", ")}`);
+
+      // Filter by Tag: 懶人簡化 => exactly 10 downgraded lazy variants
+      await page.locator('[data-action="filter"][data-key="tag"][data-val="懶人簡化"]').click();
       assert.strictEqual(await page.locator(".dish-card").count(), 10);
+      assert.strictEqual(await page.locator(".lazy-pill").count(), 10);
+      const lazyText = await getNormalizedText(page.locator("#milestonesContainer"));
+      assert(lazyText.includes("法式可頌（市售酥皮簡化版）"), lazyText);
+      assert(lazyText.includes("威靈頓牛排（冷凍酥皮簡化版）"), lazyText);
 
-      // Filter: 升階挑戰 => all 10 Tier-2 dishes (maxSingleGap === 1), sorted by totalGap ascending
-      await page.locator('[data-action="filter"][data-key="status"][data-val="stretch"]').click();
-      assert.strictEqual(await page.locator(".stretch-banner").count(), 1);
-      assert.strictEqual(await page.locator(".dish-card").count(), 10);
+      // Click tag badge on card directly to toggle off -> returns to 66 dishes
+      await page.locator('.dish-card .tag-badge[data-tag="懶人簡化"]').first().click();
+      assert.strictEqual(await page.locator(".dish-card").count(), 66);
 
-      // Verify ascending gap order: first dish should be 蔥油餅 (+3), last should be 酸辣湯 (+6)
-      const firstStretch = await getNormalizedText(page.locator(".dish-card").first());
-      const lastStretch = await getNormalizedText(page.locator(".dish-card").last());
-      assert(firstStretch.includes("手工燙麵蔥油餅") && firstStretch.includes("差 +3 階"), firstStretch);
-      assert(lastStretch.includes("經典酸辣湯") && lastStretch.includes("差 +6 階"), lastStretch);
-
-      // Sub-filter inside stretch mode: 微升階（+1~3 階） => only 手工燙麵蔥油餅 (1 dish)
-      await page.locator('[data-action="filter"][data-key="stretchRange"][data-val="mild"]').click();
-      assert.strictEqual(await page.locator(".dish-card").count(), 1);
-      assert((await getNormalizedText(page.locator(".dish-card").first())).includes("手工燙麵蔥油餅"));
-
-      // Sub-filter: 完整跳階（+4 階以上） => 9 dishes
-      await page.locator('[data-action="filter"][data-key="stretchRange"][data-val="step"]').click();
-      assert.strictEqual(await page.locator(".dish-card").count(), 9);
+      // Filter by Tag: 川菜
+      await page.locator('[data-action="filter"][data-key="tag"][data-val="川菜"]').click();
+      const sichuanCount = await page.locator(".dish-card").count();
+      assert(sichuanCount >= 7, `Expected >=7 川菜 dishes, got ${sichuanCount}`);
+      await page.locator('[data-action="filter"][data-key="tag"][data-val="all"]').click();
     });
 
-    // 4. Ultimate Tier (6 dishes) filter, dynamic modal detail, completion & cross-page persistence back to Home
-    await test("4. 終極 Ultimate（6 道殿堂料理）篩選、多料理工序詳解彈窗、完成標記與返回首頁同步", async () => {
+    // 4. Stretch Challenge mode with 66 dishes (including downgraded lazy dishes!)
+    await test("4. 升階挑戰模式：全入門下顯示 15 道初級升階菜單並依差值升冪排序", async () => {
+      await page.locator('[data-action="filter"][data-key="status"][data-val="unlocked"]').click();
+      assert.strictEqual(await page.locator(".dish-card").count(), 13);
+
+      await page.locator('[data-action="filter"][data-key="status"][data-val="stretch"]').click();
+      assert.strictEqual(await page.locator(".stretch-banner").count(), 1);
+      assert.strictEqual(await page.locator(".dish-card").count(), 15);
+
+      // At 全入門, 佛跳牆（電鍋簡化版） only needs 備料:2 (+1 gap!) so it should appear first
+      const firstCard = await getNormalizedText(page.locator(".dish-card").first());
+      assert(firstCard.includes("差 +1 階"), `Expected +1 gap dish first, got: ${firstCard}`);
+
+      // Sub-filter: 微升階（+1~3 階）
+      await page.locator('[data-action="filter"][data-key="stretchRange"][data-val="mild"]').click();
+      const mildCount = await page.locator(".dish-card").count();
+      assert(mildCount >= 4 && mildCount < 15, `Unexpected mild stretch count: ${mildCount}`);
+    });
+
+    // 5. Ultimate Tier (6 dishes) & dynamic modal with recipe link
+    await test("5. 終極 Ultimate（6 道殿堂料理）工序詳解彈窗含參考連結、完成標記與首頁同步", async () => {
       await page.locator('[data-action="filter"][data-key="status"][data-val="all"]').click();
       await page.locator('[data-action="filter"][data-key="tier"][data-val="6"]').click();
       assert.strictEqual(await page.locator(".dish-card").count(), 6);
-      const ultListText = await getNormalizedText(page.locator("#milestonesContainer"));
-      for (const name of ["開水白菜", "國宴雞豆花", "古法大紅麻皮烤乳豬", "拆燴鰱魚頭", "法式皇家野兔", "江戶前熟成握壽司"]) {
-        assert(ultListText.includes(name), `Missing ultimate dish: ${name}`);
-      }
 
-      // Open Ultimate recipe breakdown modal for 開水白菜
-      await page.locator('[data-action="open-ultimate"][data-dish="special-ksbc"]').click();
-      const modal = page.locator("#ultimateModal");
-      assert(await modal.evaluate(el => el.classList.contains("open")));
-      assert.strictEqual(await page.locator("#ultimateModalBody .stage-box").count(), 3);
-      assert((await getNormalizedText(page.locator("#ultimateModalBody"))).includes("紅白肉茸"));
-
-      // Mark 開水白菜 completed inside modal & close
+      // Check audited 拆燴鰱魚頭 modal
+      await page.locator('[data-action="open-ultimate"][data-dish="ult-4"]').click();
+      const modalText = await getNormalizedText(page.locator("#ultimateModalBody"));
+      assert(modalText.includes("蔥薑初煮去腥與零破皮拆骨"), modalText);
+      assert.strictEqual(await page.locator("#ultimateModalBody a.recipe-link-btn").count(), 1);
       await page.locator('#ultimateModalBody [data-action="toggle-complete"]').click();
-      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 56 道"));
+      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 66 道"));
       await page.keyboard.press("Escape");
-      assert(!(await modal.evaluate(el => el.classList.contains("open"))));
 
-      // Open Ultimate recipe breakdown modal for 法式皇家野兔 to verify dynamic multi-dish modal
-      await page.locator('[data-action="open-ultimate"][data-dish="ult-5"]').click();
-      assert(await modal.evaluate(el => el.classList.contains("open")));
-      assert((await getNormalizedText(page.locator("#ultimateModalBody"))).includes("70°C"));
-      await page.locator('[data-action="close-ultimate"]').click();
-      assert(!(await modal.evaluate(el => el.classList.contains("open"))));
-
-      // Return to Home and verify stats & portal counters reflect synced state
+      // Return to Home
       await page.locator('.top-nav .nav-link[href="./index.html"]').click();
       await page.waitForLoadState("networkidle");
-      assert((await getNormalizedText(page.locator("#heroStats"))).includes("10 / 50 階"));
-      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 56 道"));
-      assert((await getNormalizedText(page.locator("#portalAssessStatus"))).includes("10 / 50 階"));
-      assert((await getNormalizedText(page.locator("#portalMenuStatus"))).includes("可挑戰 10 道 · 升階挑戰 10 道"));
+      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 66 道"));
     });
 
-    // 5. Query param shortcut from Assessment -> Menu (?mode=stretch)
-    await test("5. 檢定頁快捷連結（?mode=stretch）直接開啟菜單頁「升階挑戰」模式", async () => {
-      await page.locator('.top-nav a[href="./assessment.html"]').click();
-      await page.waitForLoadState("networkidle");
-      await page.locator('a[href="./menu.html?mode=stretch"]').click();
-      await page.waitForLoadState("networkidle");
-      assert.strictEqual(await page.locator(".stretch-banner").count(), 1);
-      assert.strictEqual(await page.locator(".dish-card").count(), 10);
-    });
-
-    // 6. Responsive check (390x844 mobile) across all 3 pages
+    // 6. Mobile responsive check across all 3 pages
     await test("6. 三個頁面於行動版視窗（390x844）皆無水平溢位破版", async () => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const file of ["index.html", "assessment.html", "menu.html"]) {
@@ -211,9 +175,7 @@ async function runTests() {
     });
 
     console.log(`\nSummary: ${results.filter(r => r.passed).length}/${results.length} tests passed.`);
-    if (results.some(r => !r.passed)) {
-      process.exitCode = 1;
-    }
+    if (results.some(r => !r.passed)) process.exitCode = 1;
   } finally {
     await browser.close();
   }

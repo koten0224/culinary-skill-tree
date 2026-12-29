@@ -18,10 +18,10 @@ function loadPlaywright() {
 function loadDatasetMetrics(rootDir) {
   const ctx = { window: {} };
   vm.createContext(ctx);
-  for (const rel of ["data/skills.js", "data/dishes.js", "data/finale.js"]) {
+  for (const rel of ["data/skills.js", "data/dishes.js", "data/finale.js", "data/achievements.js"]) {
     vm.runInContext(fs.readFileSync(path.join(rootDir, rel), "utf8"), ctx);
   }
-  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES } = ctx.window.CulinaryApp;
+  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES, ACHIEVEMENTS } = ctx.window.CulinaryApp;
   const allDishes = [...DISHES, ...ULTIMATE_DISHES];
   const maxSkillSum = SKILLS.length * 5;
   const lv0StretchCount = allDishes.filter(d => Object.values(d.reqs).every(v => v <= 1)).length;
@@ -49,12 +49,34 @@ function loadDatasetMetrics(rootDir) {
     return hay.includes(searchQuery.toLowerCase());
   }).length;
 
+  const jpSoupAndCount = allDishes.filter(d => (d.tags || []).includes("日式") && (d.tags || []).includes("燉滷煲湯")).length;
+  const jpSoupOrCount = allDishes.filter(d => (d.tags || []).includes("日式") || (d.tags || []).includes("燉滷煲湯")).length;
+  const nonLazyCount = allDishes.filter(d => !d.isLazy).length;
+  const sichuanCantonHighHeat = allDishes.filter(d =>
+    !d.isLazy &&
+    ((d.tags || []).includes("川菜") || (d.tags || []).includes("粵菜／閩菜")) &&
+    (d.reqs["火候"] || 0) >= 3
+  ).length;
+  const minimalCraftCount = allDishes.filter(d =>
+    !d.isLazy &&
+    d.tier >= 2 &&
+    Object.keys(d.reqs).length <= 3
+  ).length;
+  const wokDuoCount = allDishes.filter(d =>
+    ("火候" in d.reqs) &&
+    ("煎炒" in d.reqs) &&
+    Object.values(d.reqs).reduce((a, b) => a + b, 0) >= 8
+  ).length;
+
   return {
+    allDishes,
     skillCount: SKILLS.length,
     maxSkillSum,
     totalDishes: allDishes.length,
     ultimateCount: ULTIMATE_DISHES.length,
     lazyCount: allDishes.filter(d => d.isLazy).length,
+    nonLazyCount,
+    achievementCount: ACHIEVEMENTS.length,
     lv0StretchCount,
     lv1UnlockedCount,
     lv1StretchCount: lv1StretchDishes.length,
@@ -63,6 +85,11 @@ function loadDatasetMetrics(rootDir) {
     validTags: DISH_TAGS,
     searchQuery,
     searchMatchCount,
+    jpSoupAndCount,
+    jpSoupOrCount,
+    sichuanCantonHighHeat,
+    minimalCraftCount,
+    wokDuoCount,
   };
 }
 
@@ -76,6 +103,7 @@ async function runTests() {
   const rootDir = path.resolve(__dirname, "..");
   const homeUrl = pathToFileURL(path.join(rootDir, "index.html")).href;
   const metrics = loadDatasetMetrics(rootDir);
+  const Mongory = require(path.join(rootDir, "vendor", "mongory.js"));
   const PAGE_SIZE = 30;
 
   const browser = await chromium.launch({ headless: true });
@@ -103,12 +131,23 @@ async function runTests() {
   }
 
   try {
+    // 0. Mongory shared cross-language data-quality guard (data/validation-rules.json)
+    await test(`0. Mongory 跨語言守門規則（data/validation-rules.json）：掃描全 ${metrics.totalDishes} 道料理零違規`, async () => {
+      const rulesDoc = JSON.parse(fs.readFileSync(path.join(rootDir, "data", "validation-rules.json"), "utf8"));
+      assert(Array.isArray(rulesDoc.rules) && rulesDoc.rules.length >= 5, "Expected >=5 shared validation rules");
+      for (const { id, condition } of rulesDoc.rules) {
+        const m = Mongory.mongory.compile(condition);
+        const bad = metrics.allDishes.filter(d => m.match(d));
+        assert.strictEqual(bad.length, 0, `Anomaly rule "${id}" matched ${bad.length} dishes (e.g. ${bad[0]?.id})`);
+      }
+    });
+
     await page.goto(homeUrl, { waitUntil: "networkidle" });
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: "networkidle" });
 
-    // 1. Home page invariants (works for any dataset size N)
-    await test(`1. 首頁載入完整（動態同步 ${metrics.totalDishes} 道料理初始進度）且無 Console 錯誤`, async () => {
+    // 1. Home page & Mongory achievements initial state
+    await test(`1. 首頁載入完整（動態同步 ${metrics.totalDishes} 道料理與 ${metrics.achievementCount} 項 Mongory 成就）且無 Console 錯誤`, async () => {
       assert.strictEqual(consoleErrors.length, 0, `Console errors: ${consoleErrors.join("; ")}`);
       assert.strictEqual(pageErrors.length, 0, `Page errors: ${pageErrors.join("; ")}`);
       assert.strictEqual(await page.locator(".portal-card").count(), 2);
@@ -116,13 +155,24 @@ async function runTests() {
       assert(stats.includes(`0 / ${metrics.maxSkillSum} 階`), stats);
       assert(stats.includes(`0 / ${metrics.totalDishes} 道`), stats);
       assert(stats.includes(`${metrics.lv0StretchCount} 道`), `Expected ${metrics.lv0StretchCount} initial stretch dishes: ${stats}`);
+
+      assert.strictEqual(await page.locator(".ach-card").count(), metrics.achievementCount);
+      assert((await getNormalizedText(page.locator("#achievementProgressPill"))).includes(`0 / ${metrics.achievementCount}`));
+
+      // Open traceTree on first achievement card
+      const firstAch = page.locator(".ach-card").first();
+      await firstAch.locator("summary").click();
+      assert((await firstAch.locator(".m-trace-badge").count()) >= 1);
     });
 
-    // 2. Assessment page
-    await test("2. 技能程度檢定頁：修改技能高度、自檢勾選晉升與快速預設值", async () => {
+    // 2. Assessment page: dish-first practice recommendations (料理 -> 技能升級), no trace tree UI, $every promotion
+    await test("2. 技能程度檢定頁：以菜練功解鎖技能推薦（無多餘 Trace 樹）、自檢勾選晉升與快速預設值", async () => {
       await page.locator('a.portal-card[href="./assessment.html"]').click();
       await page.waitForLoadState("networkidle");
       assert.strictEqual(await page.locator(".skill-assess-card").count(), metrics.skillCount);
+      assert.strictEqual(await page.locator(".promo-trace-details").count(), 0, "Assessment page should not show trace tree UI");
+      assert((await page.locator(".practice-card").count()) >= 1, "Expected dish-first practice guide cards at Lv.0");
+      assert((await getNormalizedText(page.locator("#practiceGuideBanner"))).includes("嘗試並穩定完成"));
 
       const knifeCard = page.locator('[data-skill-card="刀工"]');
       await knifeCard.locator('[data-action="set-skill"][data-lv="1"]').click();
@@ -133,29 +183,28 @@ async function runTests() {
       await knifeCard.locator('[data-action="promote-skill"]').click();
       assert((await getNormalizedText(knifeCard)).includes("目前：初級"));
 
-      // Set preset 全入門 (skillCount / maxSkillSum)
+      // Set preset 全入門 -> every skill card shows concrete practice dishes to unlock Lv.2!
       await page.locator('[data-action="preset"][data-lv="1"]').click();
       assert((await getNormalizedText(page.locator("#heroStats"))).includes(`${metrics.skillCount} / ${metrics.maxSkillSum} 階`));
+      assert((await page.locator(".practice-card").count()) >= 1);
+      assert.strictEqual(await page.locator(".practice-bar").count(), metrics.skillCount);
+      assert((await getNormalizedText(page.locator(".practice-bar").first())).includes("即可解鎖"));
     });
 
-    // 3. Menu page: pagination, Load More, Show All, external links, tags, and debounced search
-    await test(`3. 料理菜單頁：預設分頁（${PAGE_SIZE} 道）、載入更多、展開全 ${metrics.totalDishes} 道外部連結、標籤篩選與防抖搜尋`, async () => {
+    // 3. Menu page: pagination, multi-tag AND/OR, exclude lazy, debounced search, external links
+    await test(`3. 料理菜單頁：分頁、多選標籤交集/聯集、隱藏懶人版、防抖搜尋與全 ${metrics.totalDishes} 道外部連結`, async () => {
       await page.locator('.top-nav .nav-link[href="./menu.html"]').click();
       await page.waitForLoadState("networkidle");
 
-      // Pagination invariant: initial DOM count is capped at PAGE_SIZE when totalDishes > PAGE_SIZE
       const expectedInitial = Math.min(PAGE_SIZE, metrics.totalDishes);
       assert.strictEqual(await page.locator(".dish-card").count(), expectedInitial);
 
       if (metrics.totalDishes > PAGE_SIZE) {
-        assert.strictEqual(await page.locator(".pagination-bar").count(), 1);
         await page.locator('.pagination-bar [data-action="load-more"]').click();
         assert.strictEqual(await page.locator(".dish-card").count(), Math.min(PAGE_SIZE * 2, metrics.totalDishes));
-
         await page.locator('.pagination-bar [data-action="show-all"]').click();
       }
 
-      // Expanded all: every single dish rendered with a valid external HTTPS link
       assert.strictEqual(await page.locator(".dish-card").count(), metrics.totalDishes);
       assert.strictEqual(await page.locator(".dish-card a.recipe-link-btn").count(), metrics.totalDishes);
       const invalidLinks = await page.evaluate(() => {
@@ -165,39 +214,109 @@ async function runTests() {
       });
       assert.strictEqual(invalidLinks.length, 0, `Invalid recipe links: ${invalidLinks.join(", ")}`);
 
-      // Filter by Tag: 懶人簡化 -> matches exact dynamic lazyCount & resets pagination
-      await page.locator('[data-action="filter"][data-key="tag"][data-val="懶人簡化"]').click();
-      const summaryLazy = page.locator(".results-summary-bar");
-      assert.strictEqual(Number(await summaryLazy.getAttribute("data-total-matches")), metrics.lazyCount);
-      assert.strictEqual(await page.locator(".dish-card").count(), Math.min(PAGE_SIZE, metrics.lazyCount));
-      if (metrics.lazyCount > PAGE_SIZE) {
-        await page.locator('.pagination-bar [data-action="show-all"]').click();
-      }
-      assert.strictEqual(await page.locator(".lazy-pill").count(), metrics.lazyCount);
+      // Multi-tag AND vs OR: 日式 + 燉滷煲湯
+      await page.locator('[data-action="filter"][data-key="tag"][data-val="日式"]').click();
+      await page.locator('[data-action="filter"][data-key="tag"][data-val="燉滷煲湯"]').click();
+      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.jpSoupAndCount);
 
-      // Click tag badge on card directly to toggle off -> back to all dishes (paginated)
-      await page.locator('.dish-card .tag-badge[data-tag="懶人簡化"]').first().click();
-      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
-      assert.strictEqual(await page.locator(".dish-card").count(), expectedInitial);
+      await page.locator('[data-action="set-tag-mode"][data-val="or"]').click();
+      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.jpSoupOrCount);
 
-      // Filter by another tag dynamically (川菜)
-      const sichuanExpected = metrics.tagCounts["川菜"] || 0;
-      await page.locator('[data-action="filter"][data-key="tag"][data-val="川菜"]').click();
-      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), sichuanExpected);
+      // Reset tags & test Exclude Lazy
       await page.locator('[data-action="filter"][data-key="tag"][data-val="all"]').click();
+      await page.locator('[data-action="set-tag-mode"][data-val="and"]').click();
+      await page.locator('[data-action="toggle-exclude-lazy"]').click();
+      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.nonLazyCount);
+      await page.locator('[data-action="toggle-exclude-lazy"]').click();
+      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
 
       // Debounced keyword search
       await page.locator("#searchInput").fill(metrics.searchQuery);
       await page.waitForTimeout(260);
       assert.strictEqual(await page.locator(".dish-card").count(), Math.min(PAGE_SIZE, metrics.searchMatchCount));
-      assert((await getNormalizedText(page.locator("#milestonesContainer"))).includes(metrics.searchQuery));
       await page.locator("#searchInput").fill("");
       await page.waitForTimeout(260);
       assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
     });
 
-    // 4. Stretch Challenge invariants
-    await test(`4. 升階挑戰模式：全入門下動態匹配 ${metrics.lv1StretchCount} 道並依差值升冪排序與微升階子篩選`, async () => {
+    // 4. Mongory Culinary DSL (fields + operators), Saved Views, Share URL ?q=..., explain(), and traceTree() modal
+    await test("4. Mongory 廚藝 DSL（skillCount/reqSum/$hasAllSkills）、書籤儲存、?q= 連結分享與 traceTree() 診斷", async () => {
+      await page.locator("#mongoryPanel summary").click();
+
+      // Preset 1: standard operators
+      await page.locator('[data-action="mongory-preset"][data-preset="sichuan-canton"]').click();
+      assert.strictEqual(
+        Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
+        metrics.sichuanCantonHighHeat
+      );
+
+      // Preset 2: virtual field `skillCount`
+      await page.locator('[data-action="mongory-preset"][data-preset="minimal-craft"]').click();
+      assert.strictEqual(
+        Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
+        metrics.minimalCraftCount
+      );
+      assert((await getNormalizedText(page.locator("#mongoryExplainOutput"))).includes('Field("skillCount")'));
+
+      // Preset 3: custom operator `$hasAllSkills` + virtual field `reqSum`
+      await page.locator('[data-action="mongory-preset"][data-preset="wok-duo"]').click();
+      assert.strictEqual(
+        Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
+        metrics.wokDuoCount
+      );
+      assert((await getNormalizedText(page.locator("#mongoryExplainOutput"))).includes("$hasAllSkills"));
+
+      // Save current query as a Saved View bookmark, switch back to all, then re-load bookmark
+      await page.locator("#savedViewNameInput").fill("我的火候雙修");
+      await page.locator('[data-action="save-current-view"]').click();
+      assert.strictEqual(await page.locator(".saved-view-pill").count(), 1);
+
+      // Generate share URL
+      await page.locator('[data-action="copy-share-url"]').click();
+      const shareText = await getNormalizedText(page.locator("#mongoryShareFeedback"));
+      assert(shareText.includes("?q="), shareText);
+
+      // Invalid operator error handling
+      await page.locator("#mongoryQueryInput").fill('{"dish.tier": {"$unknownOp": 1}}');
+      await page.locator('[data-action="apply-custom-query"]').click();
+      assert((await getNormalizedText(page.locator("#mongoryQueryError"))).includes("規則語法或編譯錯誤"));
+
+      // Clear custom query -> returns to UI sync
+      await page.locator('[data-action="clear-custom-query"]').click();
+      assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
+
+      // Re-load saved bookmark -> restores exact wokDuoCount!
+      await page.locator(".saved-view-load").first().click();
+      assert.strictEqual(
+        Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
+        metrics.wokDuoCount
+      );
+      // Delete saved bookmark and clear
+      await page.locator(".saved-view-del").first().click();
+      assert.strictEqual(await page.locator(".saved-view-pill").count(), 0);
+      await page.locator('[data-action="clear-custom-query"]').click();
+
+      // Open trace diagnostic modal on first visible dish card
+      await page.locator('.dish-card [data-action="open-trace"]').first().click();
+      const traceText = await getNormalizedText(page.locator("#traceModalBody"));
+      assert(traceText.includes("技能門檻判定明細"), traceText);
+      assert(traceText.includes("目前篩選條件命中明細"), traceText);
+      assert(!traceText.toLowerCase().includes("mongory"), "UI copy should not expose internal engine name");
+      assert((await page.locator("#traceModalBody .m-trace-badge").count()) >= 2);
+      await page.keyboard.press("Escape");
+
+      // Direct URL ?q=... deep-link check
+      const deepQ = encodeURIComponent(JSON.stringify({ skillCount: { $lte: 3 }, "dish.tier": { $gte: 2 }, "dish.isLazy": { $ne: true } }));
+      await page.goto(pathToFileURL(path.join(rootDir, "menu.html")).href + "?q=" + deepQ, { waitUntil: "networkidle" });
+      assert.strictEqual(
+        Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
+        metrics.minimalCraftCount
+      );
+      await page.locator('[data-action="clear-custom-query"]').click();
+    });
+
+    // 5. Stretch Challenge invariants
+    await test(`5. 升階挑戰模式：全入門下動態匹配 ${metrics.lv1StretchCount} 道並依差值升冪排序與微升階子篩選`, async () => {
       await page.locator('[data-action="filter"][data-key="status"][data-val="unlocked"]').click();
       assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.lv1UnlockedCount);
 
@@ -205,7 +324,6 @@ async function runTests() {
       assert.strictEqual(await page.locator(".stretch-banner").count(), 1);
       assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.lv1StretchCount);
 
-      // Verify ascending gap order across visible cards
       const gaps = await page.evaluate(() => {
         return [...document.querySelectorAll(".dish-card .status-stretch")].map(el => {
           const m = el.textContent.match(/\+(\d+)/);
@@ -217,13 +335,12 @@ async function runTests() {
         assert(gaps[i] >= gaps[i - 1], `Stretch gaps not sorted ascending at index ${i}: ${gaps}`);
       }
 
-      // Sub-filter: 微升階（+1~3 階）
       await page.locator('[data-action="filter"][data-key="stretchRange"][data-val="mild"]').click();
       assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.lv1MildCount);
     });
 
-    // 5. Ultimate Tier & dynamic modal with recipe link + cross-page sync
-    await test(`5. 終極 Ultimate（${metrics.ultimateCount} 道殿堂料理）工序詳解彈窗含參考連結、完成標記與首頁同步`, async () => {
+    // 6. Ultimate Tier modal + Home page achievement live unlocking via Mongory
+    await test(`6. 終極 Ultimate 彈窗完成標記與首頁 Mongory 成就即時解鎖同步`, async () => {
       await page.locator('[data-action="filter"][data-key="status"][data-val="all"]').click();
       await page.locator('[data-action="filter"][data-key="tier"][data-val="6"]').click();
       assert.strictEqual(await page.locator(".dish-card").count(), metrics.ultimateCount);
@@ -236,13 +353,18 @@ async function runTests() {
       assert((await getNormalizedText(page.locator("#heroStats"))).includes(`1 / ${metrics.totalDishes} 道`));
       await page.keyboard.press("Escape");
 
+      // Return to Home: 全入門 (10 pts >= 5) + 1 Ultimate dish -> unlocks 初入庖廚, 首次開火, 國宴傳人 (3 achievements)
       await page.locator('.top-nav .nav-link[href="./index.html"]').click();
       await page.waitForLoadState("networkidle");
       assert((await getNormalizedText(page.locator("#heroStats"))).includes(`1 / ${metrics.totalDishes} 道`));
+      assert.strictEqual(await page.locator(".ach-card.ach-unlocked").count(), 3);
+      assert(await page.locator('.ach-card[data-ach-id="first-step"].ach-unlocked').count() === 1);
+      assert(await page.locator('.ach-card[data-ach-id="first-dish"].ach-unlocked').count() === 1);
+      assert(await page.locator('.ach-card[data-ach-id="grand-banquet"].ach-unlocked').count() === 1);
     });
 
-    // 6. Mobile responsive check across all 3 pages
-    await test("6. 三個頁面於行動版視窗（390x844）皆無水平溢位破版", async () => {
+    // 7. Mobile responsive check across all 3 pages
+    await test("7. 三個頁面於行動版視窗（390x844）皆無水平溢位破版", async () => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const file of ["index.html", "assessment.html", "menu.html"]) {
         await page.goto(pathToFileURL(path.join(rootDir, file)).href, { waitUntil: "networkidle" });

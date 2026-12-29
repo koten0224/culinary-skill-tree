@@ -4,6 +4,7 @@
     stretchRange: "all", // all | mild (1..3) | step (4..7)
     tier: "all",
     skill: "all",
+    tag: "all",
     search: ""
   };
 
@@ -41,15 +42,18 @@
         data-action="filter" data-key="status" data-val="${opt.id}">${opt.label}</button>
     `).join("");
 
-    const ultimateCount = Array.isArray(app.ULTIMATE_DISHES) ? app.ULTIMATE_DISHES.length : 1;
+    const tierCounts = {};
+    allDishes.forEach(d => {
+      tierCounts[d.tier] = (tierCounts[d.tier] || 0) + 1;
+    });
     const tierOptions = [
       { id: "all", label: "全部階級" },
-      { id: "1", label: "入門階（10）" },
-      { id: "2", label: "初級階（10）" },
-      { id: "3", label: "中級階（10）" },
-      { id: "4", label: "高級階（10）" },
-      { id: "5", label: "大成階（10）" },
-      { id: "6", label: `終極 Ultimate（${ultimateCount}）` }
+      { id: "1", label: `入門階（${tierCounts[1] || 0}）` },
+      { id: "2", label: `初級階（${tierCounts[2] || 0}）` },
+      { id: "3", label: `中級階（${tierCounts[3] || 0}）` },
+      { id: "4", label: `高級階（${tierCounts[4] || 0}）` },
+      { id: "5", label: `大成階（${tierCounts[5] || 0}）` },
+      { id: "6", label: `終極 Ultimate（${tierCounts[6] || 0}）` }
     ];
 
     document.getElementById("tierChips").innerHTML = tierOptions.map(opt => `
@@ -64,6 +68,26 @@
         class="chip ${filters.skill === opt.id ? "active" : ""}"
         data-action="filter" data-key="skill" data-val="${opt.id}">${opt.label}</button>
     `).join("");
+
+    const tagCounts = {};
+    allDishes.forEach(d => {
+      (d.tags || []).forEach(t => {
+        tagCounts[t] = (tagCounts[t] || 0) + 1;
+      });
+    });
+    const orderedTags = (app.DISH_TAGS || Object.keys(tagCounts)).filter(t => tagCounts[t]);
+    const tagOptions = [
+      { id: "all", label: "全部標籤" },
+      ...orderedTags.map(t => ({ id: t, label: `${t}（${tagCounts[t]}）` }))
+    ];
+    const tagWrap = document.getElementById("tagChips");
+    if (tagWrap) {
+      tagWrap.innerHTML = tagOptions.map(opt => `
+        <button type="button"
+          class="chip ${filters.tag === opt.id ? "active" : ""}"
+          data-action="filter" data-key="tag" data-val="${opt.id}">${opt.label}</button>
+      `).join("");
+    }
   }
 
   function renderStretchBanner() {
@@ -121,6 +145,7 @@
               <span class="dish-num">#${String(dish.num).padStart(2, "0")}</span>
               <h4 class="dish-name">${dish.name}</h4>
               ${isUltimate ? `<span class="lv-pill lv-6">終極 Ultimate</span>` : ""}
+              ${dish.isLazy ? `<span class="lazy-pill" title="簡化降級自：${dish.parentName || ""}">懶人簡化・原${dish.parentName ? dish.parentName.match(/（([^）]+)）/)?.[1] || "" : ""}降級</span>` : ""}
             </div>
             <div class="dish-actions">
               ${isUltimate ? `<button type="button" class="btn btn-sm" data-action="open-ultimate" data-dish="${dish.id}">查看三階段工序詳解</button>` : ""}
@@ -132,6 +157,25 @@
             </div>
           </div>
           <p class="dish-analysis">${dish.analysis}</p>
+          <div class="tag-row">
+            <div class="dish-tags">
+              ${(dish.tags || []).map(tag => `
+                <button type="button"
+                  class="tag-badge ${filters.tag === tag ? "active" : ""}"
+                  data-action="toggle-tag"
+                  data-tag="${tag}">#${tag}</button>
+              `).join("")}
+            </div>
+            ${dish.recipeUrl ? `
+              <a class="recipe-link-btn"
+                href="${dish.recipeUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="${dish.recipeTitle || dish.name}（${dish.recipeSource || "參考食譜"}）">
+                參考食譜（${dish.recipeSource || "查看"}）↗
+              </a>
+            ` : ""}
+          </div>
         </div>
 
         <div>
@@ -167,6 +211,7 @@
     const filtered = evaluated.filter(({ dish, evalInfo }) => {
       if (filters.tier !== "all" && String(dish.tier) !== filters.tier) return false;
       if (filters.skill !== "all" && !(filters.skill in dish.reqs)) return false;
+      if (filters.tag !== "all" && !(dish.tags || []).includes(filters.tag)) return false;
       const done = !!store.state.completed[dish.id];
 
       if (filters.status === "unlocked" && !evalInfo.unlocked) return false;
@@ -179,7 +224,7 @@
       if (filters.status === "completed" && !done) return false;
 
       if (q) {
-        const extra = dish.tierLabel ? " " + dish.tierLabel : "";
+        const extra = (dish.tierLabel ? " " + dish.tierLabel : "") + " " + (dish.tags || []).join(" ");
         const hay = (dish.name + extra + " " + dish.analysis + " " + Object.keys(dish.reqs).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -283,9 +328,16 @@
         <span class="status-tag ${evalInfo.unlocked ? "status-ready" : (evalInfo.isStretch ? "status-stretch" : "status-locked")}">
           ${evalInfo.unlocked ? "已達宗師門檻・可挑戰" : (evalInfo.isStretch ? `升階挑戰・差 +${evalInfo.totalGap} 階` : `尚未達標・差 +${evalInfo.totalGap} 階`)}
         </span>
-        <button type="button" class="check-btn ${done ? "done" : ""}" data-action="toggle-complete" data-dish="${d.id}">
-          ${done ? "✓ 已登巔峰" : "標記完成"}
-        </button>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          ${d.recipeUrl ? `
+            <a class="recipe-link-btn" href="${d.recipeUrl}" target="_blank" rel="noopener noreferrer">
+              參考食譜／工藝條目（${d.recipeSource || "查看"}）↗
+            </a>
+          ` : ""}
+          <button type="button" class="check-btn ${done ? "done" : ""}" data-action="toggle-complete" data-dish="${d.id}">
+            ${done ? "✓ 已登巔峰" : "標記完成"}
+          </button>
+        </div>
       </div>
 
       <div class="finale-stages">
@@ -370,6 +422,11 @@
         }
         renderFilterChips();
         renderStretchBanner();
+        renderMilestones();
+      } else if (action === "toggle-tag") {
+        const tag = target.dataset.tag;
+        filters.tag = filters.tag === tag ? "all" : tag;
+        renderFilterChips();
         renderMilestones();
       } else if (action === "toggle-complete") {
         store.toggleComplete(target.dataset.dish);

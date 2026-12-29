@@ -740,6 +740,80 @@
   box-shadow: 0 0 0 1.5px #d97824;
 }
 
+/* Category Tags & External Recipe Link on Dish Cards */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag-badge {
+  border: 1px solid #dfd6c7;
+  background: #f6f2ea;
+  color: #5a5145;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tag-badge:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.tag-badge.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.lazy-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf7f6;
+  color: #1d6b66;
+  border: 1px solid #a9d9d5;
+  white-space: nowrap;
+}
+
+.recipe-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #265d8c;
+  background: #eff6fc;
+  border: 1px solid #bfd7ec;
+  padding: 3px 9px;
+  border-radius: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.recipe-link-btn:hover {
+  background: #265d8c;
+  border-color: #265d8c;
+  color: #fff;
+}
+
 .empty-state {
   text-align: center;
   padding: 40px 20px;

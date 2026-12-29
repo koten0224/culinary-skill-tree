@@ -1,0 +1,49 @@
+/* Design tokens & tier color palette */
+:root {
+  --bg: #f8f5ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f2ece1;
+  --bg-hover: #efe7da;
+  --ink: #221f1a;
+  --ink-muted: #655d52;
+  --ink-light: #8d8477;
+  --border: #e4dbcd;
+  --border-strong: #cfc2ad;
+  --accent: #9c3d28;
+  --accent-soft: #f9ebe7;
+  --gold: #a87b22;
+  --gold-bg: #fcf6e8;
+  --gold-border: #e3cb8f;
+
+  /* 5-Tier Palette: 入門 -> 初級 -> 中級 -> 高級 -> 大成 */
+  --t1-fg: #2f6b47;
+  --t1-bg: #ebf5ef;
+  --t1-bd: #b7dcc5;
+
+  --t2-fg: #265d8c;
+  --t2-bg: #eaf3fa;
+  --t2-bd: #b3d1eb;
+
+  --t3-fg: #5e3c99;
+  --t3-bg: #f2ecfa;
+  --t3-bd: #cbb9eb;
+
+  --t4-fg: #b4471b;
+  --t4-bg: #fdefe8;
+  --t4-bd: #f0bfa9;
+
+  --t5-fg: #8c6211;
+  --t5-bg: #fdf5df;
+  --t5-bd: #e5c676;
+
+  /* Tier 6: Ultimate (終極) */
+  --t6-fg: #7a1c24;
+  --t6-bg: #fceef0;
+  --t6-bd: #d9a34a;
+
+  --shadow-sm: 0 2px 8px rgba(34, 31, 26, 0.05);
+  --shadow-md: 0 8px 24px rgba(34, 31, 26, 0.08);
+  --shadow-lg: 0 20px 50px rgba(34, 31, 26, 0.22);
+  --radius: 14px;
+  --radius-sm: 8px;
+}

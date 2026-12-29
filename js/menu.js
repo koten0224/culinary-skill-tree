@@ -1,4 +1,7 @@
 (function (app) {
+  const PAGE_SIZE = 30;
+  const SEARCH_DEBOUNCE_MS = 180;
+
   const filters = {
     status: "all",       // all | unlocked | stretch | locked | completed
     stretchRange: "all", // all | mild (1..3) | step (4..7)
@@ -8,7 +11,31 @@
     search: ""
   };
 
+  let visibleLimit = PAGE_SIZE;
+  let searchDebounceTimer = null;
   let activeUltimateDishId = null;
+
+  // Cache per-dish evaluations & lowercase search haystacks per skill signature
+  let evalCacheKey = "";
+  let evalCacheList = [];
+
+  function getEvaluatedDishes() {
+    const { store } = app;
+    const allDishes = store.getAllDishes();
+    const key = `${allDishes.length}:${JSON.stringify(store.state.skills)}`;
+    if (key !== evalCacheKey) {
+      evalCacheKey = key;
+      evalCacheList = allDishes.map(dish => {
+        const extra = (dish.tierLabel ? " " + dish.tierLabel : "") + " " + (dish.tags || []).join(" ");
+        return {
+          dish,
+          evalInfo: store.evaluateDish(dish.reqs),
+          searchHay: (dish.name + extra + " " + dish.analysis + " " + Object.keys(dish.reqs).join(" ")).toLowerCase()
+        };
+      });
+    }
+    return evalCacheList;
+  }
 
   function readQueryParams() {
     try {
@@ -22,14 +49,27 @@
 
   function renderFilterChips() {
     const { SKILLS, store } = app;
-    const allDishes = store.getAllDishes();
-    const unlockedCount = allDishes.filter(d => store.isDishUnlocked(d.reqs)).length;
-    const stretchCount = allDishes.filter(d => store.isDishStretch(d.reqs)).length;
-    const lockedCount = allDishes.filter(d => !store.isDishUnlocked(d.reqs)).length;
-    const completedCount = allDishes.filter(d => store.state.completed[d.id]).length;
+    const evaluated = getEvaluatedDishes();
+    let unlockedCount = 0;
+    let stretchCount = 0;
+    let lockedCount = 0;
+    let completedCount = 0;
+    const tierCounts = {};
+    const tagCounts = {};
+
+    evaluated.forEach(({ dish, evalInfo }) => {
+      if (evalInfo.unlocked) unlockedCount++;
+      else lockedCount++;
+      if (evalInfo.isStretch) stretchCount++;
+      if (store.state.completed[dish.id]) completedCount++;
+      tierCounts[dish.tier] = (tierCounts[dish.tier] || 0) + 1;
+      (dish.tags || []).forEach(t => {
+        tagCounts[t] = (tagCounts[t] || 0) + 1;
+      });
+    });
 
     const statusOptions = [
-      { id: "all", label: `全部料理（${allDishes.length}）` },
+      { id: "all", label: `全部料理（${evaluated.length}）` },
       { id: "unlocked", label: `目前可挑戰（${unlockedCount}）` },
       { id: "stretch", label: `升階挑戰（${stretchCount}）`, extraClass: "chip-stretch" },
       { id: "locked", label: `尚未達標（${lockedCount}）` },
@@ -42,10 +82,6 @@
         data-action="filter" data-key="status" data-val="${opt.id}">${opt.label}</button>
     `).join("");
 
-    const tierCounts = {};
-    allDishes.forEach(d => {
-      tierCounts[d.tier] = (tierCounts[d.tier] || 0) + 1;
-    });
     const tierOptions = [
       { id: "all", label: "全部階級" },
       { id: "1", label: `入門階（${tierCounts[1] || 0}）` },
@@ -69,12 +105,6 @@
         data-action="filter" data-key="skill" data-val="${opt.id}">${opt.label}</button>
     `).join("");
 
-    const tagCounts = {};
-    allDishes.forEach(d => {
-      (d.tags || []).forEach(t => {
-        tagCounts[t] = (tagCounts[t] || 0) + 1;
-      });
-    });
     const orderedTags = (app.DISH_TAGS || Object.keys(tagCounts)).filter(t => tagCounts[t]);
     const tagOptions = [
       { id: "all", label: "全部標籤" },
@@ -203,17 +233,28 @@
     `;
   }
 
+  function renderPaginationBar(shownCount, totalCount) {
+    if (shownCount >= totalCount) return "";
+    const remaining = totalCount - shownCount;
+    const nextBatch = Math.min(PAGE_SIZE, remaining);
+    return `
+      <div class="pagination-bar" data-shown="${shownCount}" data-total="${totalCount}">
+        <span class="pagination-info">目前顯示 <strong>${shownCount}</strong> / <strong>${totalCount}</strong> 道（尚餘 ${remaining} 道）</span>
+        <div class="pagination-actions">
+          <button type="button" class="btn btn-dark" data-action="load-more">載入更多（+${nextBatch} 道）</button>
+          <button type="button" class="btn" data-action="show-all">顯示全部 ${totalCount} 道</button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderMilestones() {
     const { TIER_META, LEVELS, store } = app;
     const container = document.getElementById("milestonesContainer");
     const q = filters.search.trim().toLowerCase();
+    const evaluated = getEvaluatedDishes();
 
-    const evaluated = store.getAllDishes().map(dish => ({
-      dish,
-      evalInfo: store.evaluateDish(dish.reqs)
-    }));
-
-    const filtered = evaluated.filter(({ dish, evalInfo }) => {
+    const filtered = evaluated.filter(({ dish, evalInfo, searchHay }) => {
       if (filters.tier !== "all" && String(dish.tier) !== filters.tier) return false;
       if (filters.skill !== "all" && !(filters.skill in dish.reqs)) return false;
       if (filters.tag !== "all" && !(dish.tags || []).includes(filters.tag)) return false;
@@ -228,18 +269,14 @@
       if (filters.status === "locked" && evalInfo.unlocked) return false;
       if (filters.status === "completed" && !done) return false;
 
-      if (q) {
-        const extra = (dish.tierLabel ? " " + dish.tierLabel : "") + " " + (dish.tags || []).join(" ");
-        const hay = (dish.name + extra + " " + dish.analysis + " " + Object.keys(dish.reqs).join(" ")).toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !searchHay.includes(q)) return false;
       return true;
     });
 
     if (filtered.length === 0) {
       let emptyMsg = "找不到符合目前篩選條件的料理，請嘗試放寬條件或清除搜尋關鍵字。";
       if (filters.status === "stretch" && store.getTotalSkillPoints() === 50) {
-        emptyMsg = `你已達成全技能大成，全部 ${store.getAllDishes().length} 道料理（含 6 道終極 Ultimate 殿堂料理）皆已達標可挑戰！`;
+        emptyMsg = `你已達成全技能大成，全部 ${evaluated.length} 道料理（含 ${(app.ULTIMATE_DISHES || []).length} 道終極 Ultimate 殿堂料理）皆已達標可挑戰！`;
       } else if (filters.status === "unlocked" && store.getTotalSkillPoints() === 0) {
         emptyMsg = "目前尚未設定任何技能等級，請先前往「技能程度檢定」頁設定程度，或切換到「升階挑戰」查看入門料理！";
       }
@@ -247,33 +284,52 @@
       return;
     }
 
+    const totalMatches = filtered.length;
+    const visibleItems = filtered.slice(0, visibleLimit);
+    const paginationHtml = renderPaginationBar(visibleItems.length, totalMatches);
+    const summaryBarHtml = `
+      <div class="results-summary-bar" data-total-matches="${totalMatches}" data-shown-count="${visibleItems.length}">
+        <span>篩選結果：共 <strong>${totalMatches}</strong> 道料理（目前顯示 ${visibleItems.length} 道）</span>
+        ${visibleItems.length < totalMatches
+          ? `<button type="button" class="btn btn-sm" data-action="show-all">一次展開全部 ${totalMatches} 道</button>`
+          : ""}
+      </div>
+    `;
+
     // In stretch mode, show a flat list sorted by smallest skill-total gap first so the closest next-step dishes appear at the top!
     if (filters.status === "stretch") {
-      filtered.sort((a, b) => a.evalInfo.totalGap - b.evalInfo.totalGap || a.dish.tier - b.dish.tier || a.dish.num - b.dish.num);
+      const sorted = [...filtered].sort((a, b) => a.evalInfo.totalGap - b.evalInfo.totalGap || a.dish.tier - b.dish.tier || a.dish.num - b.dish.num);
+      const visibleSorted = sorted.slice(0, visibleLimit);
       container.innerHTML = `
+        ${summaryBarHtml}
         <div class="tier-block">
           <div class="tier-banner" style="background:#fff6e8;border-color:#ebb781;">
             <div>
               <h3>升階挑戰推薦菜單（依技能總和差值由小到大）</h3>
               <p>以下料理皆略高於你目前的技能總和，每項尚缺技能最多只需再進步 1 階即可達成。</p>
             </div>
-            <div class="tier-count">共 ${filtered.length} 道推薦</div>
+            <div class="tier-count">顯示 ${visibleSorted.length} / ${totalMatches} 道推薦</div>
           </div>
           <div class="dish-grid">
-            ${filtered.map(({ dish, evalInfo }) => renderDishCard(dish, evalInfo)).join("")}
+            ${visibleSorted.map(({ dish, evalInfo }) => renderDishCard(dish, evalInfo)).join("")}
           </div>
         </div>
+        ${renderPaginationBar(visibleSorted.length, totalMatches)}
       `;
       return;
     }
 
-    const tiersToShow = [1, 2, 3, 4, 5, 6].filter(t => filtered.some(item => item.dish.tier === t));
+    const tiersToShow = [1, 2, 3, 4, 5, 6].filter(t => visibleItems.some(item => item.dish.tier === t));
 
-    container.innerHTML = tiersToShow.map(tier => {
-      const list = filtered.filter(item => item.dish.tier === tier);
+    container.innerHTML = summaryBarHtml + tiersToShow.map(tier => {
+      const tierAll = filtered.filter(item => item.dish.tier === tier);
+      const list = visibleItems.filter(item => item.dish.tier === tier);
       const meta = TIER_META[tier];
       const badgeLabel = meta.badge || LEVELS[tier];
-      const doneInTier = list.filter(item => store.state.completed[item.dish.id]).length;
+      const doneInTier = tierAll.filter(item => store.state.completed[item.dish.id]).length;
+      const countText = list.length < tierAll.length
+        ? `顯示 ${list.length} / ${tierAll.length} 道 · 已完成 ${doneInTier} 道`
+        : `共 ${tierAll.length} 道 · 已完成 ${doneInTier} 道`;
 
       return `
         <div class="tier-block">
@@ -285,14 +341,14 @@
               </h3>
               <p>${meta.goal}</p>
             </div>
-            <div class="tier-count">顯示 ${list.length} 道 · 已完成 ${doneInTier} 道</div>
+            <div class="tier-count">${countText}</div>
           </div>
           <div class="dish-grid">
             ${list.map(({ dish, evalInfo }) => renderDishCard(dish, evalInfo)).join("")}
           </div>
         </div>
       `;
-    }).join("");
+    }).join("") + paginationHtml;
   }
 
   function renderUltimateModal() {
@@ -434,13 +490,21 @@
         if (target.dataset.key === "status" && target.dataset.val !== "stretch") {
           filters.stretchRange = "all";
         }
+        visibleLimit = PAGE_SIZE;
         renderFilterChips();
         renderStretchBanner();
         renderMilestones();
       } else if (action === "toggle-tag") {
         const tag = target.dataset.tag;
         filters.tag = filters.tag === tag ? "all" : tag;
+        visibleLimit = PAGE_SIZE;
         renderFilterChips();
+        renderMilestones();
+      } else if (action === "load-more") {
+        visibleLimit += PAGE_SIZE;
+        renderMilestones();
+      } else if (action === "show-all") {
+        visibleLimit = Infinity;
         renderMilestones();
       } else if (action === "toggle-complete") {
         store.toggleComplete(target.dataset.dish);
@@ -463,9 +527,19 @@
 
     const searchInput = document.getElementById("searchInput");
     if (searchInput) {
-      searchInput.addEventListener("input", (e) => {
-        filters.search = e.target.value;
+      const applySearch = (val) => {
+        filters.search = val;
+        visibleLimit = PAGE_SIZE;
         renderMilestones();
+      };
+      searchInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => applySearch(val), SEARCH_DEBOUNCE_MS);
+      });
+      searchInput.addEventListener("search", (e) => {
+        clearTimeout(searchDebounceTimer);
+        applySearch(e.target.value);
       });
     }
   }

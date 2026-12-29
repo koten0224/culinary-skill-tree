@@ -22,6 +22,8 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DISHES_JS_PATH = ROOT_DIR / "data" / "dishes.js"
+VALIDATION_RULES_PATH = ROOT_DIR / "data" / "validation-rules.json"
+VENDOR_MONGORY_PATH = ROOT_DIR / "vendor" / "mongory.js"
 
 SKILL_ORDER = ["刀工", "備料", "火候", "煎炒", "蒸燉", "炸烤", "調味", "湯汁", "塑形", "統籌"]
 VALID_SKILLS = set(SKILL_ORDER)
@@ -122,6 +124,54 @@ def prepare_batches(input_paths, limit, batch_size, out_dir, prefix):
         print(f"Wrote {fp} ({len(chunk)} dishes, idx {chunk[0]['index']}..{chunk[-1]['index']})")
 
     print(f"Prepared {len(selected)} recipes into {len(batch_files)} batch(es) (skipped: {dict(skipped)})")
+
+
+def run_shared_mongory_rules(entries):
+    """Validate dishes against shared cross-language data/validation-rules.json via Mongory."""
+    if not VALIDATION_RULES_PATH.exists():
+        return []
+    rules_doc = json.loads(VALIDATION_RULES_PATH.read_text(encoding="utf-8"))
+    rules = rules_doc.get("rules", [])
+    if not rules:
+        return []
+
+    # Try native mongory-py first if installed; otherwise execute the exact same JSON rules via vendor/mongory.js
+    try:
+        import mongory  # type: ignore
+        violations = []
+        for r in rules:
+            matcher = mongory.compile(r["condition"])
+            bad = [d.get("id") or d.get("name") for d in entries if matcher.match(d)]
+            if bad:
+                violations.append(f"Mongory rule '{r['id']}' matched {len(bad)} dishes (e.g. {bad[0]})")
+        return violations
+    except Exception:
+        pass
+
+    if not VENDOR_MONGORY_PATH.exists():
+        return []
+
+    script = r"""
+    const fs = require("fs");
+    const Mongory = require(process.argv[1]);
+    const rules = JSON.parse(fs.readFileSync(process.argv[2], "utf8")).rules || [];
+    const entries = JSON.parse(fs.readFileSync(0, "utf8"));
+    const violations = [];
+    for (const r of rules) {
+      const m = Mongory.mongory.compile(r.condition);
+      const bad = entries.filter(d => m.match(d));
+      if (bad.length > 0) {
+        violations.push(`Mongory rule '${r.id}' matched ${bad.length} dishes (e.g. ${bad[0].id || bad[0].name})`);
+      }
+    }
+    console.log(JSON.stringify(violations));
+    """
+    out = subprocess.check_output(
+        ["node", "-e", script, str(VENDOR_MONGORY_PATH), str(VALIDATION_RULES_PATH)],
+        input=json.dumps(entries, ensure_ascii=False),
+        text=True,
+    )
+    return json.loads(out)
 
 
 def import_graded(input_paths, write):
@@ -265,6 +315,14 @@ def import_graded(input_paths, write):
         print(f"VALIDATION FAILED ({len(errors)} errors):")
         for e in errors[:20]:
             print("  -", e)
+        raise SystemExit(1)
+
+    # Cross-language mongory-spec validation using shared data/validation-rules.json
+    mongory_violations = run_shared_mongory_rules(new_entries)
+    if mongory_violations:
+        print(f"MONGORY RULE VALIDATION FAILED ({len(mongory_violations)} rules violated):")
+        for v in mongory_violations:
+            print("  -", v)
         raise SystemExit(1)
 
     tier_dist = Counter(d["tier"] for d in new_entries)

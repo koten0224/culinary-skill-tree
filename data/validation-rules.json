@@ -1,0 +1,46 @@
+{
+  "description": "Cross-language Mongory (mongory-spec) anomaly detection rules shared by JS tests and Python importer. Every rule MUST match 0 dishes in a valid dataset.",
+  "rules": [
+    {
+      "id": "lazy_tier_gt_3_or_missing_tag",
+      "description": "懶人簡化版階級不可高於 3，且必須包含「懶人簡化」標籤",
+      "condition": {
+        "isLazy": true,
+        "$or": [
+          { "tier": { "$gt": 3 } },
+          { "tags": { "$nin": ["懶人簡化"] } }
+        ]
+      }
+    },
+    {
+      "id": "non_lazy_has_lazy_tag",
+      "description": "非懶人版不可帶有「懶人簡化」標籤",
+      "condition": {
+        "isLazy": { "$ne": true },
+        "tags": "懶人簡化"
+      }
+    },
+    {
+      "id": "bad_recipe_url",
+      "description": "每道料理必須具備有效的 https:// 食譜連結",
+      "condition": {
+        "recipeUrl": { "$not": { "$regex": "^https://" } }
+      }
+    },
+    {
+      "id": "ultimate_missing_3_stages",
+      "description": "第 6 階終極料理必須具備 3 段 stages 工序",
+      "condition": {
+        "tier": 6,
+        "$not": { "stages": { "$size": 3 } }
+      }
+    },
+    {
+      "id": "empty_tags",
+      "description": "料理不可沒有分類標籤",
+      "condition": {
+        "tags": { "$size": 0 }
+      }
+    }
+  ]
+}

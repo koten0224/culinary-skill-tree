@@ -53,16 +53,9 @@ console.log(`SCHEMA OK: total=${all.length} (standard=${DISHES.length - lazyCoun
 '
 ```
 
-### 2. 同步測試斷言（若有增刪料理）
+### 2. 執行 Playwright Headless E2E 測試（動態不變量驗證）
 
-若本次變更調整了料理總數、懶人版數量或 Tier 1 料理數，先檢查並同步更新 [tests/interactive.test.js](../../../tests/interactive.test.js) 中的對應數字斷言：
-- 總料理數（例如 `0 / 66 道`、`.dish-card` count、`.recipe-link-btn` count）
-- 初始升階挑戰數（Lv.0 時等於 Tier 1 全部料理數）
-- `#懶人簡化` 篩選結果數與 `.lazy-pill` 數
-
-### 3. 執行 Playwright Headless E2E 測試
-
-在專案根目錄執行（預設於沙盒內即可執行，無需開啟網路）：
+[tests/interactive.test.js](../../../tests/interactive.test.js) 會於執行時動態讀取資料檔計算期望值（增刪料理無須手動修改斷言常數），在專案根目錄執行（預設於沙盒內即可執行，無需開啟網路）：
 
 ```bash
 node tests/interactive.test.js
@@ -71,12 +64,12 @@ node tests/interactive.test.js
 確認所有測項皆輸出 `PASS:` 且摘要為 `Summary: N/N passed`、結束碼為 `0`。測試涵蓋：
 1. 首頁儀表板、雙子頁入口、無 Console / Page 錯誤
 2. 技能程度檢定頁操作、自檢勾選晉升、快速預設值
-3. 料理菜單頁外部連結檢查（全 `https://` + `target="_blank"`）、分類標籤與懶人版篩選
-4. 升階挑戰（Stretch Challenge）缺口升冪排序與微升階／完整跳階子篩選
-5. Ultimate 6 道工序彈窗切換與跨頁 `localStorage` 同步
+3. 料理菜單頁預設分頁（30 道）、載入更多、展開全量外部連結檢查（全 `https://` + `target="_blank"`）、分類標籤／懶人版篩選與 180ms 防抖搜尋
+4. 升階挑戰（Stretch Challenge）缺口升冪排序不變量與微升階子篩選
+5. Ultimate 工序彈窗切換與跨頁 `localStorage` 同步
 6. 手機版（`390×844`）三頁零橫向溢出（`scrollWidth <= clientWidth`）
 
-### 4. 常見失敗排錯指南
+### 3. 常見失敗排錯指南
 
 - **`innerText` 斷言不符**：Flexbox 元素會帶換行符，須透過測試內的 `getNormalizedText()` 正規化空白。
 - **Playwright strict mode 命中多個節點**：導覽列連結須限定 `.top-nav .nav-link[href="..."]`，避免同時匹配 `.brand-link`。

@@ -80,7 +80,7 @@
 
 ## 4. 變更驗證與版本控制
 
-- 任何資料、JS、HTML、CSS 變更後，必須執行 `node tests/interactive.test.js` 確認全部通過（包含 `390×844` 手機版零橫向溢出）。
-- 若增刪料理數量，必須同步更新 `tests/interactive.test.js` 內的數量斷言。
+- 任何資料、JS、HTML、CSS 變更後，必須執行 `node tests/interactive.test.js` 確認全部通過（包含分頁、搜尋防抖、`390×844` 手機版零橫向溢出）。
+- E2E 測試採動態不變量驗證（直接讀取資料集計算期望值），增刪料理時**無須**手動修改寫死數量斷言。
 - Commit 採 Conventional Commits（`feat` / `fix` / `docs` / `test` / `chore`），依關注點原子拆分。
 - 未經使用者明確指示，不刪除桌面上的舊單檔 `../culinary-skill-tree.html`。

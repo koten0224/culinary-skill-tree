@@ -95,7 +95,8 @@ def prepare_batches(input_paths, limit, batch_size, out_dir, prefix):
         if not url.startswith("https://") or url in seen_urls:
             skipped["duplicate_or_bad_url"] += 1
             continue
-        if not title or len(ings) < 2 or len(steps) < 2:
+        is_wiki = "wikipedia.org" in url
+        if not title or len(steps) < 2 or (not is_wiki and len(ings) < 2):
             skipped["incomplete_recipe"] += 1
             continue
         if any(re.search(pat, title, re.I) for pat in NON_DISH_TITLE_PATTERNS):
@@ -174,7 +175,7 @@ def run_shared_mongory_rules(entries):
     return json.loads(out)
 
 
-def import_graded(input_paths, write):
+def import_graded(input_paths, write, allow_tiers=None, tier_caps=None):
     existing = load_existing_data()
     valid_tags = list(existing["DISH_TAGS"])
     valid_tag_set = set(valid_tags)
@@ -208,6 +209,8 @@ def import_graded(input_paths, write):
 
     new_entries = []
     disambiguated = []
+    filtered_out = Counter()
+    added_by_tier = Counter()
     errors = []
 
     for idx, item in enumerate(graded_items, 1):
@@ -263,6 +266,13 @@ def import_graded(input_paths, write):
             errors.append(f"{label}: lazy dish tier {tier} > 3")
             continue
 
+        if allow_tiers and tier not in allow_tiers:
+            filtered_out[f"tier_{tier}_excluded"] += 1
+            continue
+        if tier_caps and tier in tier_caps and added_by_tier[tier] >= tier_caps[tier]:
+            filtered_out[f"tier_{tier}_capped"] += 1
+            continue
+
         parent_name = item.get("parentName") if is_lazy else None
         if parent_name:
             base_pname = re.sub(r"（[^）]+）$", "", parent_name).strip()
@@ -282,6 +292,7 @@ def import_graded(input_paths, write):
 
         seen_urls.add(url_key)
         seen_names.add(final_name)
+        added_by_tier[tier] += 1
 
         tier_max_num[tier] += 1
         if is_lazy:
@@ -328,6 +339,8 @@ def import_graded(input_paths, write):
     tier_dist = Counter(d["tier"] for d in new_entries)
     lazy_cnt = sum(1 for d in new_entries if d.get("isLazy"))
     print(f"VALIDATED {len(new_entries)} subagent-graded dishes: tiers={dict(sorted(tier_dist.items()))}, lazy={lazy_cnt}")
+    if filtered_out:
+        print(f"Filtered by tier quota: {dict(filtered_out)}")
     if disambiguated:
         print(f"Disambiguated {len(disambiguated)} duplicate names: {disambiguated}")
 
@@ -353,13 +366,20 @@ def main():
     parser.add_argument("--batch-size", type=int, default=50, help="Dishes per subagent batch (default: 50).")
     parser.add_argument("--out-dir", default="crawler/audit_batches", help="Output directory for prepared batches.")
     parser.add_argument("--prefix", default="", help="Optional filename prefix for prepared batches.")
+    parser.add_argument("--allow-tiers", nargs="*", type=int, default=None, help="Optional subset of tiers (1..5) to import.")
+    parser.add_argument("--tier-cap", nargs="*", default=None, help="Optional max imported dishes per tier, e.g. 1:300 4:55.")
     parser.add_argument("--write", action="store_true", help="Write validated dishes to data/dishes.js (for --import mode).")
 
     args = parser.parse_args()
     if args.prepare:
         prepare_batches(args.prepare, args.limit, args.batch_size, args.out_dir, args.prefix)
     else:
-        import_graded(args.import_files, args.write)
+        allow_tiers = set(args.allow_tiers) if args.allow_tiers else None
+        tier_caps = {}
+        for spec in args.tier_cap or []:
+            t_str, cap_str = spec.split(":", 1)
+            tier_caps[int(t_str)] = int(cap_str)
+        import_graded(args.import_files, args.write, allow_tiers=allow_tiers, tier_caps=tier_caps or None)
 
 
 if __name__ == "__main__":

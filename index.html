@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>廚藝技能樹與六階里程碑料理圖鑑｜首頁</title>
+  <link rel="stylesheet" href="./styles/variables.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <nav id="siteNav" class="top-nav"></nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">CULINARY SKILL TREE · 廚藝修煉系統</div>
+      <h1>把廚藝拆成可衡量的技能樹</h1>
+      <p>
+        本系統依實際食譜的物理化學與工序邏輯，將廚藝分解為 <strong>4 大領域、10 項核心技能</strong>（每項分入門至大成五階），
+        並對應 <strong>六階共 56 道里程碑料理</strong>（入門～大成各 10 道，以及 <strong>6 道終極 Ultimate 殿堂料理</strong>：開水白菜、國宴雞豆花、麻皮烤乳豬、拆燴鰱魚頭、法式皇家野兔、江戶前熟成壽司）。
+        先檢定你的目前技能高度，再到菜單篩選目前可挑戰與「升階挑戰」的下一道練習料理。
+      </p>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">選擇功能頁面</h2>
+          <p class="section-desc">所有技能等級、檢核勾選與已完成料理都會自動跨頁同步保存。</p>
+        </div>
+      </div>
+
+      <div class="portal-grid">
+        <a class="portal-card portal-assessment" href="./assessment.html">
+          <div>
+            <div class="portal-kicker">SUBPAGE 01 · SKILL ASSESSMENT</div>
+            <h2>技能程度檢定</h2>
+            <p>
+              逐項檢視 10 個核心技能從「入門」到「大成」的具體廚房自我檢驗標準，勾選達成項目或直接調整各技能高度。
+            </p>
+            <ul class="portal-points">
+              <li>完整列出 Lv.1 入門至 Lv.5 大成實作驗收題</li>
+              <li>支援一鍵修改各技能等級與快速模擬</li>
+              <li>勾滿該階自檢條件可直接一鍵晉升</li>
+            </ul>
+          </div>
+          <div class="portal-footer">
+            <span id="portalAssessStatus">目前技能總和：0 / 50 階</span>
+            <span>進入技能程度檢定 →</span>
+          </div>
+        </a>
+
+        <a class="portal-card portal-menu" href="./menu.html">
+          <div>
+            <div class="portal-kicker">SUBPAGE 02 · MILESTONE MENU</div>
+            <h2>料理菜單圖鑑</h2>
+            <p>
+              根據你目前的技能程度自動篩選可挑戰料理，並內建「升階挑戰」模式，找出略高於目前技能總和的練功菜單。
+            </p>
+            <ul class="portal-points">
+              <li>六階 56 道料理：入門～大成（50 道）＋6 道終極 Ultimate 殿堂料理</li>
+              <li>「升階挑戰」依技能總和差值排序，精準鎖定下一道突破菜</li>
+              <li>依階級、技能、狀態與關鍵字快速篩選，並紀錄完成進度</li>
+            </ul>
+          </div>
+          <div class="portal-footer">
+            <span id="portalMenuStatus">可挑戰 0 道 · 升階挑戰 0 道</span>
+            <span>進入料理菜單 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">系統使用流程</h2>
+          <p class="section-desc">三步驟把模糊的「好像會煮」轉化為清楚可追蹤的進階路線。</p>
+        </div>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-box">
+          <div class="intro-step">STEP 01</div>
+          <h3>檢視標準・定位起點</h3>
+          <p>進入「技能程度檢定」，對照刀工、火候、調味、湯汁等 10 項技能的現場驗收題，標記你目前穩定達到的階級。</p>
+        </div>
+        <div class="intro-box">
+          <div class="intro-step">STEP 02</div>
+          <h3>篩選菜單・刻意練習</h3>
+          <p>進入「料理菜單」，先用「目前可挑戰」鞏固基本功，再開啟「升階挑戰」挑出僅差 +1～3 階的料理突破瓶頸。</p>
+        </div>
+        <div class="intro-box">
+          <div class="intro-step">STEP 03</div>
+          <h3>驗收晉升・邁向終極</h3>
+          <p>練成里程碑料理並穩定過關後，回到檢定頁晉升技能，逐步解鎖高級、大成乃至六大終極 Ultimate 殿堂料理。</p>
+        </div>
+      </div>
+
+      <div id="homeSkillSummary"></div>
+    </section>
+  </main>
+
+  <footer>
+    廚藝技能樹與六階里程碑料理圖鑑 · 進度自動保存在瀏覽器本地（localStorage）。
+  </footer>
+
+  <script src="./data/skills.js"></script>
+  <script src="./data/dishes.js"></script>
+  <script src="./data/finale.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>

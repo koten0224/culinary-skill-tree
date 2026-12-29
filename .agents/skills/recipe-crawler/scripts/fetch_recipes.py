@@ -89,8 +89,11 @@ RANDOM_TOPIC_POOL = [
     "義大利麵", "燉飯", "法式料理", "西式排餐", "地中海料理", "早午餐", "濃湯", "沙拉",
     "手工麵包", "歐式麵包", "蛋糕", "派塔", "千層酥", "餅乾", "布丁奶酪",
     # 食材與技藝專題
-    "海鮮料理", "蝦料理", "魚料理", "牛肉料理", "豬肉料理", "雞肉料理", "內臟料理", "豆腐料理", "菇類料理",
-    "湯品", "煲湯", "粥品", "炒飯", "涼拌",
+    "海鮮料理", "蝦料理", "魚料理", "鮭魚", "蛤蜊", "透抽", "牛肉料理", "豬肉料理", "雞肉料理",
+    "羊肉料理", "鴨肉料理", "排骨", "內臟料理", "豆腐料理", "蛋料理", "菇類料理", "素食料理",
+    "南瓜", "馬鈴薯", "芋頭", "茄子", "地瓜",
+    "湯品", "煲湯", "雞湯", "牛肉湯", "粥品", "炒飯", "炒麵", "拌麵", "湯麵", "涼拌",
+    "便當菜", "下酒菜", "宵夜", "下午茶", "三明治", "烤雞", "火鍋",
     # 懶人簡化比例自然融入
     "電鍋料理", "氣炸鍋料理", "一鍋到底", "免油炸",
 ]
@@ -475,10 +478,11 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
         seen_urls.add(norm_u)
         candidate_urls.append((src_key, kw, full_url))
 
-    # 1) Pull from iCook popular page (pages 1..6) if general random mode
+    # 1) Pull from iCook popular page (deeper randomized pages on large batches)
     if not topic and not lazy_mode:
-        max_pop_pages = 6 if count >= 80 else 1
-        for pg in range(1, max_pop_pages + 1):
+        pop_pages = list(range(1, 13)) if count >= 200 else (list(range(1, 7)) if count >= 80 else [1])
+        rng.shuffle(pop_pages)
+        for pg in pop_pages[:6]:
             try:
                 throttle_domain("icook.tw", 0.15)
                 url = "https://icook.tw/recipes/popular" + (f"?page={pg}" if pg > 1 else "")
@@ -486,12 +490,13 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
                 for rel in re.findall(r'href="(/recipes/\d+)"', pop_html):
                     add_candidate("icook", "popular", "https://icook.tw" + rel)
             except Exception:
-                break
+                continue
 
-    # 2) Pull from randomized search topics across iCook (pages 1..3) & Cookpad Taiwan (pages 1..2)
-    target_candidates = max(int(count * 2.2), count + 120)
+    # 2) Pull from randomized search topics across iCook & Cookpad Taiwan (randomized deeper pages)
+    target_candidates = max(int(count * 2.2), count + 150)
     per_topic_limit = 18 if count >= 80 else 8
-    search_pages = [1, 2, 3] if count >= 80 else [1]
+    search_pages = [1, 2, 3, 4, 5] if count >= 200 else ([1, 2, 3] if count >= 80 else [1])
+    cookpad_pages = [1, 2, 3] if count >= 200 else ([1, 2] if count >= 80 else [1])
     use_cookpad = count >= 30
     stop_discover = threading.Event()
 
@@ -499,8 +504,10 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
         if stop_discover.is_set():
             return []
         found = []
-        # iCook search (paginated for large batches so repeat runs discover fresh pages)
-        for pg in search_pages:
+        pages_icook = list(search_pages)
+        rng.shuffle(pages_icook)
+        # iCook search (randomized deeper pages so repeat runs quickly discover unseen recipes)
+        for pg in pages_icook[:3]:
             if stop_discover.is_set():
                 break
             try:
@@ -516,7 +523,9 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
                 break
         # Cookpad Taiwan search for broader diversity on large batches
         if use_cookpad and not stop_discover.is_set():
-            for pg in ([1, 2] if count >= 80 else [1]):
+            pages_cp = list(cookpad_pages)
+            rng.shuffle(pages_cp)
+            for pg in pages_cp[:2]:
                 if stop_discover.is_set():
                     break
                 try:

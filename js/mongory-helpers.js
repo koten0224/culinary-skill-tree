@@ -15,6 +15,21 @@
       tagCount: (rec) => {
         const tags = rec && rec.dish ? rec.dish.tags : (rec && rec.tags);
         return Array.isArray(tags) ? tags.length : 0;
+      },
+      glossaryTermCount: (rec) => {
+        if (rec && rec.glossaryInfo) return rec.glossaryInfo.termCount || 0;
+        const dish = rec && rec.dish ? rec.dish : rec;
+        return app.glossary ? app.glossary.analyzeDishGlossary(dish).termCount : 0;
+      },
+      unfamiliarTermCount: (rec) => {
+        if (rec && rec.glossaryInfo) return rec.glossaryInfo.unfamiliarCount || 0;
+        const dish = rec && rec.dish ? rec.dish : rec;
+        return app.glossary ? app.glossary.analyzeDishGlossary(dish).unfamiliarCount : 0;
+      },
+      maxGlossaryLevel: (rec) => {
+        if (rec && rec.glossaryInfo) return rec.glossaryInfo.maxLevel || 0;
+        const dish = rec && rec.dish ? rec.dish : rec;
+        return app.glossary ? app.glossary.analyzeDishGlossary(dish).maxLevel : 0;
       }
     },
     operators: {

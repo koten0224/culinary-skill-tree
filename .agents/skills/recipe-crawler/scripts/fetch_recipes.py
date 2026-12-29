@@ -475,22 +475,23 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
         seen_urls.add(norm_u)
         candidate_urls.append((src_key, kw, full_url))
 
-    # 1) Pull from iCook popular page (pages 1..3) if general random mode
+    # 1) Pull from iCook popular page (pages 1..6) if general random mode
     if not topic and not lazy_mode:
-        max_pop_pages = 3 if count >= 80 else 1
+        max_pop_pages = 6 if count >= 80 else 1
         for pg in range(1, max_pop_pages + 1):
             try:
-                throttle_domain("icook.tw", 0.25)
+                throttle_domain("icook.tw", 0.15)
                 url = "https://icook.tw/recipes/popular" + (f"?page={pg}" if pg > 1 else "")
-                _, _, pop_html = fetch_url(url)
+                _, _, pop_html = fetch_url(url, timeout=7)
                 for rel in re.findall(r'href="(/recipes/\d+)"', pop_html):
                     add_candidate("icook", "popular", "https://icook.tw" + rel)
             except Exception:
                 break
 
-    # 2) Pull from randomized search topics across iCook & Cookpad Taiwan
-    target_candidates = max(int(count * 1.8), count + 80)
+    # 2) Pull from randomized search topics across iCook (pages 1..3) & Cookpad Taiwan (pages 1..2)
+    target_candidates = max(int(count * 2.2), count + 120)
     per_topic_limit = 18 if count >= 80 else 8
+    search_pages = [1, 2, 3] if count >= 80 else [1]
     use_cookpad = count >= 30
     stop_discover = threading.Event()
 
@@ -498,31 +499,37 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
         if stop_discover.is_set():
             return []
         found = []
-        # iCook search
-        try:
-            throttle_domain("icook.tw", 0.15)
+        # iCook search (paginated for large batches so repeat runs discover fresh pages)
+        for pg in search_pages:
             if stop_discover.is_set():
-                return found
-            url = "https://icook.tw/search/" + urllib.parse.quote(kw) + "/"
-            _, _, html = fetch_url(url, timeout=7)
-            links = list(dict.fromkeys(re.findall(r'href="(/recipes/\d+)"', html)))
-            for rel in links[:per_topic_limit]:
-                found.append(("icook", kw, "https://icook.tw" + rel))
-        except Exception:
-            pass
+                break
+            try:
+                throttle_domain("icook.tw", 0.15)
+                if stop_discover.is_set():
+                    break
+                url = "https://icook.tw/search/" + urllib.parse.quote(kw) + "/" + (f"?page={pg}" if pg > 1 else "")
+                _, _, html = fetch_url(url, timeout=7)
+                links = list(dict.fromkeys(re.findall(r'href="(/recipes/\d+)"', html)))
+                for rel in links[:per_topic_limit]:
+                    found.append(("icook", kw, "https://icook.tw" + rel))
+            except Exception:
+                break
         # Cookpad Taiwan search for broader diversity on large batches
         if use_cookpad and not stop_discover.is_set():
-            try:
-                throttle_domain("cookpad.com", 0.25)
+            for pg in ([1, 2] if count >= 80 else [1]):
                 if stop_discover.is_set():
-                    return found
-                curl = "https://cookpad.com/tw/%E6%90%9C%E5%B0%8B/" + urllib.parse.quote(kw)
-                _, _, chtml = fetch_url(curl, timeout=6)
-                clinks = list(dict.fromkeys(re.findall(r'href="(/tw/%E9%A3%9F%E8%AD%9C/\d+)"', chtml)))
-                for rel in clinks[: max(6, per_topic_limit // 2)]:
-                    found.append(("cookpad", kw, "https://cookpad.com" + rel))
-            except Exception:
-                pass
+                    break
+                try:
+                    throttle_domain("cookpad.com", 0.25)
+                    if stop_discover.is_set():
+                        break
+                    curl = "https://cookpad.com/tw/%E6%90%9C%E5%B0%8B/" + urllib.parse.quote(kw) + (f"?page={pg}" if pg > 1 else "")
+                    _, _, chtml = fetch_url(curl, timeout=6)
+                    clinks = list(dict.fromkeys(re.findall(r'href="(/tw/%E9%A3%9F%E8%AD%9C/\d+)"', chtml)))
+                    for rel in clinks[: max(6, per_topic_limit // 2)]:
+                        found.append(("cookpad", kw, "https://cookpad.com" + rel))
+                except Exception:
+                    break
         return found
 
     with ThreadPoolExecutor(max_workers=6) as pool:

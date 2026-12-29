@@ -145,7 +145,12 @@
               <span class="dish-num">#${String(dish.num).padStart(2, "0")}</span>
               <h4 class="dish-name">${dish.name}</h4>
               ${isUltimate ? `<span class="lv-pill lv-6">終極 Ultimate</span>` : ""}
-              ${dish.isLazy ? `<span class="lazy-pill" title="簡化降級自：${dish.parentName || ""}">懶人簡化・原${dish.parentName ? dish.parentName.match(/（([^）]+)）/)?.[1] || "" : ""}降級</span>` : ""}
+              ${dish.isLazy ? (() => {
+                const parentTierLabel = dish.parentName ? (dish.parentName.match(/（([^）]+)）/)?.[1] || "") : "";
+                const label = parentTierLabel ? `懶人簡化・原${parentTierLabel}降級` : "懶人簡化版";
+                const tip = dish.parentName ? `簡化降級自：${dish.parentName}` : "懶人／簡化做法（已依簡化工序降級）";
+                return `<span class="lazy-pill" title="${tip}">${label}</span>`;
+              })() : ""}
             </div>
             <div class="dish-actions">
               ${isUltimate ? `<button type="button" class="btn btn-sm" data-action="open-ultimate" data-dish="${dish.id}">查看三階段工序詳解</button>` : ""}
@@ -392,6 +397,15 @@
 
   function renderAll() {
     app.common.renderTopNav("menu");
+    const allDishes = app.store.getAllDishes();
+    const lazyCount = allDishes.filter(d => d.isLazy).length;
+    const ultimateCount = allDishes.filter(d => d.tier === 6).length;
+    const menuHeading = document.getElementById("menuHeading");
+    if (menuHeading) menuHeading.textContent = `六階里程碑料理菜單（${allDishes.length} 道）`;
+    const menuFooter = document.getElementById("menuFooter");
+    if (menuFooter) {
+      menuFooter.textContent = `廚藝技能樹與六階里程碑料理圖鑑 · 六階共 ${allDishes.length} 道里程碑料理（含 ${lazyCount} 道懶人簡化版與 ${ultimateCount} 道終極 Ultimate 料理，皆附參考食譜連結）。`;
+    }
     app.common.renderHeroStats("heroStats");
     app.common.renderSkillSummaryStrip("menuSkillSummary", "./assessment.html", "修改技能等級 →");
     renderFilterChips();

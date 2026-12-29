@@ -53,15 +53,15 @@ async function runTests() {
     await page.reload({ waitUntil: "networkidle" });
 
     // 1. Home page
-    await test("1. 首頁載入完整（系統簡介、兩子頁入口、66 道料理初始進度）且無 Console 錯誤", async () => {
+    await test("1. 首頁載入完整（系統簡介、兩子頁入口、366 道料理初始進度）且無 Console 錯誤", async () => {
       assert.strictEqual(consoleErrors.length, 0, `Console errors: ${consoleErrors.join("; ")}`);
       assert.strictEqual(pageErrors.length, 0, `Page errors: ${pageErrors.join("; ")}`);
       assert.strictEqual(await page.locator(".portal-card").count(), 2);
       const stats = await getNormalizedText(page.locator("#heroStats"));
       assert(stats.includes("0 / 50 階"), stats);
-      assert(stats.includes("0 / 66 道"), stats);
-      // At Lv.0, all 13 Tier-1 dishes (10 standard + 3 lazy) are immediate stretch challenges
-      assert(stats.includes("13 道"), `Expected 13 initial stretch dishes: ${stats}`);
+      assert(stats.includes("0 / 366 道"), stats);
+      // At Lv.0, all 147 Tier-1 dishes are immediate stretch challenges
+      assert(stats.includes("147 道"), `Expected 147 initial stretch dishes: ${stats}`);
     });
 
     // 2. Assessment page
@@ -84,13 +84,13 @@ async function runTests() {
       assert((await getNormalizedText(page.locator("#heroStats"))).includes("10 / 50 階"));
     });
 
-    // 3. Menu page: all 66 recipe links, category tag filtering, and lazy variants
-    await test("3. 料理菜單頁：全 66 道皆附外部食譜連結、分類標籤篩選（含懶人簡化 10 道）與卡片標籤互動", async () => {
+    // 3. Menu page: all 366 recipe links, category tag filtering, and lazy variants
+    await test("3. 料理菜單頁：全 366 道皆附外部食譜連結、分類標籤篩選（含懶人簡化 78 道）與卡片標籤互動", async () => {
       await page.locator('.top-nav .nav-link[href="./menu.html"]').click();
       await page.waitForLoadState("networkidle");
 
-      assert.strictEqual(await page.locator(".dish-card").count(), 66);
-      assert.strictEqual(await page.locator(".dish-card a.recipe-link-btn").count(), 66);
+      assert.strictEqual(await page.locator(".dish-card").count(), 366);
+      assert.strictEqual(await page.locator(".dish-card a.recipe-link-btn").count(), 366);
 
       // Verify every single link starts with https:// and opens in new tab
       const invalidLinks = await page.evaluate(() => {
@@ -100,42 +100,45 @@ async function runTests() {
       });
       assert.strictEqual(invalidLinks.length, 0, `Invalid recipe links: ${invalidLinks.join(", ")}`);
 
-      // Filter by Tag: 懶人簡化 => exactly 10 downgraded lazy variants
+      // Filter by Tag: 懶人簡化 => 78 downgraded lazy variants
       await page.locator('[data-action="filter"][data-key="tag"][data-val="懶人簡化"]').click();
-      assert.strictEqual(await page.locator(".dish-card").count(), 10);
-      assert.strictEqual(await page.locator(".lazy-pill").count(), 10);
+      assert.strictEqual(await page.locator(".dish-card").count(), 78);
+      assert.strictEqual(await page.locator(".lazy-pill").count(), 78);
       const lazyText = await getNormalizedText(page.locator("#milestonesContainer"));
       assert(lazyText.includes("法式可頌（市售酥皮簡化版）"), lazyText);
       assert(lazyText.includes("威靈頓牛排（冷凍酥皮簡化版）"), lazyText);
 
-      // Click tag badge on card directly to toggle off -> returns to 66 dishes
+      // Click tag badge on card directly to toggle off -> returns to 366 dishes
       await page.locator('.dish-card .tag-badge[data-tag="懶人簡化"]').first().click();
-      assert.strictEqual(await page.locator(".dish-card").count(), 66);
+      assert.strictEqual(await page.locator(".dish-card").count(), 366);
 
-      // Filter by Tag: 川菜
+      // Filter by Tag: 烘焙甜點 & 川菜
+      await page.locator('[data-action="filter"][data-key="tag"][data-val="烘焙甜點"]').click();
+      const bakeCount = await page.locator(".dish-card").count();
+      assert.strictEqual(bakeCount, 39, `Expected 39 烘焙甜點 dishes, got ${bakeCount}`);
+
       await page.locator('[data-action="filter"][data-key="tag"][data-val="川菜"]').click();
       const sichuanCount = await page.locator(".dish-card").count();
-      assert(sichuanCount >= 7, `Expected >=7 川菜 dishes, got ${sichuanCount}`);
+      assert.strictEqual(sichuanCount, 14, `Expected 14 川菜 dishes, got ${sichuanCount}`);
       await page.locator('[data-action="filter"][data-key="tag"][data-val="all"]').click();
     });
 
-    // 4. Stretch Challenge mode with 66 dishes (including downgraded lazy dishes!)
-    await test("4. 升階挑戰模式：全入門下顯示 15 道初級升階菜單並依差值升冪排序", async () => {
+    // 4. Stretch Challenge mode with 366 dishes
+    await test("4. 升階挑戰模式：全入門下顯示 148 道初級升階菜單並依差值升冪排序", async () => {
       await page.locator('[data-action="filter"][data-key="status"][data-val="unlocked"]').click();
-      assert.strictEqual(await page.locator(".dish-card").count(), 13);
+      assert.strictEqual(await page.locator(".dish-card").count(), 147);
 
       await page.locator('[data-action="filter"][data-key="status"][data-val="stretch"]').click();
       assert.strictEqual(await page.locator(".stretch-banner").count(), 1);
-      assert.strictEqual(await page.locator(".dish-card").count(), 15);
+      assert.strictEqual(await page.locator(".dish-card").count(), 148);
 
-      // At 全入門, 佛跳牆（電鍋簡化版） only needs 備料:2 (+1 gap!) so it should appear first
       const firstCard = await getNormalizedText(page.locator(".dish-card").first());
       assert(firstCard.includes("差 +1 階"), `Expected +1 gap dish first, got: ${firstCard}`);
 
       // Sub-filter: 微升階（+1~3 階）
       await page.locator('[data-action="filter"][data-key="stretchRange"][data-val="mild"]').click();
       const mildCount = await page.locator(".dish-card").count();
-      assert(mildCount >= 4 && mildCount < 15, `Unexpected mild stretch count: ${mildCount}`);
+      assert(mildCount >= 20 && mildCount < 148, `Unexpected mild stretch count: ${mildCount}`);
     });
 
     // 5. Ultimate Tier (6 dishes) & dynamic modal with recipe link
@@ -150,13 +153,13 @@ async function runTests() {
       assert(modalText.includes("蔥薑初煮去腥與零破皮拆骨"), modalText);
       assert.strictEqual(await page.locator("#ultimateModalBody a.recipe-link-btn").count(), 1);
       await page.locator('#ultimateModalBody [data-action="toggle-complete"]').click();
-      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 66 道"));
+      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 366 道"));
       await page.keyboard.press("Escape");
 
       // Return to Home
       await page.locator('.top-nav .nav-link[href="./index.html"]').click();
       await page.waitForLoadState("networkidle");
-      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 66 道"));
+      assert((await getNormalizedText(page.locator("#heroStats"))).includes("1 / 366 道"));
     });
 
     // 6. Mobile responsive check across all 3 pages

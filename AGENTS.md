@@ -1,0 +1,86 @@
+# Culinary Skill Tree 專案開發規則
+
+本文件為 `culinary-skill-tree` 專案的常駐規範，適用於本目錄及所有子目錄。
+
+---
+
+## 1. 專案架構與零建置原則
+
+- **靜態三頁架構**：
+  - `index.html`：首頁簡介、總覽儀表板、雙子頁入口。
+  - `assessment.html`：10 項技能程度調整與 `Lv.1`～`Lv.5` 自檢晉升。
+  - `menu.html`：6 階料理篩選、升階挑戰排序、分類標籤篩選、參考食譜連結與 Ultimate 工序彈窗。
+- **零建置相容 `file://`**：
+  - 所有資料與邏輯透過有序 `<script src="...">` 掛載於 `window.CulinaryApp` 命名空間。
+  - **禁止**改寫為 ES Module（`import` / `export`）或引入必須經打包器編譯的語法，以確保直接雙擊 `index.html` 與 GitHub Pages 皆可正常執行。
+- **狀態同步**：
+  - 跨頁狀態存放於 `localStorage` 鍵 `culinary_skill_tree_v2`（`js/store.js` 向下相容 `v1`）。
+  - 升階挑戰定義固定為 `totalGap > 0 && maxSingleGap === 1`（尚未達標且每項缺口至多 +1 階）。
+
+---
+
+## 2. 資料寫入規範
+
+> 資料結構屬於靜態契約與寫入規範，修改資料檔時須嚴格遵守下列 Schema。
+
+### 2.1 技能鍵值與等級範圍（`data/skills.js`）
+
+- 僅限使用以下 10 個技能 ID，不可自創別名：
+  `刀工`、`備料`、`火候`、`煎炒`、`蒸燉`、`炸烤`、`調味`、`湯汁`、`塑形`、`統籌`
+- 技能等級為整數 `1`～`5`（對應 `入門`、`初級`、`中級`、`高級`、`大成`）。
+
+### 2.2 第 1～5 階料理 Schema（`data/dishes.js` → `app.DISHES`）
+
+每筆物件必填欄位：
+
+```js
+{
+  id: "d2-11",                // 唯一 ID；標準菜為 d<tier>-<n>，懶人版為 lazy-<n>
+  tier: 2,                    // 整數 1..5
+  num: 11,                    // 該 tier 內的流水編號
+  name: "菜名",
+  analysis: "精簡實作工序分析（1～2 句，須與真實食譜步驟一致）",
+  reqs: { "刀工": 2, "火候": 2 }, // 各項等級不可大於所屬 tier
+  tags: ["中式家常", "快手熱炒"], // 必須皆存在於 app.DISH_TAGS
+  recipeSource: "愛料理 iCook",
+  recipeTitle: "原始食譜標題",
+  recipeUrl: "https://..."    // 必須為可開啟的真實 HTTPS 食譜連結
+}
+```
+
+**懶人／簡化版額外必填規則**：
+- `name` 必須於括號內明確標示簡化性質（如 `紅燒肉（電鍋懶人版）`、`法式可頌（市售酥皮簡化版）`）。
+- 加上 `"isLazy": true`；若有對應正統原版料理，補上 `"parentName": "<原菜名>（<原階級>）"`。
+- `tags` 必須包含 `"懶人簡化"`。
+- `id` 使用連續的 `"lazy-<n>"`。
+
+### 2.3 第 6 階終極料理 Schema（`data/finale.js` → `app.ULTIMATE_DISHES`）
+
+除上述基本欄位（`tier: 6`、`reqs` 須有 6～8 項核心技能達 `5`）外，另須包含：
+- `tierLabel: "終極 Ultimate"`
+- `kicker`（頁眉標語）、`quote`（引言）
+- `stages`：3 段工序陣列，每段包含 `num`、`title`、`points`（陣列）
+- `reqDetails`：對應 `reqs` 的詳細說明陣列，每項包含 `skill`、`level`、`desc`
+
+### 2.4 分類標籤（`app.DISH_TAGS`）
+
+- 優先從既有 15 個標籤選取（每道建議 2～3 個：菜系／風味 + 烹調法，懶人版加 `"懶人簡化"`）：
+  `中式家常`、`台式`、`川菜`、`粵菜／閩菜`、`江浙／魯豫`、`日式`、`西式／法餐`、`快手熱炒`、`燉滷煲湯`、`蒸烤油炸`、`麵點主食`、`國宴功夫菜`、`韓式／南洋`、`烘焙甜點`、`懶人簡化`
+- 若確有新增標籤需求，必須同步更新 `data/dishes.js` 的 `app.DISH_TAGS`。
+
+---
+
+## 3. 外部食譜爬蟲規範
+
+- 僅存取公開食譜頁面與官方 API（iCook、Cookpad 台灣、BBC Good Food、Wikipedia MediaWiki API）。
+- **禁止**嘗試繞過 CAPTCHA、Cloudflare、403 阻擋或私人 API；若站點封鎖即跳過並回報。
+- 必須維持請求限速（一般食譜站間隔 ≥ 0.25s，Wikipedia API ≥ 0.65s）與明確 `User-Agent`。
+
+---
+
+## 4. 變更驗證與版本控制
+
+- 任何資料、JS、HTML、CSS 變更後，必須執行 `node tests/interactive.test.js` 確認全部通過（包含 `390×844` 手機版零橫向溢出）。
+- 若增刪料理數量，必須同步更新 `tests/interactive.test.js` 內的數量斷言。
+- Commit 採 Conventional Commits（`feat` / `fix` / `docs` / `test` / `chore`），依關注點原子拆分。
+- 未經使用者明確指示，不刪除桌面上的舊單檔 `../culinary-skill-tree.html`。

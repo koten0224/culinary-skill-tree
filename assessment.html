@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技能程度檢定｜廚藝技能樹圖鑑</title>
+  <link rel="stylesheet" href="./styles/variables.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <nav id="siteNav" class="top-nav"></nav>
+
+  <header class="hero hero-compact">
+    <div class="hero-inner">
+      <div class="hero-badge">SUBPAGE 01 · SKILL ASSESSMENT</div>
+      <h1>技能程度檢定</h1>
+      <p>
+        檢視 10 項廚藝技能從「入門」到「大成」的自我檢驗標準。你可以直接點擊修改每項技能的目前等級，或逐項勾選自測驗收題後一鍵晉升。
+      </p>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="promoRulesBox" class="promo-rules"></div>
+
+    <div class="toolbar-panel">
+      <div class="filter-row">
+        <span class="filter-group-label">篩選領域</span>
+        <div id="branchChips" class="chip-wrap"></div>
+      </div>
+      <div class="filter-row" style="justify-content:space-between;">
+        <div class="filter-row">
+          <span class="filter-group-label">快速設定</span>
+          <div class="chip-wrap">
+            <button type="button" class="btn btn-sm" data-action="preset" data-lv="1">全入門</button>
+            <button type="button" class="btn btn-sm" data-action="preset" data-lv="2">全初級</button>
+            <button type="button" class="btn btn-sm" data-action="preset" data-lv="3">全中級</button>
+            <button type="button" class="btn btn-sm" data-action="preset" data-lv="4">全高級</button>
+            <button type="button" class="btn btn-sm" data-action="preset" data-lv="5">全大成</button>
+            <button type="button" class="btn btn-sm btn-danger" data-action="reset">重置進度</button>
+          </div>
+        </div>
+        <button id="toggleAllLevelsBtn" type="button" class="chip" data-action="toggle-all-levels">
+          展開全部 5 階自檢標準
+        </button>
+      </div>
+    </div>
+
+    <section id="assessmentContainer"></section>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--border);">
+      <a class="btn" href="./index.html">← 返回首頁</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="btn" href="./menu.html?mode=stretch">查看升階挑戰菜單 →</a>
+        <a class="btn btn-primary" href="./menu.html">前往料理菜單圖鑑 →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    廚藝技能樹與六階里程碑料理圖鑑 · 技能修改即時同步至料理菜單頁。
+  </footer>
+
+  <script src="./data/skills.js"></script>
+  <script src="./data/dishes.js"></script>
+  <script src="./data/finale.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/common.js"></script>
+  <script src="./js/assessment.js"></script>
+</body>
+</html>

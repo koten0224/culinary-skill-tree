@@ -3,3 +3,13 @@ node_modules/
 *.log
 playwright-report/
 test-results/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Intermediate / raw crawler batch outputs
+crawler/audit_batches/
+crawler/*_raw.json
+crawler/*_graded.json

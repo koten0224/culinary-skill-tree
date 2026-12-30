@@ -10,10 +10,10 @@
   - `index.html`：首頁簡介、總覽儀表板、雙子頁入口與廚藝稱號成就。
   - `assessment.html`：10 項技能程度調整、`Lv.1`～`Lv.5` 自檢晉升、術語徽章與料理練習推薦。
   - `menu.html`：6 階料理篩選、升階挑戰排序、分類標籤篩選、零陌生術語篩選、參考食譜連結與 Ultimate 工序彈窗。
-- **依賴管理與離線 `file://` 相容**：
-  - 第三方套件（如 `mongory-js`）統一由 `package.json`（`node_modules/`）管理，透過 `npm run build:vendor`（`scripts/build.js` + `esbuild`）輸出至 `vendor/mongory.js`；**禁止**將 `node_modules/`、`vendor/`、`dist/` 提交至 Git。
-  - GitHub Pages 透過 `.github/workflows/pages.yml` 自動執行 `npm ci`、`npm run verify:schema` 與 `npm run build`，僅部署乾淨的 `dist/` 靜態產物。
-  - 專案自身資料與頁面邏輯維持有序 `<script src="...">` 掛載於 `window.CulinaryApp` 命名空間，不強制轉為需 dev server 的 ESM，確保本機執行 `npm run build:vendor` 後即可直接雙擊 `index.html`（`file://`）使用。
+- **純 ES Modules + `node_modules` 建置原則**：
+  - 專案宣告 `"type": "module"`，所有 `data/*.js`、`js/*.js`、`scripts/*.js` 與 `tests/*.js` 皆採標準 ES Module（`import` / `export`），直接從 `node_modules` 匯入 `mongory-js`，不保留 `vendor/` 目錄亦不使用全域 `window.CulinaryApp` 命名空間。
+  - 透過 `npm run build`（`scripts/build.js` + `esbuild`）將三頁入口打包至 `dist/assets/*.js` 並輸出靜態 `dist/`（含 `dist/index.html`、`dist/assessment.html`、`dist/menu.html`）；**禁止**將 `node_modules/`、`dist/` 提交至 Git。
+  - GitHub Pages 透過 `.github/workflows/pages.yml` 自動執行 `npm ci`、`npm run verify:schema` 與 `npm run build`，僅部署乾淨的 `dist/` 靜態產物（本機執行 `npm run build` 後亦可直接雙擊 `dist/index.html` 離線開啟）。
 - **狀態同步**：
   - 跨頁狀態存放於 `localStorage` 鍵 `culinary_skill_tree_v2`（`js/store.js` 向下相容 `v1`）。
   - 升階挑戰定義固定為 `totalGap > 0 && maxSingleGap === 1`（尚未達標且每項缺口至多 +1 階）。
@@ -82,7 +82,7 @@
 
 ## 4. 變更驗證與版本控制
 
-- 任何資料、JS、HTML、CSS 變更後，必須執行 `npm run verify:schema` 與 `npm test`（`npm run build:vendor && node tests/interactive.test.js`）確認全部通過（包含資料守門規則、分頁、搜尋防抖、術語提示與 `390×844` 手機版零橫向溢出）。
+- 任何資料、JS、HTML、CSS 變更後，必須執行 `npm run verify:schema` 與 `npm test`（`npm run build && node tests/interactive.test.js`）確認全部通過（包含資料守門規則、分頁、搜尋防抖、術語提示與 `390×844` 手機版零橫向溢出）。
 - E2E 測試採動態不變量驗證（直接讀取資料集計算期望值），增刪料理時**無須**手動修改寫死數量斷言。
 - Commit 採 Conventional Commits（`feat` / `fix` / `docs` / `test` / `chore`），依關注點原子拆分。
 - 未經使用者明確指示，不刪除桌面上的舊單檔 `../culinary-skill-tree.html`。

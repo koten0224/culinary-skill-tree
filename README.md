@@ -18,7 +18,7 @@ culinary-skill-tree/
 ├── package.json                  # npm 依賴（mongory-js、esbuild）與建置／驗證腳本
 ├── .github/workflows/pages.yml   # GitHub Actions 自動驗證、建置並部署 GitHub Pages
 ├── scripts/
-│   ├── build.js                  # 以 esbuild 打包 vendor/mongory.js 與乾淨的 dist/
+│   ├── build.js                  # 以 esbuild 從 ES Modules 與 node_modules 打包乾淨的 dist/
 │   └── verify-schema.js          # 全量資料 Schema、術語覆蓋率與跨語言守門規則檢查
 ├── styles/
 │   ├── variables.css             # 色彩系統、六階色票與設計變數
@@ -52,10 +52,10 @@ culinary-skill-tree/
 # 1. 安裝依賴（mongory-js 與 esbuild）
 npm install
 
-# 2. 打包瀏覽器端 vendor/mongory.js 與 dist/
+# 2. 以 esbuild 從 ES Modules 與 node_modules 打包靜態產物至 dist/
 npm run build
 
-# 3. 本機預覽（或直接雙擊 index.html 以 file:// 開啟）
+# 3. 本機預覽（或直接雙擊 dist/index.html 以 file:// 開啟）
 npm run serve
 ```
 

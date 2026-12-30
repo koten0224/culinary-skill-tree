@@ -16,13 +16,14 @@
       <div class="hero-badge">SUBPAGE 01 · SKILL ASSESSMENT</div>
       <h1>技能程度檢定</h1>
       <p>
-        檢視 10 項廚藝技能從「入門」到「大成」的自我檢驗標準。你可以直接點擊修改每項技能的目前等級，或逐項勾選自測驗收題後一鍵晉升。
+        透過 30 題隨機自檢問卷快速定位你的 10 項廚藝等級並獲得專屬推薦料理，或直接檢視各階自我檢驗標準手動調整與勾選晉升。
       </p>
       <div class="hero-stats" id="heroStats"></div>
     </div>
   </header>
 
   <main class="container">
+    <section id="quizSection" class="quiz-section"></section>
     <div id="promoRulesBox" class="promo-rules"></div>
     <div id="practiceGuideBanner"></div>
 
@@ -69,10 +70,12 @@
   <script src="./data/dishes.js"></script>
   <script src="./data/finale.js"></script>
   <script src="./data/glossary.js"></script>
+  <script src="./data/quiz.js"></script>
   <script src="./js/store.js"></script>
   <script src="./js/mongory-helpers.js"></script>
   <script src="./js/glossary.js"></script>
   <script src="./js/common.js"></script>
+  <script src="./js/quiz.js"></script>
   <script src="./js/assessment.js"></script>
 </body>
 </html>

@@ -307,5 +307,16 @@
   document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
     renderAll();
+    if (app.quiz) {
+      app.quiz.init({
+        onSkillsChange(newSkills) {
+          app.SKILLS.forEach(s => {
+            const lv = (newSkills && newSkills[s.id]) || 0;
+            selectedLevelTab[s.id] = Math.min(lv + 1, 5);
+          });
+          renderAll();
+        }
+      });
+    }
   });
 })(window.CulinaryApp = window.CulinaryApp || {});

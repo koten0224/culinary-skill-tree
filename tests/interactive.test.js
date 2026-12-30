@@ -229,6 +229,107 @@ async function runTests() {
       assert((await getNormalizedText(page.locator(".practice-bar").first())).includes("即可解鎖"));
     });
 
+    // 2b. 30-Question Random Self-Assessment Quiz & 5 Suitable + 5 Stretch Recommendations
+    await test("2b. 30 題隨機廚藝自檢問卷：10 技能×3 難度均衡抽題、等級換算、5 款適合＋5 款升階推薦與還原", async () => {
+      // Launch quiz on assessment.html (currently preset 全入門 = 10/50)
+      await page.locator('[data-quiz-action="start"]').click();
+      assert.strictEqual(await page.locator("#quizActivePanel").count(), 1);
+      assert.strictEqual(await page.locator(".quiz-dot").count(), 30);
+
+      // Verify stratified sampling invariant: 30 questions, 10 skills × 3 bands (1, 2, 3)
+      const samplingCheck = await page.evaluate(() => {
+        const qs = window.CulinaryApp.quiz.state.questions;
+        const bySkill = {};
+        for (const q of qs) {
+          bySkill[q.skill] = bySkill[q.skill] || [];
+          bySkill[q.skill].push(q.band);
+        }
+        return { count: qs.length, bySkill };
+      });
+      assert.strictEqual(samplingCheck.count, 30, `Expected 30 quiz questions, got ${samplingCheck.count}`);
+      assert.strictEqual(Object.keys(samplingCheck.bySkill).length, metrics.skillCount);
+      for (const sk of metrics.skillIds) {
+        const bands = [...(samplingCheck.bySkill[sk] || [])].sort();
+        assert.deepStrictEqual(bands, [1, 2, 3], `Skill ${sk} should have bands [1,2,3], got ${bands}`);
+      }
+
+      // Clicking submit before answering should show validation hint and NOT enter result phase
+      await page.locator('[data-quiz-action="submit"]').click();
+      assert.strictEqual(await page.locator(".quiz-hint-alert").count(), 1);
+      assert.strictEqual(await page.locator("#quizResultPanel").count(), 0);
+
+      // Answer all 30 questions in single-question mode (Band 1 -> 3, Band 2 -> 2, Band 3 -> 0 => every skill Lv.3 = 30/50)
+      for (let i = 0; i < 30; i++) {
+        const band = Number(await page.locator(".quiz-q-card").first().getAttribute("data-quiz-band"));
+        const score = band === 1 ? 3 : (band === 2 ? 2 : 0);
+        await page.locator(`.quiz-opt-btn[data-score="${score}"]`).click();
+      }
+
+      await page.locator('[data-quiz-action="submit"]').click();
+      assert.strictEqual(await page.locator("#quizResultPanel").count(), 1);
+      assert.strictEqual(await page.locator(".quiz-skill-result-item").count(), metrics.skillCount);
+      assert((await getNormalizedText(page.locator("#heroStats"))).includes(`30 / ${metrics.maxSkillSum} 階`));
+
+      // Verify exactly 5 suitable + 5 stretch recommended dishes, zero duplicates, all valid https links
+      const suitableCards = page.locator("#quizSuitableSection .quiz-rec-card");
+      const stretchCards = page.locator("#quizStretchSection .quiz-rec-card");
+      assert.strictEqual(await suitableCards.count(), 5, "Expected exactly 5 suitable dish recommendations");
+      assert.strictEqual(await stretchCards.count(), 5, "Expected exactly 5 stretch dish recommendations");
+
+      const recAudit = await page.evaluate(() => {
+        const grab = (sel) => [...document.querySelectorAll(sel)].map(card => ({
+          id: card.getAttribute("data-dish-id"),
+          href: card.querySelector("a.recipe-link-btn")?.href || "",
+          status: card.querySelector(".status-tag")?.textContent?.trim() || ""
+        }));
+        return {
+          suitable: grab("#quizSuitableSection .quiz-rec-card"),
+          stretch: grab("#quizStretchSection .quiz-rec-card")
+        };
+      });
+      const allRecIds = [...recAudit.suitable, ...recAudit.stretch].map(x => x.id);
+      assert.strictEqual(new Set(allRecIds).size, 10, "Recommended 5+5 dishes must all be distinct");
+      for (const item of recAudit.suitable) {
+        assert(item.href.startsWith("https://"), `Bad suitable recipe URL: ${item.href}`);
+        assert(item.status.includes("符合門檻"), `Expected unlocked status on suitable dish: ${item.status}`);
+      }
+      for (const item of recAudit.stretch) {
+        assert(item.href.startsWith("https://"), `Bad stretch recipe URL: ${item.href}`);
+        assert(item.status.includes("升階"), `Expected stretch status on stretch dish: ${item.status}`);
+      }
+
+      // Edge cases: all Lv.0 & all Lv.5 must also always yield 5 + 5 distinct recommendations
+      const edgeCheck = await page.evaluate(() => {
+        const zeroSkills = {};
+        const maxSkills = {};
+        for (const s of window.CulinaryApp.SKILLS) {
+          zeroSkills[s.id] = 0;
+          maxSkills[s.id] = 5;
+        }
+        const z = window.CulinaryApp.quiz.recommendDishes(zeroSkills);
+        const m = window.CulinaryApp.quiz.recommendDishes(maxSkills);
+        return {
+          zSuit: z.suitable.length,
+          zStr: z.stretch.length,
+          zUniq: new Set([...z.suitable, ...z.stretch].map(x => x.dish.id)).size,
+          mSuit: m.suitable.length,
+          mStr: m.stretch.length,
+          mUltCount: m.stretch.filter(x => x.dish.tier === 6).length,
+          mUniq: new Set([...m.suitable, ...m.stretch].map(x => x.dish.id)).size
+        };
+      });
+      assert.deepStrictEqual(edgeCheck, { zSuit: 5, zStr: 5, zUniq: 10, mSuit: 5, mStr: 5, mUltCount: 5, mUniq: 10 });
+
+      // Reroll 5+5 recommendations & Undo back to 全入門 (10/50) so subsequent menu tests keep exact baseline!
+      await page.locator('[data-quiz-action="reroll"]').click();
+      assert.strictEqual(await page.locator("#quizSuitableSection .quiz-rec-card").count(), 5);
+      assert.strictEqual(await page.locator("#quizStretchSection .quiz-rec-card").count(), 5);
+
+      await page.locator('[data-quiz-action="undo"]').click();
+      assert((await getNormalizedText(page.locator("#heroStats"))).includes(`${metrics.skillCount} / ${metrics.maxSkillSum} 階`));
+      await page.locator('[data-quiz-action="close"]').click();
+    });
+
     // 3. Menu page: pagination, multi-tag AND/OR, exclude lazy, debounced search, external links
     await test(`3. 料理菜單頁：分頁、多選標籤交集/聯集、隱藏懶人版、防抖搜尋與全 ${metrics.totalDishes} 道外部連結`, async () => {
       await page.locator('.top-nav .nav-link[href="./menu.html"]').click();

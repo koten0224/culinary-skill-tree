@@ -18,11 +18,12 @@ function main() {
     "data/finale.js",
     "data/achievements.js",
     "data/glossary.js",
+    "data/quiz.js",
   ]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT_DIR, rel), "utf8"), ctx);
   }
 
-  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES, ACHIEVEMENTS, GLOSSARY } =
+  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES, ACHIEVEMENTS, GLOSSARY, QUIZ_BANK, QUIZ_OPTIONS } =
     ctx.window.CulinaryApp;
   const validSkills = new Set(SKILLS.map((s) => s.id));
   const validTags = new Set(DISH_TAGS);
@@ -69,6 +70,27 @@ function main() {
   // Achievements sanity check
   assert(Array.isArray(ACHIEVEMENTS) && ACHIEVEMENTS.length > 0, "Expected achievements");
 
+  // 30-question random quiz bank schema check: 10 skills × 3 bands × >=3 variants
+  assert(Array.isArray(QUIZ_OPTIONS) && QUIZ_OPTIONS.length === 4, "Expected 4 quiz options (0..3)");
+  assert(Array.isArray(QUIZ_BANK) && QUIZ_BANK.length >= 90, `Expected >= 90 quiz questions, got ${QUIZ_BANK?.length}`);
+  const quizIds = new Set();
+  const bucketCounts = {};
+  for (const q of QUIZ_BANK) {
+    assert(q.id && !quizIds.has(q.id), `Duplicate or missing quiz id: ${q.id}`);
+    quizIds.add(q.id);
+    assert(validSkills.has(q.skill), `Invalid quiz skill on ${q.id}: ${q.skill}`);
+    assert([1, 2, 3].includes(q.band), `Invalid quiz band on ${q.id}: ${q.band}`);
+    assert(typeof q.prompt === "string" && q.prompt.trim().length >= 12, `Prompt too short on ${q.id}`);
+    const key = `${q.skill}:${q.band}`;
+    bucketCounts[key] = (bucketCounts[key] || 0) + 1;
+  }
+  for (const sk of validSkills) {
+    for (const band of [1, 2, 3]) {
+      const cnt = bucketCounts[`${sk}:${band}`] || 0;
+      assert(cnt >= 3, `Quiz bucket ${sk}:band${band} needs >=3 variants, got ${cnt}`);
+    }
+  }
+
   // Shared cross-language Mongory validation rules
   const rulesPath = path.join(ROOT_DIR, "data", "validation-rules.json");
   const rulesDoc = JSON.parse(fs.readFileSync(rulesPath, "utf8"));
@@ -81,7 +103,7 @@ function main() {
 
   const lazyCount = DISHES.filter((d) => d.isLazy).length;
   console.log(
-    `SCHEMA OK: total=${allDishes.length} (standard=${DISHES.length - lazyCount}, lazy=${lazyCount}, ultimate=${ULTIMATE_DISHES.length}), glossary=${GLOSSARY.length}, rules=${rulesDoc.rules.length}`
+    `SCHEMA OK: total=${allDishes.length} (standard=${DISHES.length - lazyCount}, lazy=${lazyCount}, ultimate=${ULTIMATE_DISHES.length}), glossary=${GLOSSARY.length}, quiz=${QUIZ_BANK.length}, rules=${rulesDoc.rules.length}`
   );
 }
 

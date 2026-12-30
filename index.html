@@ -126,14 +126,13 @@
     廚藝技能樹與六階里程碑料理圖鑑 · 進度自動保存在瀏覽器本地（localStorage）。
   </footer>
 
-  <script src="./vendor/mongory.js"></script>
-  <script src="./data/skills.js"></script>
-  <script src="./data/dishes.js"></script>
-  <script src="./data/finale.js"></script>
-  <script src="./data/achievements.js"></script>
-  <script src="./js/store.js"></script>
-  <script src="./js/mongory-helpers.js"></script>
-  <script src="./js/common.js"></script>
-  <script src="./js/home.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "mongory-js": "./node_modules/mongory-js/dist/esm/index.js"
+      }
+    }
+  </script>
+  <script type="module" src="./js/home.js"></script>
 </body>
 </html>

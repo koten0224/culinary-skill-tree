@@ -1,5 +1,7 @@
-(function (app) {
-  function renderTopNav(activePage) {
+import { SKILLS, LEVELS } from "../data/skills.js";
+import { store } from "./store.js";
+
+function renderTopNav(activePage) {
     const navEl = document.getElementById("siteNav");
     if (!navEl) return;
 
@@ -28,7 +30,6 @@
     const el = document.getElementById(containerId);
     if (!el) return;
 
-    const { SKILLS, store } = app;
     const allDishes = store.getAllDishes();
     const skillSum = store.getTotalSkillPoints();
     const maxSkillSum = SKILLS.length * 5;
@@ -60,7 +61,6 @@
     const el = document.getElementById(containerId);
     if (!el) return;
 
-    const { SKILLS, LEVELS, store } = app;
     const total = store.getTotalSkillPoints();
 
     el.innerHTML = `
@@ -84,9 +84,8 @@
     `;
   }
 
-  app.common = {
-    renderTopNav,
-    renderHeroStats,
-    renderSkillSummaryStrip
-  };
-})(window.CulinaryApp = window.CulinaryApp || {});
+export const common = {
+  renderTopNav,
+  renderHeroStats,
+  renderSkillSummaryStrip
+};

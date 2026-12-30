@@ -1,12 +1,11 @@
-(function (app) {
-  app.QUIZ_BANDS = {
+export const QUIZ_BANDS = {
     1: { id: 1, label: "基礎實作", tierHint: "對應 入門～初級" },
     2: { id: 2, label: "進階實戰", tierHint: "對應 中級" },
     3: { id: 3, label: "高階功夫", tierHint: "對應 高級～大成" }
   };
 
-  // Behavior-anchored 4-point mastery scale grounded in app.PROMO_RULES
-  app.QUIZ_OPTIONS = [
+// Behavior-anchored 4-point mastery scale grounded in PROMO_RULES
+export const QUIZ_OPTIONS = [
     {
       score: 0,
       short: "做不到／沒試過",
@@ -35,7 +34,7 @@
 
   // 90 curated kitchen scenario questions: 10 canonical skills × 3 difficulty bands × 3 variants
   // Each quiz randomly draws 1 question per (skill, band) = 30 balanced questions.
-  app.QUIZ_BANK = [
+export const QUIZ_BANK = [
     // ==================== 1. 刀工 ====================
     {
       id: "q-knife-1a",
@@ -596,4 +595,3 @@
       prompt: "你能統籌國宴或懷石等級的全流程體驗——包含器皿精準控溫、桌邊澆湯瞬間綻放呈味與整體意境美學的零失誤演繹嗎？"
     }
   ];
-})(window.CulinaryApp = window.CulinaryApp || {});

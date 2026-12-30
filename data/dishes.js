@@ -1,5 +1,4 @@
-(function (app) {
-  app.DISH_TAGS = [
+export const DISH_TAGS = [
   "中式家常",
   "台式",
   "川菜",
@@ -17,7 +16,7 @@
   "懶人簡化"
 ];
 
-  app.TIER_META = {
+export const TIER_META = {
   "1": {
     "name": "第一階：入門階",
     "goal": "建立刀火安全感、熱鍋防沾、基礎熟度判斷與單純調味。"
@@ -46,7 +45,7 @@
   }
 };
 
-  app.DISHES = [
+export const DISHES = [
   {
     "id": "d1-1",
     "tier": 1,
@@ -51653,4 +51652,3 @@
     "recipeUrl": "https://en.wikipedia.org/wiki/Torta_setteveli"
   }
 ];
-})(window.CulinaryApp = window.CulinaryApp || {});

@@ -1,6 +1,10 @@
-(function (app) {
-  const QUIZ_LENGTH = 30;
-  const REC_COUNT = 5;
+import { SKILLS, LEVELS } from "../data/skills.js";
+import { QUIZ_BANDS, QUIZ_OPTIONS, QUIZ_BANK } from "../data/quiz.js";
+import { store } from "./store.js";
+import { mongoryHelpers } from "./mongory-helpers.js";
+import { glossary } from "./glossary.js";
+
+const REC_COUNT = 5;
   const PASS_THRESHOLD = 2; // Score >= 2 ("穩定完成") unlocks the next difficulty band for that skill
 
   const state = {
@@ -32,12 +36,12 @@
    * ordered progressively by band (Band 1 -> Band 2 -> Band 3) with skills shuffled within each band.
    */
   function generateRandomQuiz() {
-    const bank = app.QUIZ_BANK || [];
+    const bank = QUIZ_BANK || [];
     const ordered = [];
 
     for (const band of [1, 2, 3]) {
       const bandQuestions = [];
-      for (const skill of app.SKILLS) {
+      for (const skill of SKILLS) {
         const pool = bank.filter(q => q.skill === skill.id && q.band === band);
         if (pool.length > 0) {
           const picked = pool[Math.floor(Math.random() * pool.length)];
@@ -144,7 +148,7 @@
     const details = [];
     let totalPoints = 0;
 
-    for (const s of app.SKILLS) {
+    for (const s of SKILLS) {
       const qs = questions.filter(q => q.skill === s.id);
       const bandScores = { 1: 0, 2: 0, 3: 0 };
       const skippedBands = [];
@@ -190,7 +194,7 @@
       });
     }
 
-    const avgLevel = app.SKILLS.length ? totalPoints / app.SKILLS.length : 0;
+    const avgLevel = SKILLS.length ? totalPoints / SKILLS.length : 0;
     return { skills, details, totalPoints, avgLevel };
   }
 
@@ -259,11 +263,10 @@
    * tailored to the user's assessed skill profile, using mongory-js where applicable.
    */
   function recommendDishes(assessedSkills) {
-    const { store, mongoryHelpers, glossary } = app;
     const allDishes = store.getAllDishes();
-    const skillVals = app.SKILLS.map(s => assessedSkills[s.id] || 0);
+    const skillVals = SKILLS.map(s => assessedSkills[s.id] || 0);
     const totalPoints = skillVals.reduce((a, b) => a + b, 0);
-    const avgLevel = app.SKILLS.length ? totalPoints / app.SKILLS.length : 0;
+    const avgLevel = SKILLS.length ? totalPoints / SKILLS.length : 0;
     const maxLevel = skillVals.length ? Math.max(...skillVals) : 0;
     const allMaxed = skillVals.every(v => v >= 5);
 
@@ -411,9 +414,8 @@
   }
 
   function applySkillsToStore(newSkills) {
-    const { store } = app;
     state.previousSkills = { ...store.state.skills };
-    for (const s of app.SKILLS) {
+    for (const s of SKILLS) {
       store.setSkillLevel(s.id, newSkills[s.id] || 0, true);
     }
     state.appliedToStore = true;
@@ -424,8 +426,7 @@
 
   function restorePreviousSkills() {
     if (!state.previousSkills) return;
-    const { store } = app;
-    for (const s of app.SKILLS) {
+    for (const s of SKILLS) {
       store.setSkillLevel(s.id, state.previousSkills[s.id] || 0, true);
     }
     state.appliedToStore = false;
@@ -462,7 +463,7 @@
       return;
     }
 
-    const prevSnapshot = { ...app.store.state.skills };
+    const prevSnapshot = { ...store.state.skills };
     const progress = getQuizProgress();
     const evalResult = computeSkillLevels(state.questions, state.answers);
     applySkillsToStore(evalResult.skills);
@@ -500,7 +501,6 @@
   }
 
   function renderDishCardHtml(item, kind) {
-    const { LEVELS, glossary, mongoryHelpers } = app;
     const { dish, evalInfo } = item;
     const escapeHtml = mongoryHelpers.escapeHtml;
     const isUltimate = dish.tier === 6;
@@ -517,7 +517,7 @@
       statusBadge = `<span class="status-tag status-locked">缺口 +${evalInfo.totalGap}</span>`;
     }
 
-    const assessedSkills = state.result ? state.result.skills : app.store.state.skills;
+    const assessedSkills = state.result ? state.result.skills : store.state.skills;
     const reqBadges = Object.entries(dish.reqs || {}).map(([sk, reqLv]) => {
       const userLv = assessedSkills[sk] || 0;
       const met = userLv >= reqLv;
@@ -557,7 +557,6 @@
   }
 
   function renderQuestionCard(q, idx) {
-    const { QUIZ_BANDS, QUIZ_OPTIONS, glossary } = app;
     const bandInfo = QUIZ_BANDS[q.band] || { label: "實作檢核", tierHint: "" };
     const selectedScore = state.answers[q.id];
     const promptHtml = glossary ? glossary.annotateText(q.prompt) : q.prompt;
@@ -602,7 +601,7 @@
           <div class="quiz-kicker">ADAPTIVE SELF-ASSESSMENT · 10～30 題分階適性自檢</div>
           <h2>分階隨機廚藝自檢問卷（最多 30 題）</h2>
           <p>
-            不確定自己的 10 項技能分別落在哪一階？系統從 <strong>${(app.QUIZ_BANK || []).length} 道實戰廚房情境題庫</strong>中，
+            不確定自己的 10 項技能分別落在哪一階？系統從 <strong>${(QUIZ_BANK || []).length} 道實戰廚房情境題庫</strong>中，
             依序從 <strong>基礎 → 進階 → 高階</strong> 隨機出題；若某技能在較低難度尚未達穩定（&lt; 2 分），
             系統會<strong>自動略過該技能後續的高階題</strong>，省時不卡關（約 10～30 題）。完成後即時換算 10 項技能等級，
             並推薦 <strong>5 款適合料理</strong> 與 <strong>5 款升階挑戰料理</strong>。
@@ -715,7 +714,6 @@
   function renderResult() {
     const res = state.result;
     if (!res) return renderIdle();
-    const { LEVELS } = app;
     const beforeSum = Object.values(res.beforeSkills || {}).reduce((a, b) => a + b, 0);
     const diff = res.totalPoints - beforeSum;
     const diffText = diff === 0 ? "與測驗前持平" : (diff > 0 ? `較測驗前 +${diff} 階` : `較測驗前 ${diff} 階`);
@@ -902,19 +900,17 @@
     }
   }
 
-  app.quiz = {
-    QUIZ_LENGTH,
-    REC_COUNT,
-    PASS_THRESHOLD,
-    state,
-    init,
-    render,
-    startQuiz,
-    submitQuiz,
-    generateRandomQuiz,
-    isQuestionSkipped,
-    getQuizProgress,
-    computeSkillLevels,
-    recommendDishes
-  };
-})(window.CulinaryApp = window.CulinaryApp || {});
+export const quiz = {
+  REC_COUNT,
+  PASS_THRESHOLD,
+  state,
+  init,
+  render,
+  startQuiz,
+  submitQuiz,
+  generateRandomQuiz,
+  isQuestionSkipped,
+  getQuizProgress,
+  computeSkillLevels,
+  recommendDishes
+};

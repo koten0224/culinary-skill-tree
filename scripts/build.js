@@ -1,74 +1,74 @@
 #!/usr/bin/env node
-"use strict";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import * as esbuild from "esbuild";
 
-const fs = require("fs");
-const path = require("path");
-const esbuild = require("esbuild");
-
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
-const VENDOR_DIR = path.join(ROOT_DIR, "vendor");
-const VENDOR_OUT = path.join(VENDOR_DIR, "mongory.js");
 const DIST_DIR = path.join(ROOT_DIR, "dist");
+const ASSETS_DIR = path.join(DIST_DIR, "assets");
 
-const STATIC_ENTRIES = [
-  "index.html",
-  "assessment.html",
-  "menu.html",
-  "styles",
-  "data",
-  "js",
-  "vendor",
+const PAGES = [
+  { html: "index.html", entry: "js/home.js", bundle: "home.js" },
+  { html: "assessment.html", entry: "js/assessment.js", bundle: "assessment.js" },
+  { html: "menu.html", entry: "js/menu.js", bundle: "menu.js" },
 ];
 
-async function buildVendor() {
-  const pkgPath = path.join(ROOT_DIR, "node_modules", "mongory-js", "package.json");
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-  const entry = require.resolve("mongory-js", { paths: [ROOT_DIR] });
-
-  fs.mkdirSync(VENDOR_DIR, { recursive: true });
-
-  await esbuild.build({
-    entryPoints: [entry],
-    outfile: VENDOR_OUT,
-    bundle: true,
-    format: "iife",
-    globalName: "Mongory",
-    platform: "browser",
-    target: ["es2018"],
-    minify: true,
-    banner: {
-      js: `/*! mongory-js v${pkg.version} (${pkg.license || "MIT"} License) | Bundled via esbuild from node_modules/mongory-js */`,
-    },
-  });
-
-  const kb = (fs.statSync(VENDOR_OUT).size / 1024).toFixed(1);
-  console.log(`Built vendor/mongory.js (v${pkg.version}, ${kb} KB)`);
-}
-
-function buildDist() {
-  fs.rmSync(DIST_DIR, { recursive: true, force: true });
+function copyStaticAssets() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
+  fs.mkdirSync(ASSETS_DIR, { recursive: true });
 
-  for (const rel of STATIC_ENTRIES) {
-    const src = path.join(ROOT_DIR, rel);
-    const dst = path.join(DIST_DIR, rel);
-    fs.cpSync(src, dst, { recursive: true });
+  fs.cpSync(path.join(ROOT_DIR, "styles"), path.join(DIST_DIR, "styles"), { recursive: true });
+
+  for (const page of PAGES) {
+    const srcHtml = fs.readFileSync(path.join(ROOT_DIR, page.html), "utf8");
+    const rewritten = srcHtml
+      .replace(/\s*<script\s+type="importmap">[\s\S]*?<\/script>\s*/g, "\n  ")
+      .replace(
+        new RegExp(`<script\\s+type="module"\\s+src="\\./${page.entry.replace(".", "\\.")}"></script>`),
+        `<script src="./assets/${page.bundle}"></script>`
+      );
+    fs.writeFileSync(path.join(DIST_DIR, page.html), rewritten, "utf8");
   }
 
   // Prevent GitHub Pages from running Jekyll processing
   fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "");
-  console.log(`Built dist/ (${STATIC_ENTRIES.length} entries + .nojekyll)`);
 }
 
-async function main() {
-  const vendorOnly = process.argv.includes("--vendor-only");
-  await buildVendor();
-  if (!vendorOnly) {
-    buildDist();
+async function build() {
+  const watchMode = process.argv.includes("--watch");
+
+  fs.rmSync(DIST_DIR, { recursive: true, force: true });
+  copyStaticAssets();
+
+  const buildOptions = {
+    entryPoints: PAGES.map((p) => path.join(ROOT_DIR, p.entry)),
+    outdir: ASSETS_DIR,
+    bundle: true,
+    format: "iife",
+    platform: "browser",
+    target: ["es2018"],
+    minify: !watchMode,
+  };
+
+  if (watchMode) {
+    const ctx = await esbuild.context(buildOptions);
+    await ctx.watch();
+    console.log("Watching ES module entrypoints -> dist/assets/*.js ...");
+    return;
   }
+
+  await esbuild.build(buildOptions);
+
+  const sizes = PAGES.map((p) => {
+    const kb = (fs.statSync(path.join(ASSETS_DIR, p.bundle)).size / 1024).toFixed(1);
+    return `${p.bundle} (${kb} KB)`;
+  }).join(", ");
+  console.log(`Built dist/ from ES modules + node_modules: ${sizes}`);
 }
 
-main().catch((err) => {
+build().catch((err) => {
   console.error("Build failed:", err);
   process.exit(1);
 });

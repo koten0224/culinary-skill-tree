@@ -1,5 +1,8 @@
-(function (app) {
-  let compiledRegex = null;
+import { LEVELS } from "../data/skills.js";
+import { GLOSSARY } from "../data/glossary.js";
+import { store } from "./store.js";
+
+let compiledRegex = null;
   let termLookup = null;
   let popoverEl = null;
   let activeTrigger = null;
@@ -23,7 +26,7 @@
     termLookup = new Map();
     const tokens = [];
 
-    (app.GLOSSARY || []).forEach(entry => {
+    (GLOSSARY || []).forEach(entry => {
       termLookup.set(entry.term, entry);
       tokens.push(entry.term);
       (entry.aliases || []).forEach(alias => {
@@ -43,7 +46,7 @@
 
   function getCurrentSkills(overrideSkills) {
     if (overrideSkills && typeof overrideSkills === "object") return overrideSkills;
-    return (app.store && app.store.state && app.store.state.skills) || {};
+    return (store && store.state && store.state.skills) || {};
   }
 
   function isEntryUnfamiliar(entry, userSkills) {
@@ -52,13 +55,8 @@
     return (skills[entry.skill] || 0) < entry.level;
   }
 
-  function getEntry(termKey) {
-    ensureCompiled();
-    return (termLookup && termLookup.get(termKey)) || null;
-  }
-
   function getTermsBySkillLevel(skillId, level) {
-    return (app.GLOSSARY || []).filter(entry => entry.skill === skillId && entry.level === level);
+    return (GLOSSARY || []).filter(entry => entry.skill === skillId && entry.level === level);
   }
 
   /**
@@ -186,7 +184,7 @@
       isPinned = !!pin;
     }
     const pop = ensurePopover();
-    const levels = app.LEVELS || ["未入門", "入門", "初級", "中級", "高級", "大成"];
+    const levels = LEVELS || ["未入門", "入門", "初級", "中級", "高級", "大成"];
     const skills = getCurrentSkills();
 
     let skillMetaHtml = "";
@@ -306,8 +304,7 @@
 
   document.addEventListener("DOMContentLoaded", bindGlobalListeners);
 
-  app.glossary = {
-    getEntry,
+  export const glossary = {
     getTermsBySkillLevel,
     extractTermsFromText,
     analyzeDishGlossary,
@@ -315,4 +312,3 @@
     annotateText,
     hidePopover
   };
-})(window.CulinaryApp = window.CulinaryApp || {});

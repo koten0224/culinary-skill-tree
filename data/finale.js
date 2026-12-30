@@ -1,5 +1,4 @@
-(function (app) {
-  app.ULTIMATE_DISHES = [
+export const ULTIMATE_DISHES = [
   {
     "id": "special-ksbc",
     "tier": 6,
@@ -1007,7 +1006,3 @@
     "recipeUrl": "https://icook.tw/recipes/122394"
   }
 ];
-
-  // Backward-compatible alias
-  app.KAI_SHUI_BAI_CAI = app.ULTIMATE_DISHES[0];
-})(window.CulinaryApp = window.CulinaryApp || {});

@@ -35,7 +35,7 @@ jobs:
       - name: Verify data schema & validation rules
         run: npm run verify:schema
 
-      - name: Build vendor bundle & static site
+      - name: Build static site with esbuild
         run: npm run build
 
       - name: Setup Pages

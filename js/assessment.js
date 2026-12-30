@@ -1,17 +1,22 @@
-(function (app) {
-  let activeBranch = "all";
-  let showAllLevels = false;
-  const selectedLevelTab = {};
+import { BRANCHES, SKILLS, LEVELS, PROMO_RULES } from "../data/skills.js";
+import { store } from "./store.js";
+import { mongoryHelpers } from "./mongory-helpers.js";
+import { glossary } from "./glossary.js";
+import { common } from "./common.js";
+import { quiz } from "./quiz.js";
 
-  function getSelectedTabForSkill(skillId) {
-    if (selectedLevelTab[skillId]) return selectedLevelTab[skillId];
-    const cur = app.store.state.skills[skillId] || 0;
-    return Math.min(cur + 1, 5);
-  }
+let activeBranch = "all";
+let showAllLevels = false;
+const selectedLevelTab = {};
 
-  function renderToolbar() {
-    const { BRANCHES, SKILLS } = app;
-    const branchWrap = document.getElementById("branchChips");
+function getSelectedTabForSkill(skillId) {
+  if (selectedLevelTab[skillId]) return selectedLevelTab[skillId];
+  const cur = store.state.skills[skillId] || 0;
+  return Math.min(cur + 1, 5);
+}
+
+function renderToolbar() {
+  const branchWrap = document.getElementById("branchChips");
     const options = [
       { id: "all", label: `全部領域（${SKILLS.length}）` },
       ...BRANCHES.map(b => ({
@@ -41,7 +46,6 @@
     const el = document.getElementById("practiceGuideBanner");
     if (!el || !planList) return;
 
-    const { LEVELS } = app;
     const topPlans = planList.filter(p => p.practiceCount > 0 && p.curLv < 5).slice(0, 3);
 
     if (topPlans.length === 0) {
@@ -81,7 +85,6 @@
   }
 
   function renderLevelPanel(skill, lv) {
-    const { LEVELS, store, mongoryHelpers } = app;
     const cur = store.state.skills[skill.id] || 0;
     const items = skill.checks[lv] || [];
     const promoEval = mongoryHelpers.evaluatePromotionChecks(skill, lv);
@@ -89,7 +92,7 @@
     const allChecked = promoEval.eligible;
     const reached = cur >= lv;
 
-    const levelTerms = app.glossary ? app.glossary.getTermsBySkillLevel(skill.id, lv) : [];
+    const levelTerms = glossary ? glossary.getTermsBySkillLevel(skill.id, lv) : [];
     const termsHtml = levelTerms.length
       ? `
         <div class="criteria-terms-row" data-level-terms="${skill.id}:${lv}">
@@ -121,7 +124,7 @@
                  ${allChecked ? `符合資格・晉升${LEVELS[lv]}` : `設為${LEVELS[lv]}`}
                </button>`}
         </div>
-        <div class="criteria-def"><strong>能力定義：</strong>${app.glossary ? app.glossary.annotateText(skill.levels[lv - 1]) : skill.levels[lv - 1]}</div>
+        <div class="criteria-def"><strong>能力定義：</strong>${glossary ? glossary.annotateText(skill.levels[lv - 1]) : skill.levels[lv - 1]}</div>
         ${termsHtml}
         <div>
           ${items.map((text, idx) => {
@@ -130,7 +133,7 @@
             return `
               <label class="promo-check-item">
                 <input type="checkbox" data-action="toggle-check" data-key="${key}" ${checked ? "checked" : ""} />
-                <span>${app.glossary ? app.glossary.annotateText(text) : text}</span>
+                <span>${glossary ? glossary.annotateText(text) : text}</span>
               </label>
             `;
           }).join("")}
@@ -140,7 +143,6 @@
   }
 
   function renderAssessmentList(planBySkill) {
-    const { BRANCHES, SKILLS, LEVELS, store } = app;
     const container = document.getElementById("assessmentContainer");
 
     const branchesToShow = activeBranch === "all"
@@ -232,7 +234,7 @@
     el.innerHTML = `
       <strong>各階晉升通用判定原則：</strong>
       <ul>
-        ${app.PROMO_RULES.map(r => `<li>${r}</li>`).join("")}
+        ${PROMO_RULES.map(r => `<li>${r}</li>`).join("")}
       </ul>
     `;
   }
@@ -240,10 +242,10 @@
   let cachedPlanMap = {};
 
   function renderAll() {
-    app.common.renderTopNav("assessment");
-    app.common.renderHeroStats("heroStats");
+    common.renderTopNav("assessment");
+    common.renderHeroStats("heroStats");
     renderRules();
-    const planList = app.mongoryHelpers.buildSkillPracticePlan();
+    const planList = mongoryHelpers.buildSkillPracticePlan();
     cachedPlanMap = {};
     planList.forEach(item => { cachedPlanMap[item.skillId] = item; });
     renderPracticeGuideBanner(planList);
@@ -252,8 +254,6 @@
   }
 
   function bindEvents() {
-    const { store } = app;
-
     document.addEventListener("click", (e) => {
       const target = e.target.closest("[data-action]");
       if (!target) return;
@@ -286,11 +286,11 @@
       } else if (action === "preset") {
         const lv = Number(target.dataset.lv);
         store.applyPreset(lv);
-        app.SKILLS.forEach(s => { selectedLevelTab[s.id] = Math.min(lv + 1, 5); });
+        SKILLS.forEach(s => { selectedLevelTab[s.id] = Math.min(lv + 1, 5); });
         renderAll();
       } else if (action === "reset") {
         store.resetAll();
-        app.SKILLS.forEach(s => { selectedLevelTab[s.id] = 1; });
+        SKILLS.forEach(s => { selectedLevelTab[s.id] = 1; });
         renderAll();
       }
     });
@@ -304,19 +304,18 @@
     });
   }
 
+  globalThis.__CULINARY_TEST__ = { SKILLS, quiz };
+
   document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
     renderAll();
-    if (app.quiz) {
-      app.quiz.init({
-        onSkillsChange(newSkills) {
-          app.SKILLS.forEach(s => {
-            const lv = (newSkills && newSkills[s.id]) || 0;
-            selectedLevelTab[s.id] = Math.min(lv + 1, 5);
-          });
-          renderAll();
-        }
-      });
-    }
+    quiz.init({
+      onSkillsChange(newSkills) {
+        SKILLS.forEach(s => {
+          const lv = (newSkills && newSkills[s.id]) || 0;
+          selectedLevelTab[s.id] = Math.min(lv + 1, 5);
+        });
+        renderAll();
+      }
+    });
   });
-})(window.CulinaryApp = window.CulinaryApp || {});

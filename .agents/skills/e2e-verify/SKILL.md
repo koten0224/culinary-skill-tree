@@ -8,58 +8,29 @@ description: >-
 
 # 自動驗證（Automated Verification）
 
-在變更資料、頁面互動、樣式或測試後，依序執行靜態資料檢查與 Playwright Headless E2E 測試，確保專案在零建置 `file://` 環境與手機版皆零錯誤。
+在變更資料、頁面互動、樣式或測試後，依序執行靜態資料檢查與 Playwright Headless E2E 測試，確保建置產物、資料規則與手機版皆零錯誤。
 
 ## 步驟
 
-### 1. 資料結構完整性檢查
+### 1. 資料結構與守門規則檢查
 
-執行以下 Node 單行驗證腳本，檢查 `data/skills.js`、`data/dishes.js`、`data/finale.js` 的語法、Schema 與參照一致性（完全在沙盒內執行）：
-
-```bash
-node -e '
-const fs = require("fs"), vm = require("vm"), assert = require("assert");
-const ctx = { window: {} };
-vm.createContext(ctx);
-for (const f of ["data/skills.js", "data/dishes.js", "data/finale.js"]) {
-  vm.runInContext(fs.readFileSync(f, "utf8"), ctx);
-}
-const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES } = ctx.window.CulinaryApp;
-const validSkills = new Set(SKILLS.map(s => s.id));
-const validTags = new Set(DISH_TAGS);
-const all = [...DISHES, ...ULTIMATE_DISHES];
-const ids = new Set();
-
-for (const d of all) {
-  assert(d.id && !ids.has(d.id), `Duplicate or missing id: ${d.id}`);
-  ids.add(d.id);
-  assert(Number.isInteger(d.tier) && d.tier >= 1 && d.tier <= 6, `Bad tier: ${d.id}`);
-  assert(typeof d.recipeUrl === "string" && d.recipeUrl.startsWith("https://"), `Bad URL: ${d.id}`);
-  assert(Array.isArray(d.tags) && d.tags.length > 0, `Missing tags: ${d.id}`);
-  for (const t of d.tags) assert(validTags.has(t), `Unknown tag "${t}" on ${d.id}`);
-  for (const [sk, lv] of Object.entries(d.reqs)) {
-    assert(validSkills.has(sk), `Unknown skill "${sk}" on ${d.id}`);
-    assert(Number.isInteger(lv) && lv >= 1 && lv <= 5, `Bad level ${lv} on ${d.id}.${sk}`);
-    if (d.tier <= 5) assert(lv <= d.tier, `Req ${sk}:${lv} exceeds tier ${d.tier} on ${d.id}`);
-  }
-  if (d.isLazy) assert(d.tags.includes("懶人簡化"), `Lazy dish missing 懶人簡化 tag: ${d.id}`);
-  if (d.tier === 6) {
-    assert(Array.isArray(d.stages) && d.stages.length === 3, `Ultimate needs 3 stages: ${d.id}`);
-    assert(Array.isArray(d.reqDetails) && d.reqDetails.length > 0, `Ultimate needs reqDetails: ${d.id}`);
-  }
-}
-const lazyCount = DISHES.filter(d => d.isLazy).length;
-console.log(`SCHEMA OK: total=${all.length} (standard=${DISHES.length - lazyCount}, lazy=${lazyCount}, ultimate=${ULTIMATE_DISHES.length})`);
-'
-```
-
-### 2. 執行 Playwright Headless E2E 測試（動態不變量驗證）
-
-[tests/interactive.test.js](../../../tests/interactive.test.js) 會於執行時動態讀取資料檔計算期望值（增刪料理無須手動修改斷言常數），在專案根目錄執行（預設於沙盒內即可執行，無需開啟網路）：
+執行 npm 驗證腳本，檢查 `data/skills.js`、`data/dishes.js`、`data/finale.js`、`data/achievements.js`、`data/glossary.js` 與 `data/validation-rules.json`（完全在沙盒內執行）：
 
 ```bash
-node tests/interactive.test.js
+npm run verify:schema
 ```
+
+確認輸出 `SCHEMA OK: total=...` 且結束碼為 `0`。
+
+### 2. 執行建置與 Playwright Headless E2E 測試（動態不變量驗證）
+
+[tests/interactive.test.js](../../../tests/interactive.test.js) 會於執行時動態讀取資料檔計算期望值（增刪料理無須手動修改斷言常數），在專案根目錄執行：
+
+```bash
+npm test
+```
+
+（若已先建置過 `vendor/mongory.js`，也可直接執行 `node tests/interactive.test.js`。）
 
 確認所有測項皆輸出 `PASS:` 且摘要為 `Summary: N/N passed`、結束碼為 `0`。測試涵蓋：
 1. 首頁儀表板、雙子頁入口、無 Console / Page 錯誤

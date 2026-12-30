@@ -136,7 +136,7 @@ def run_shared_mongory_rules(entries):
     if not rules:
         return []
 
-    # Try native mongory-py first if installed; otherwise execute the exact same JSON rules via vendor/mongory.js
+    # Try native mongory-py first if installed; otherwise execute the exact same JSON rules via node_modules/mongory-js (fallback: vendor/mongory.js)
     try:
         import mongory  # type: ignore
         violations = []
@@ -149,12 +149,18 @@ def run_shared_mongory_rules(entries):
     except Exception:
         pass
 
-    if not VENDOR_MONGORY_PATH.exists():
+    node_pkg_exists = (ROOT_DIR / "node_modules" / "mongory-js").exists()
+    if not node_pkg_exists and not VENDOR_MONGORY_PATH.exists():
         return []
 
     script = r"""
     const fs = require("fs");
-    const Mongory = require(process.argv[1]);
+    let Mongory;
+    try {
+      Mongory = require("mongory-js");
+    } catch {
+      Mongory = require(process.argv[1]);
+    }
     const rules = JSON.parse(fs.readFileSync(process.argv[2], "utf8")).rules || [];
     const entries = JSON.parse(fs.readFileSync(0, "utf8"));
     const violations = [];
@@ -169,6 +175,7 @@ def run_shared_mongory_rules(entries):
     """
     out = subprocess.check_output(
         ["node", "-e", script, str(VENDOR_MONGORY_PATH), str(VALIDATION_RULES_PATH)],
+        cwd=str(ROOT_DIR),
         input=json.dumps(entries, ensure_ascii=False),
         text=True,
     )

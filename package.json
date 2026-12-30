@@ -1,0 +1,22 @@
+{
+  "name": "culinary-skill-tree",
+  "version": "1.0.0",
+  "private": true,
+  "description": "互動式廚藝技能樹與六階里程碑料理圖鑑",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:vendor": "node scripts/build.js --vendor-only",
+    "build": "node scripts/build.js",
+    "verify:schema": "node scripts/verify-schema.js",
+    "test": "npm run build:vendor && node tests/interactive.test.js",
+    "serve": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "mongory-js": "^0.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

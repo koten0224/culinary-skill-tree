@@ -103,9 +103,13 @@ async function getNormalizedText(locator) {
 
 async function runTests() {
   const rootDir = path.resolve(__dirname, "..");
+  const vendorMongoryPath = path.join(rootDir, "vendor", "mongory.js");
+  if (!fs.existsSync(vendorMongoryPath)) {
+    throw new Error("Missing vendor/mongory.js. Run `npm run build:vendor` first.");
+  }
   const homeUrl = pathToFileURL(path.join(rootDir, "index.html")).href;
   const metrics = loadDatasetMetrics(rootDir);
-  const Mongory = require(path.join(rootDir, "vendor", "mongory.js"));
+  const Mongory = require("mongory-js");
   const PAGE_SIZE = 30;
 
   const browser = await chromium.launch({ headless: true });

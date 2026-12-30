@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DISHES_JS_PATH = ROOT_DIR / "data" / "dishes.js"
 VALIDATION_RULES_PATH = ROOT_DIR / "data" / "validation-rules.json"
+VENDOR_MONGORY_PATH = ROOT_DIR / "vendor" / "mongory.js"
 
 SKILL_ORDER = ["刀工", "備料", "火候", "煎炒", "蒸燉", "炸烤", "調味", "湯汁", "塑形", "統籌"]
 VALID_SKILLS = set(SKILL_ORDER)
@@ -38,24 +39,31 @@ NON_DISH_TITLE_PATTERNS = [
 
 def load_existing_data():
     script = r"""
-    import path from "path";
-    import { pathToFileURL } from "url";
+    const fs = require('fs'), vm = require('vm'), path = require('path');
     const root = process.argv[1];
-    const [{ DISH_TAGS, TIER_META, DISHES }, { ULTIMATE_DISHES }] = await Promise.all([
-      import(pathToFileURL(path.join(root, "data/dishes.js")).href),
-      import(pathToFileURL(path.join(root, "data/finale.js")).href),
-    ]);
-    console.log(JSON.stringify({ DISH_TAGS, TIER_META, DISHES, ULTIMATE_DISHES }));
+    const ctx = { window: {} };
+    vm.createContext(ctx);
+    for (const f of ['data/skills.js', 'data/dishes.js', 'data/finale.js']) {
+      vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
+    }
+    console.log(JSON.stringify({
+      DISH_TAGS: ctx.window.CulinaryApp.DISH_TAGS,
+      TIER_META: ctx.window.CulinaryApp.TIER_META,
+      DISHES: ctx.window.CulinaryApp.DISHES,
+      ULTIMATE_DISHES: ctx.window.CulinaryApp.ULTIMATE_DISHES
+    }));
     """
-    out = subprocess.check_output(["node", "--input-type=module", "-e", script, str(ROOT_DIR)], text=True)
+    out = subprocess.check_output(["node", "-e", script, str(ROOT_DIR)], text=True)
     return json.loads(out)
 
 
 def serialize_dishes_js(dish_tags, tier_meta, dishes):
     return (
-        f"export const DISH_TAGS = {json.dumps(dish_tags, ensure_ascii=False, indent=2)};\n\n"
-        f"export const TIER_META = {json.dumps(tier_meta, ensure_ascii=False, indent=2)};\n\n"
-        f"export const DISHES = {json.dumps(dishes, ensure_ascii=False, indent=2)};\n"
+        "(function (app) {\n"
+        f"  app.DISH_TAGS = {json.dumps(dish_tags, ensure_ascii=False, indent=2)};\n\n"
+        f"  app.TIER_META = {json.dumps(tier_meta, ensure_ascii=False, indent=2)};\n\n"
+        f"  app.DISHES = {json.dumps(dishes, ensure_ascii=False, indent=2)};\n"
+        "})(window.CulinaryApp = window.CulinaryApp || {});\n"
     )
 
 
@@ -128,7 +136,7 @@ def run_shared_mongory_rules(entries):
     if not rules:
         return []
 
-    # Try native mongory-py first if installed; otherwise execute the exact same JSON rules via node_modules/mongory-js
+    # Try native mongory-py first if installed; otherwise execute the exact same JSON rules via node_modules/mongory-js (fallback: vendor/mongory.js)
     try:
         import mongory  # type: ignore
         violations = []
@@ -142,17 +150,22 @@ def run_shared_mongory_rules(entries):
         pass
 
     node_pkg_exists = (ROOT_DIR / "node_modules" / "mongory-js").exists()
-    if not node_pkg_exists:
+    if not node_pkg_exists and not VENDOR_MONGORY_PATH.exists():
         return []
 
     script = r"""
-    import fs from "fs";
-    import { mongory } from "mongory-js";
-    const rules = JSON.parse(fs.readFileSync(process.argv[1], "utf8")).rules || [];
+    const fs = require("fs");
+    let Mongory;
+    try {
+      Mongory = require("mongory-js");
+    } catch {
+      Mongory = require(process.argv[1]);
+    }
+    const rules = JSON.parse(fs.readFileSync(process.argv[2], "utf8")).rules || [];
     const entries = JSON.parse(fs.readFileSync(0, "utf8"));
     const violations = [];
     for (const r of rules) {
-      const m = mongory.compile(r.condition);
+      const m = Mongory.mongory.compile(r.condition);
       const bad = entries.filter(d => m.match(d));
       if (bad.length > 0) {
         violations.push(`Mongory rule '${r.id}' matched ${bad.length} dishes (e.g. ${bad[0].id || bad[0].name})`);
@@ -161,7 +174,7 @@ def run_shared_mongory_rules(entries):
     console.log(JSON.stringify(violations));
     """
     out = subprocess.check_output(
-        ["node", "--input-type=module", "-e", script, str(VALIDATION_RULES_PATH)],
+        ["node", "-e", script, str(VENDOR_MONGORY_PATH), str(VALIDATION_RULES_PATH)],
         cwd=str(ROOT_DIR),
         input=json.dumps(entries, ensure_ascii=False),
         text=True,

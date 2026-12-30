@@ -1,17 +1,9 @@
-import assert from "assert";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath, pathToFileURL } from "url";
-import { createRequire } from "module";
-import * as Mongory from "mongory-js";
-import { SKILLS } from "../data/skills.js";
-import { DISH_TAGS, DISHES } from "../data/dishes.js";
-import { ULTIMATE_DISHES } from "../data/finale.js";
-import { ACHIEVEMENTS } from "../data/achievements.js";
-import { GLOSSARY } from "../data/glossary.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(import.meta.url);
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const { pathToFileURL } = require("url");
+const { createRequire } = require("module");
 
 function loadPlaywright() {
   try {
@@ -23,7 +15,13 @@ function loadPlaywright() {
   }
 }
 
-function loadDatasetMetrics() {
+function loadDatasetMetrics(rootDir) {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  for (const rel of ["data/skills.js", "data/dishes.js", "data/finale.js", "data/achievements.js", "data/glossary.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(rootDir, rel), "utf8"), ctx);
+  }
+  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES, ACHIEVEMENTS, GLOSSARY } = ctx.window.CulinaryApp;
   const allDishes = [...DISHES, ...ULTIMATE_DISHES];
   const maxSkillSum = SKILLS.length * 5;
   const lv0StretchCount = allDishes.filter(d => Object.values(d.reqs).every(v => v <= 1)).length;
@@ -105,13 +103,13 @@ async function getNormalizedText(locator) {
 
 async function runTests() {
   const rootDir = path.resolve(__dirname, "..");
-  const distDir = path.join(rootDir, "dist");
-  const homePath = path.join(distDir, "index.html");
-  if (!fs.existsSync(homePath)) {
-    throw new Error("Missing dist/index.html. Run `npm run build` first.");
+  const vendorMongoryPath = path.join(rootDir, "vendor", "mongory.js");
+  if (!fs.existsSync(vendorMongoryPath)) {
+    throw new Error("Missing vendor/mongory.js. Run `npm run build:vendor` first.");
   }
-  const homeUrl = pathToFileURL(homePath).href;
-  const metrics = loadDatasetMetrics();
+  const homeUrl = pathToFileURL(path.join(rootDir, "index.html")).href;
+  const metrics = loadDatasetMetrics(rootDir);
+  const Mongory = require("mongory-js");
   const PAGE_SIZE = 30;
 
   const browser = await chromium.launch({ headless: true });
@@ -243,7 +241,7 @@ async function runTests() {
 
       // Verify stratified progressive ordering: 0..9 all Band 1, 10..19 all Band 2, 20..29 all Band 3
       const samplingCheck = await page.evaluate(() => {
-        const qs = globalThis.__CULINARY_TEST__.quiz.state.questions;
+        const qs = window.CulinaryApp.quiz.state.questions;
         const bySkill = {};
         for (const q of qs) {
           bySkill[q.skill] = bySkill[q.skill] || [];
@@ -329,12 +327,12 @@ async function runTests() {
       const edgeCheck = await page.evaluate(() => {
         const zeroSkills = {};
         const maxSkills = {};
-        for (const s of globalThis.__CULINARY_TEST__.SKILLS) {
+        for (const s of window.CulinaryApp.SKILLS) {
           zeroSkills[s.id] = 0;
           maxSkills[s.id] = 5;
         }
-        const z = globalThis.__CULINARY_TEST__.quiz.recommendDishes(zeroSkills);
-        const m = globalThis.__CULINARY_TEST__.quiz.recommendDishes(maxSkills);
+        const z = window.CulinaryApp.quiz.recommendDishes(zeroSkills);
+        const m = window.CulinaryApp.quiz.recommendDishes(maxSkills);
         return {
           zSuit: z.suitable.length,
           zStr: z.stretch.length,
@@ -476,7 +474,7 @@ async function runTests() {
 
       // Direct URL ?q=... deep-link check still works silently behind the scenes
       const deepQ = encodeURIComponent(JSON.stringify({ skillCount: { $lte: 3 }, "dish.tier": { $gte: 2 }, "dish.isLazy": { $ne: true } }));
-      await page.goto(pathToFileURL(path.join(distDir, "menu.html")).href + "?q=" + deepQ, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(rootDir, "menu.html")).href + "?q=" + deepQ, { waitUntil: "networkidle" });
       assert.strictEqual(
         Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
         metrics.minimalCraftCount
@@ -536,7 +534,7 @@ async function runTests() {
     await test("7. 三個頁面於行動版視窗（390x844）皆無水平溢位破版（含術語提示框開啟）", async () => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const file of ["index.html", "assessment.html", "menu.html"]) {
-        await page.goto(pathToFileURL(path.join(distDir, file)).href, { waitUntil: "networkidle" });
+        await page.goto(pathToFileURL(path.join(rootDir, file)).href, { waitUntil: "networkidle" });
         await page.waitForTimeout(120);
         if (file === "menu.html") {
           const term = page.locator(".dish-analysis .glossary-term").first();

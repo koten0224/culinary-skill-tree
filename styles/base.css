@@ -160,9 +160,15 @@ main {
 
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 22px;
+}
+
+@media (max-width: 900px) {
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .stat-box {
@@ -294,4 +300,43 @@ footer {
   font-size: 13px;
   border-top: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 560px) {
+  .top-nav-inner {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    padding: 6px 11px;
+  }
+
+  .hero {
+    padding: 28px 14px 24px;
+  }
+
+  .hero.hero-compact {
+    padding: 22px 14px 20px;
+  }
+
+  .hero-stats {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .stat-box {
+    padding: 11px 12px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .container {
+    padding: 20px 14px 48px;
+  }
 }

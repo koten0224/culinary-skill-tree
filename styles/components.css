@@ -215,7 +215,7 @@
 .filter-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
 }
 
@@ -224,6 +224,7 @@
   font-weight: 700;
   color: var(--ink-light);
   min-width: 72px;
+  padding-top: 6px;
 }
 
 .chip-wrap {
@@ -269,7 +270,7 @@
 
 .search-input {
   flex: 1;
-  min-width: 220px;
+  min-width: min(100%, 220px);
   padding: 8px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
@@ -583,6 +584,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
   transition: all 0.2s;
 }
 
@@ -622,6 +624,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .dish-num {
@@ -635,6 +639,7 @@
   font-size: 17px;
   font-weight: 700;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .dish-actions {
@@ -642,7 +647,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  max-width: 100%;
 }
 
 .status-tag {
@@ -801,10 +807,13 @@
   color: #265d8c;
   background: #eff6fc;
   border: 1px solid #bfd7ec;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 7px;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
   transition: all 0.15s;
 }
 
@@ -889,6 +898,21 @@
 @media (max-width: 820px) {
   .finale-stages {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-dialog {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .portal-card {
+    padding: 18px;
   }
 }
 
@@ -1109,8 +1133,12 @@
 
 .mongory-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 14px;
+}
+
+.mongory-grid > * {
+  min-width: 0;
 }
 
 .mongory-subhead {
@@ -1255,7 +1283,7 @@
 /* Achievements Grid on Home Page */
 .achievements-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 14px;
 }
 
@@ -1351,7 +1379,7 @@
 
 .practice-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 10px;
 }
 

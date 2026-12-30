@@ -1,6 +1,7 @@
 (function (app) {
   const QUIZ_LENGTH = 30;
   const REC_COUNT = 5;
+  const PASS_THRESHOLD = 2; // Score >= 2 ("穩定完成") unlocks the next difficulty band for that skill
 
   const state = {
     phase: "idle", // "idle" | "taking" | "result"
@@ -10,8 +11,9 @@
     currentIndex: 0,
     previousSkills: null,
     appliedToStore: false,
-    result: null, // { skills, details, totalPoints, avgLevel, suitable, stretch, suitableNote, stretchNote }
-    validationHint: ""
+    result: null, // { skills, details, totalPoints, avgLevel, suitable, stretch, suitableNote, stretchNote, answeredCount, skippedCount }
+    validationHint: "",
+    skipNotice: ""
   };
 
   let onSkillsChangeCallback = null;
@@ -26,29 +28,116 @@
   }
 
   /**
-   * Randomly draw 30 balanced questions: 10 canonical skills × 3 difficulty bands (1 each),
-   * then shuffle presentation order.
+   * Randomly draw 30 balanced questions (10 canonical skills × 3 difficulty bands, 1 each),
+   * ordered progressively by band (Band 1 -> Band 2 -> Band 3) with skills shuffled within each band.
    */
   function generateRandomQuiz() {
     const bank = app.QUIZ_BANK || [];
-    const selected = [];
+    const ordered = [];
 
-    for (const skill of app.SKILLS) {
-      for (const band of [1, 2, 3]) {
+    for (const band of [1, 2, 3]) {
+      const bandQuestions = [];
+      for (const skill of app.SKILLS) {
         const pool = bank.filter(q => q.skill === skill.id && q.band === band);
         if (pool.length > 0) {
           const picked = pool[Math.floor(Math.random() * pool.length)];
-          selected.push(picked);
+          bandQuestions.push(picked);
         }
+      }
+      ordered.push(...shuffleArray(bandQuestions));
+    }
+
+    return ordered;
+  }
+
+  /**
+   * Determine whether a question is auto-skipped because an earlier band of the same skill
+   * did not reach PASS_THRESHOLD (< 2).
+   */
+  function isQuestionSkipped(q, questions, answers) {
+    if (!q || q.band <= 1) return false;
+    const qs = questions || state.questions;
+    const ans = answers || state.answers;
+
+    const b1 = qs.find(item => item.skill === q.skill && item.band === 1);
+    if (b1 && ans[b1.id] !== undefined && Number(ans[b1.id]) < PASS_THRESHOLD) {
+      return true;
+    }
+
+    if (q.band >= 3) {
+      const b2 = qs.find(item => item.skill === q.skill && item.band === 2);
+      if (b2 && ans[b2.id] !== undefined && Number(ans[b2.id]) < PASS_THRESHOLD) {
+        return true;
       }
     }
 
-    return shuffleArray(selected);
+    return false;
+  }
+
+  function getQuizProgress(questions, answers) {
+    const qs = questions || state.questions;
+    const ans = answers || state.answers;
+    let activeTotal = 0;
+    let answeredCount = 0;
+    let skippedCount = 0;
+
+    for (const q of qs) {
+      if (isQuestionSkipped(q, qs, ans)) {
+        skippedCount += 1;
+      } else {
+        activeTotal += 1;
+        if (ans[q.id] !== undefined) answeredCount += 1;
+      }
+    }
+
+    return {
+      activeTotal,
+      answeredCount,
+      skippedCount,
+      remainingCount: Math.max(0, activeTotal - answeredCount),
+      allDone: activeTotal > 0 && answeredCount === activeTotal
+    };
+  }
+
+  function findNextActiveIndex(fromIdx, direction) {
+    const qs = state.questions;
+    if (direction >= 0) {
+      for (let i = fromIdx; i < qs.length; i++) {
+        if (!isQuestionSkipped(qs[i], qs, state.answers)) return i;
+      }
+    } else {
+      for (let i = fromIdx; i >= 0; i--) {
+        if (!isQuestionSkipped(qs[i], qs, state.answers)) return i;
+      }
+    }
+    return -1;
+  }
+
+  function findNextUnansweredActiveIndex(afterIdx) {
+    const qs = state.questions;
+    for (let i = afterIdx + 1; i < qs.length; i++) {
+      const q = qs[i];
+      if (!isQuestionSkipped(q, qs, state.answers) && state.answers[q.id] === undefined) {
+        return i;
+      }
+    }
+    for (let i = 0; i <= afterIdx && i < qs.length; i++) {
+      const q = qs[i];
+      if (!isQuestionSkipped(q, qs, state.answers) && state.answers[q.id] === undefined) {
+        return i;
+      }
+    }
+    return -1;
   }
 
   /**
    * Compute Lv.0..Lv.5 for each of the 10 canonical skills from its 3 band answers (0..3 each).
-   * Includes foundation consistency caps so skipping lower bands cannot inflate higher tiers.
+   * Auto-skipped higher bands are treated as 0 and align strictly with progressive mastery tiers:
+   * - Band 1 == 0              -> Lv.0 (未入門)
+   * - Band 1 == 1              -> Lv.1 (入門)
+   * - Band 1 >= 2 & Band 2 < 2 -> Lv.2 (初級)
+   * - Band 1 >= 2 & Band 2 >= 2 & Band 3 < 2 -> Lv.3 (中級)
+   * - Band 1 >= 2 & Band 2 >= 2 & Band 3 >= 2 -> Lv.4 (高級), or Lv.5 (大成) when Band 3 == 3 & sum >= 8
    */
   function computeSkillLevels(questions, answers) {
     const skills = {};
@@ -58,9 +147,15 @@
     for (const s of app.SKILLS) {
       const qs = questions.filter(q => q.skill === s.id);
       const bandScores = { 1: 0, 2: 0, 3: 0 };
+      const skippedBands = [];
       qs.forEach(q => {
-        const val = Number(answers[q.id]);
-        bandScores[q.band] = Number.isFinite(val) ? val : 0;
+        if (isQuestionSkipped(q, questions, answers)) {
+          bandScores[q.band] = 0;
+          skippedBands.push(q.band);
+        } else {
+          const val = Number(answers[q.id]);
+          bandScores[q.band] = Number.isFinite(val) ? val : 0;
+        }
       });
 
       const b1 = bandScores[1];
@@ -69,17 +164,19 @@
       const sum = b1 + b2 + b3; // 0..9
 
       let level = 0;
-      if (sum <= 1) level = 0;
-      else if (sum === 2) level = 1;
-      else if (sum <= 4) level = 2;
-      else if (sum <= 6) level = 3;
-      else if (sum <= 8) level = 4;
-      else level = 5;
-
-      // Foundation consistency caps
-      if (b1 === 0) level = Math.min(level, 1);
-      if (b2 === 0) level = Math.min(level, 2);
-      if (b3 === 0) level = Math.min(level, 3);
+      if (b1 === 0) {
+        level = 0;
+      } else if (b1 < PASS_THRESHOLD) {
+        level = 1;
+      } else if (b2 < PASS_THRESHOLD) {
+        level = 2;
+      } else if (b3 < PASS_THRESHOLD) {
+        level = 3;
+      } else if (b3 === 3 && sum >= 8) {
+        level = 5;
+      } else {
+        level = 4;
+      }
 
       skills[s.id] = level;
       totalPoints += level;
@@ -87,6 +184,7 @@
         skillId: s.id,
         icon: s.icon,
         bandScores,
+        skippedBands,
         rawSum: sum,
         level
       });
@@ -343,15 +441,18 @@
     state.currentIndex = 0;
     state.phase = "taking";
     state.validationHint = "";
+    state.skipNotice = "";
     render();
     scrollToQuiz();
   }
 
   function submitQuiz() {
-    const unansweredIdx = state.questions.findIndex(q => state.answers[q.id] === undefined);
+    const unansweredIdx = state.questions.findIndex(
+      q => !isQuestionSkipped(q, state.questions, state.answers) && state.answers[q.id] === undefined
+    );
     if (unansweredIdx !== -1) {
-      const remaining = state.questions.filter(q => state.answers[q.id] === undefined).length;
-      state.validationHint = `還有 ${remaining} 題尚未作答，已為你跳至第 ${unansweredIdx + 1} 題。`;
+      const progress = getQuizProgress();
+      state.validationHint = `還有 ${progress.remainingCount} 題尚未作答，已為你跳至第 ${unansweredIdx + 1} 題。`;
       state.currentIndex = unansweredIdx;
       render();
       if (state.viewMode === "all") {
@@ -362,6 +463,7 @@
     }
 
     const prevSnapshot = { ...app.store.state.skills };
+    const progress = getQuizProgress();
     const evalResult = computeSkillLevels(state.questions, state.answers);
     applySkillsToStore(evalResult.skills);
     const recs = recommendDishes(evalResult.skills);
@@ -369,10 +471,13 @@
     state.result = {
       ...evalResult,
       beforeSkills: prevSnapshot,
+      answeredCount: progress.answeredCount,
+      skippedCount: progress.skippedCount,
       ...recs
     };
     state.phase = "result";
     state.validationHint = "";
+    state.skipNotice = "";
     render();
     scrollToQuiz();
   }
@@ -494,17 +599,18 @@
     return `
       <div class="quiz-launch-card" id="quizLaunchCard">
         <div class="quiz-launch-body">
-          <div class="quiz-kicker">30-QUESTION RANDOM SELF-ASSESSMENT · 快速定位廚藝等級</div>
-          <h2>30 題隨機廚藝自檢問卷</h2>
+          <div class="quiz-kicker">ADAPTIVE SELF-ASSESSMENT · 10～30 題分階適性自檢</div>
+          <h2>分階隨機廚藝自檢問卷（最多 30 題）</h2>
           <p>
             不確定自己的 10 項技能分別落在哪一階？系統從 <strong>${(app.QUIZ_BANK || []).length} 道實戰廚房情境題庫</strong>中，
-            針對 10 項核心技能各隨機抽取 3 題（基礎／進階／高階各 1 題，共 <strong>30 題</strong>）。
-            完成後自動換算各技能等級，並即時為你推薦 <strong>5 款適合料理</strong> 與 <strong>5 款升階挑戰料理</strong>。
+            依序從 <strong>基礎 → 進階 → 高階</strong> 隨機出題；若某技能在較低難度尚未達穩定（&lt; 2 分），
+            系統會<strong>自動略過該技能後續的高階題</strong>，省時不卡關（約 10～30 題）。完成後即時換算 10 項技能等級，
+            並推薦 <strong>5 款適合料理</strong> 與 <strong>5 款升階挑戰料理</strong>。
           </p>
         </div>
         <div class="quiz-launch-actions">
           <button type="button" class="btn btn-primary quiz-start-btn" data-quiz-action="start">
-            開始 30 題隨機自檢問卷 →
+            開始分階自檢問卷 →
           </button>
           ${hasLast ? `<button type="button" class="btn" data-quiz-action="show-result">查看上次測驗結果與推薦料理</button>` : ""}
         </div>
@@ -513,41 +619,67 @@
   }
 
   function renderTaking() {
-    const total = state.questions.length;
-    const answeredCount = state.questions.filter(q => state.answers[q.id] !== undefined).length;
-    const pct = total ? Math.round((answeredCount / total) * 100) : 0;
-    const allDone = answeredCount === total && total === QUIZ_LENGTH;
+    const progress = getQuizProgress();
+    const pct = progress.activeTotal ? Math.round((progress.answeredCount / progress.activeTotal) * 100) : 0;
+    const allDone = progress.allDone;
+
+    // Ensure currentIndex points to a non-skipped question
+    if (isQuestionSkipped(state.questions[state.currentIndex], state.questions, state.answers)) {
+      const nextValid = findNextActiveIndex(state.currentIndex, 1);
+      const prevValid = findNextActiveIndex(state.currentIndex, -1);
+      state.currentIndex = nextValid !== -1 ? nextValid : Math.max(0, prevValid);
+    }
+
+    const prevActiveIdx = findNextActiveIndex(state.currentIndex - 1, -1);
+    const nextActiveIdx = findNextActiveIndex(state.currentIndex + 1, 1);
 
     const navDots = state.questions.map((q, idx) => {
-      const answered = state.answers[q.id] !== undefined;
-      const isCur = state.viewMode === "single" && idx === state.currentIndex;
+      const skipped = isQuestionSkipped(q, state.questions, state.answers);
+      const answered = !skipped && state.answers[q.id] !== undefined;
+      const isCur = !skipped && state.viewMode === "single" && idx === state.currentIndex;
+      const bandShort = q.band === 1 ? "基礎" : (q.band === 2 ? "進階" : "高階");
+      const titleText = skipped
+        ? `第 ${idx + 1} 題（${q.skill}・${bandShort}：較低難度未達穩定，已自動略過）`
+        : `第 ${idx + 1} 題（${q.skill}・${bandShort}）`;
       return `
         <button type="button"
-          class="quiz-dot ${answered ? "answered" : ""} ${isCur ? "current" : ""}"
+          class="quiz-dot band-dot-${q.band} ${skipped ? "skipped" : ""} ${answered ? "answered" : ""} ${isCur ? "current" : ""}"
           data-quiz-action="jump"
           data-qidx="${idx}"
-          title="第 ${idx + 1} 題（${q.skill}）">
+          ${skipped ? "disabled" : ""}
+          title="${titleText}">
           ${idx + 1}
         </button>
       `;
     }).join("");
 
+    const activeCardsHtml = state.questions
+      .map((q, idx) => (isQuestionSkipped(q, state.questions, state.answers) ? "" : renderQuestionCard(q, idx)))
+      .join("");
+
     const bodyHtml = state.viewMode === "single"
       ? renderQuestionCard(state.questions[state.currentIndex], state.currentIndex)
-      : `<div class="quiz-all-list">${state.questions.map((q, idx) => renderQuestionCard(q, idx)).join("")}</div>`;
+      : `<div class="quiz-all-list">${activeCardsHtml}</div>`;
+
+    const skipBadgeHtml = progress.skippedCount > 0
+      ? `<span class="quiz-skip-pill">已智慧略過 ${progress.skippedCount} 題高階題</span>`
+      : "";
 
     return `
       <div class="quiz-panel" id="quizActivePanel">
         <div class="quiz-panel-head">
           <div>
-            <div class="quiz-kicker">30 題隨機廚藝自檢問卷 · 進行中</div>
-            <h3>已作答 ${answeredCount} / ${total} 題（${pct}%）</h3>
+            <div class="quiz-kicker">分階適性廚藝自檢問卷 · 基礎 → 進階 → 高階</div>
+            <h3>
+              已作答 ${progress.answeredCount} / ${progress.activeTotal} 題（${pct}%）
+              ${skipBadgeHtml}
+            </h3>
           </div>
           <div class="quiz-head-controls">
             <button type="button" class="btn btn-sm" data-quiz-action="toggle-view">
-              ${state.viewMode === "single" ? "一覽全部 30 題" : "切換單題專注模式"}
+              ${state.viewMode === "single" ? `一覽需作答題目（${progress.activeTotal} 題）` : "切換單題專注模式"}
             </button>
-            <button type="button" class="btn btn-sm" data-quiz-action="start">重新隨機抽 30 題</button>
+            <button type="button" class="btn btn-sm" data-quiz-action="start">重新隨機抽題</button>
             <button type="button" class="btn btn-sm" data-quiz-action="close">暫時收合</button>
           </div>
         </div>
@@ -558,6 +690,7 @@
 
         <div class="quiz-dots-bar" aria-label="題號導覽">${navDots}</div>
 
+        ${state.skipNotice ? `<div class="quiz-skip-notice" role="status">${state.skipNotice}</div>` : ""}
         ${state.validationHint ? `<div class="quiz-hint-alert" role="alert">${state.validationHint}</div>` : ""}
 
         ${bodyHtml}
@@ -565,14 +698,14 @@
         <div class="quiz-footer-bar">
           ${state.viewMode === "single" ? `
             <div class="quiz-step-nav">
-              <button type="button" class="btn" data-quiz-action="prev" ${state.currentIndex <= 0 ? "disabled" : ""}>← 上一題</button>
-              <button type="button" class="btn" data-quiz-action="next" ${state.currentIndex >= total - 1 ? "disabled" : ""}>下一題 →</button>
+              <button type="button" class="btn" data-quiz-action="prev" ${prevActiveIdx === -1 ? "disabled" : ""}>← 上一題</button>
+              <button type="button" class="btn" data-quiz-action="next" ${nextActiveIdx === -1 ? "disabled" : ""}>下一題 →</button>
             </div>
           ` : `<div></div>`}
           <button type="button"
             class="btn ${allDone ? "btn-primary" : "btn-dark"} quiz-submit-btn"
             data-quiz-action="submit">
-            ${allDone ? "完成問卷・查看技能診斷與 10 道推薦料理 →" : `提交問卷（尚餘 ${total - answeredCount} 題）`}
+            ${allDone ? "完成問卷・查看技能診斷與 10 道推薦料理 →" : `提交問卷（尚餘 ${progress.remainingCount} 題）`}
           </button>
         </div>
       </div>
@@ -609,7 +742,7 @@
       <div class="quiz-result-panel" id="quizResultPanel">
         <div class="quiz-result-head">
           <div>
-            <div class="quiz-kicker">ASSESSMENT COMPLETE · 30 題自檢完成</div>
+            <div class="quiz-kicker">ASSESSMENT COMPLETE · 實際作答 ${res.answeredCount || 30} 題${res.skippedCount ? `（略過 ${res.skippedCount} 題高階題）` : ""}</div>
             <h2>你的廚藝技能診斷結果：總和 ${res.totalPoints} / 50 階</h2>
             <p>
               ${state.appliedToStore
@@ -697,26 +830,44 @@
         const qid = btn.dataset.qid;
         const qidx = Number(btn.dataset.qidx);
         const score = Number(btn.dataset.score);
+        const answeredQ = state.questions[qidx];
         state.answers[qid] = score;
         state.validationHint = "";
 
-        if (state.viewMode === "single" && qidx < state.questions.length - 1) {
-          state.currentIndex = qidx + 1;
+        if (answeredQ && answeredQ.band < 3 && score < PASS_THRESHOLD) {
+          const skipText = answeredQ.band === 1 ? "進階與高階 2 題" : "高階 1 題";
+          state.skipNotice = `「${answeredQ.skill}」尚未達穩定門檻（< 2 分），已自動為你略過其${skipText}。`;
+        } else {
+          state.skipNotice = "";
+        }
+
+        if (state.viewMode === "single") {
+          const nextUnanswered = findNextUnansweredActiveIndex(qidx);
+          if (nextUnanswered !== -1) {
+            state.currentIndex = nextUnanswered;
+          }
         }
         render();
       } else if (action === "prev") {
-        if (state.currentIndex > 0) {
-          state.currentIndex -= 1;
+        const prevIdx = findNextActiveIndex(state.currentIndex - 1, -1);
+        if (prevIdx !== -1) {
+          state.currentIndex = prevIdx;
           render();
         }
       } else if (action === "next") {
-        if (state.currentIndex < state.questions.length - 1) {
-          state.currentIndex += 1;
+        const nextIdx = findNextActiveIndex(state.currentIndex + 1, 1);
+        if (nextIdx !== -1) {
+          state.currentIndex = nextIdx;
           render();
         }
       } else if (action === "jump") {
         const qidx = Number(btn.dataset.qidx);
-        if (Number.isFinite(qidx) && qidx >= 0 && qidx < state.questions.length) {
+        if (
+          Number.isFinite(qidx) &&
+          qidx >= 0 &&
+          qidx < state.questions.length &&
+          !isQuestionSkipped(state.questions[qidx], state.questions, state.answers)
+        ) {
           state.currentIndex = qidx;
           render();
           if (state.viewMode === "all") {
@@ -754,12 +905,15 @@
   app.quiz = {
     QUIZ_LENGTH,
     REC_COUNT,
+    PASS_THRESHOLD,
     state,
     init,
     render,
     startQuiz,
     submitQuiz,
     generateRandomQuiz,
+    isQuestionSkipped,
+    getQuizProgress,
     computeSkillLevels,
     recommendDishes
   };

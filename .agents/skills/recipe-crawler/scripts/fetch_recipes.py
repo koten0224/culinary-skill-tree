@@ -136,19 +136,18 @@ def load_existing_menu():
     if not dishes_js.exists():
         return set(), set()
     script = r"""
-    const fs = require('fs'), vm = require('vm'), path = require('path');
+    import path from "path";
+    import { pathToFileURL } from "url";
     const root = process.argv[1];
-    const ctx = { window: {} };
-    vm.createContext(ctx);
-    for (const f of ['data/skills.js', 'data/dishes.js', 'data/finale.js']) {
-      const p = path.join(root, f);
-      if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, 'utf8'), ctx);
-    }
-    const all = [...(ctx.window.CulinaryApp.DISHES || []), ...(ctx.window.CulinaryApp.ULTIMATE_DISHES || [])];
+    const [{ DISHES }, { ULTIMATE_DISHES }] = await Promise.all([
+      import(pathToFileURL(path.join(root, "data/dishes.js")).href),
+      import(pathToFileURL(path.join(root, "data/finale.js")).href),
+    ]);
+    const all = [...(DISHES || []), ...(ULTIMATE_DISHES || [])];
     console.log(JSON.stringify(all.map(d => ({ name: d.name, url: d.recipeUrl || '' }))));
     """
     try:
-        out = subprocess.check_output(["node", "-e", script, str(ROOT_DIR)], text=True, stderr=subprocess.DEVNULL)
+        out = subprocess.check_output(["node", "--input-type=module", "-e", script, str(ROOT_DIR)], text=True, stderr=subprocess.DEVNULL)
         rows = json.loads(out)
         names = {re.sub(r"（.*?）|\(.*?\)", "", r["name"]).strip().lower() for r in rows if r.get("name")}
         urls = {r["url"].rstrip("/") for r in rows if r.get("url")}

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-"use strict";
+import assert from "assert";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath, pathToFileURL } from "url";
+import { createRequire } from "module";
+import { SKILLS } from "../data/skills.js";
 
-const assert = require("assert");
-const fs = require("fs");
-const path = require("path");
-const { pathToFileURL } = require("url");
-const { createRequire } = require("module");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
 
 function loadPlaywright() {
   try {
@@ -148,9 +150,9 @@ async function getGridColumns(page, selector) {
 
 async function runRwdTests() {
   const rootDir = path.resolve(__dirname, "..");
-  const vendorMongoryPath = path.join(rootDir, "vendor", "mongory.js");
-  if (!fs.existsSync(vendorMongoryPath)) {
-    throw new Error("Missing vendor/mongory.js. Run `npm run build:vendor` first.");
+  const distDir = path.join(rootDir, "dist");
+  if (!fs.existsSync(path.join(distDir, "index.html"))) {
+    throw new Error("Missing dist/index.html. Run `npm run build` first.");
   }
 
   const shotDir = process.env.RWD_SCREENSHOT_DIR || "";
@@ -184,16 +186,17 @@ async function runRwdTests() {
 
   try {
     // Seed realistic user state (all Lv.1 + 1 completed dish) so badges, alerts, recommendations & achievements all render
-    await page.goto(pathToFileURL(path.join(rootDir, "index.html")).href, { waitUntil: "networkidle" });
-    await page.evaluate(() => {
+    await page.goto(pathToFileURL(path.join(distDir, "index.html")).href, { waitUntil: "networkidle" });
+    const skillIds = SKILLS.map((s) => s.id);
+    await page.evaluate((ids) => {
       localStorage.clear();
       const skills = {};
-      for (const s of window.CulinaryApp.SKILLS) skills[s.id] = 1;
+      for (const id of ids) skills[id] = 1;
       localStorage.setItem(
         "culinary_skill_tree_v2",
         JSON.stringify({ skills, checks: {}, completed: ["d1-1"] })
       );
-    });
+    }, skillIds);
 
     // 1. Multi-viewport baseline sweep across all 6 viewports x 3 pages (18 combinations)
     for (const vp of VIEWPORTS) {
@@ -202,7 +205,7 @@ async function runRwdTests() {
         const failures = [];
 
         for (const p of PAGES) {
-          await page.goto(pathToFileURL(path.join(rootDir, p.file)).href, {
+          await page.goto(pathToFileURL(path.join(distDir, p.file)).href, {
             waitUntil: "networkidle",
           });
           await page.waitForTimeout(100);
@@ -240,7 +243,7 @@ async function runRwdTests() {
     // 2. Grid breakpoint adaptation (Mobile 1-col vs Desktop multi-col)
     await test("響應式格線斷點：行動版單欄堆疊、桌面版多欄展開", async () => {
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(pathToFileURL(path.join(rootDir, "index.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "index.html")).href, { waitUntil: "networkidle" });
       const mobilePortalCols = await getGridColumns(page, ".portal-grid");
       const mobileAchCols = await getGridColumns(page, ".achievements-grid");
       const mobileHeroStatCols = await getGridColumns(page, ".hero-stats");
@@ -248,17 +251,17 @@ async function runRwdTests() {
       assert.strictEqual(mobileAchCols, 1, `Expected 1 col .achievements-grid on 390px, got ${mobileAchCols}`);
       assert.strictEqual(mobileHeroStatCols, 2, `Expected 2 cols .hero-stats on 390px, got ${mobileHeroStatCols}`);
 
-      await page.goto(pathToFileURL(path.join(rootDir, "menu.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "menu.html")).href, { waitUntil: "networkidle" });
       const mobileDishCols = await getGridColumns(page, ".dish-grid");
       assert.strictEqual(mobileDishCols, 1, `Expected 1 col .dish-grid on 390px, got ${mobileDishCols}`);
 
       await page.setViewportSize({ width: 768, height: 1024 });
-      await page.goto(pathToFileURL(path.join(rootDir, "index.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "index.html")).href, { waitUntil: "networkidle" });
       const tabletHeroStatCols = await getGridColumns(page, ".hero-stats");
       assert.strictEqual(tabletHeroStatCols, 2, `Expected 2x2 .hero-stats on 768px tablet, got ${tabletHeroStatCols}`);
 
       await page.setViewportSize({ width: 1280, height: 800 });
-      await page.goto(pathToFileURL(path.join(rootDir, "index.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "index.html")).href, { waitUntil: "networkidle" });
       const desktopPortalCols = await getGridColumns(page, ".portal-grid");
       const desktopAchCols = await getGridColumns(page, ".achievements-grid");
       const desktopHeroStatCols = await getGridColumns(page, ".hero-stats");
@@ -266,7 +269,7 @@ async function runRwdTests() {
       assert(desktopAchCols >= 2, `Expected >=2 cols .achievements-grid on 1280px, got ${desktopAchCols}`);
       assert.strictEqual(desktopHeroStatCols, 4, `Expected 4 cols .hero-stats on 1280px, got ${desktopHeroStatCols}`);
 
-      await page.goto(pathToFileURL(path.join(rootDir, "menu.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "menu.html")).href, { waitUntil: "networkidle" });
       const desktopDishCols = await getGridColumns(page, ".dish-grid");
       assert.strictEqual(desktopDishCols, 2, `Expected 2 cols .dish-grid on 1280px, got ${desktopDishCols}`);
     });
@@ -279,7 +282,7 @@ async function runRwdTests() {
       const issues = [];
 
       // 3a. index.html - expand first achievement card
-      await page.goto(pathToFileURL(path.join(rootDir, "index.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "index.html")).href, { waitUntil: "networkidle" });
       const achToggle = page.locator(".ach-card summary").first();
       if ((await achToggle.count()) > 0) await achToggle.click();
       await page.waitForTimeout(80);
@@ -289,7 +292,7 @@ async function runRwdTests() {
       }
 
       // 3b. assessment.html - expand self-check criteria & open glossary chip popover
-      await page.goto(pathToFileURL(path.join(rootDir, "assessment.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "assessment.html")).href, { waitUntil: "networkidle" });
       const chip = page.locator(".glossary-chip").first();
       if ((await chip.count()) > 0) {
         await chip.scrollIntoViewIfNeeded();
@@ -318,7 +321,7 @@ async function runRwdTests() {
         issues.push(`assessment quiz taking: overflow=${rep.docOverflow}, offenders=${JSON.stringify(rep.offenders.slice(0, 2))}`);
       }
       await page.evaluate(() => {
-        const qz = window.CulinaryApp.quiz;
+        const qz = globalThis.__CULINARY_TEST__.quiz;
         for (const q of qz.state.questions) {
           qz.state.answers[q.id] = q.band === 1 ? 2 : (q.band === 2 ? 1 : 0);
         }
@@ -336,7 +339,7 @@ async function runRwdTests() {
       await page.locator('[data-quiz-action="close"]').click();
 
       // 3c. menu.html - stretch mode + custom query panel + glossary popover + Ultimate modal
-      await page.goto(pathToFileURL(path.join(rootDir, "menu.html")).href, { waitUntil: "networkidle" });
+      await page.goto(pathToFileURL(path.join(distDir, "menu.html")).href, { waitUntil: "networkidle" });
       await page.locator('[data-action="filter"][data-key="status"][data-val="stretch"]').click();
       await page.waitForTimeout(100);
       rep = await inspectLayout(page, vw);

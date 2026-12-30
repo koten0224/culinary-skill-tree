@@ -2,35 +2,59 @@
   const PAGE_SIZE = 30;
   const SEARCH_DEBOUNCE_MS = 180;
 
-  const MONGORY_PRESETS = {
-    "sichuan-canton": {
-      "dish.tags": { $in: ["川菜", "粵菜／閩菜"] },
-      "dish.isLazy": { $ne: true },
-      "dish.reqs.火候": { $gte: 3 }
+  const THEME_PRESETS = [
+    {
+      id: "sichuan-canton",
+      label: "川粵非懶人＋火候≥3",
+      query: {
+        "dish.tags": { $in: ["川菜", "粵菜／閩菜"] },
+        "dish.isLazy": { $ne: true },
+        "dish.reqs.火候": { $gte: 3 }
+      }
     },
-    "baking-craft": {
-      "dish.tags": "烘焙甜點",
-      "dish.reqs.塑形": { $gte: 3 }
+    {
+      id: "baking-craft",
+      label: "烘焙甜點＋塑形≥3",
+      query: {
+        "dish.tags": "烘焙甜點",
+        "dish.reqs.塑形": { $gte: 3 }
+      }
     },
-    "minimal-craft": {
-      skillCount: { $lte: 3 },
-      "dish.tier": { $gte: 2 },
-      "dish.isLazy": { $ne: true }
+    {
+      id: "minimal-craft",
+      label: "極簡專項練功（≤3技能）",
+      query: {
+        skillCount: { $lte: 3 },
+        "dish.tier": { $gte: 2 },
+        "dish.isLazy": { $ne: true }
+      }
     },
-    "wok-duo": {
-      "dish.reqs": { $hasAllSkills: ["火候", "煎炒"] },
-      reqSum: { $gte: 8 }
+    {
+      id: "wok-duo",
+      label: "火候＋煎炒雙修",
+      query: {
+        "dish.reqs": { $hasAllSkills: ["火候", "煎炒"] },
+        reqSum: { $gte: 8 }
+      }
     },
-    "quick-stretch": {
-      "evalInfo.isStretch": true,
-      "evalInfo.totalGap": { $lte: 2 },
-      "dish.tags": "快手熱炒"
+    {
+      id: "quick-stretch",
+      label: "微升階快手菜",
+      query: {
+        "evalInfo.isStretch": true,
+        "evalInfo.totalGap": { $lte: 2 },
+        "dish.tags": "快手熱炒"
+      }
     },
-    "beginner-safe": {
-      unfamiliarTermCount: 0,
-      "dish.tier": { $lte: 2 }
+    {
+      id: "beginner-safe",
+      label: "零陌生術語友善菜",
+      query: {
+        unfamiliarTermCount: 0,
+        "dish.tier": { $lte: 2 }
+      }
     }
-  };
+  ];
 
   const filters = {
     status: "all",              // all | unlocked | stretch | locked | completed
@@ -42,19 +66,16 @@
     excludeLazy: false,         // hide lazy/simplified variants
     hideUnfamiliarTerms: false, // only show dishes with 0 terms above current skill levels
     search: "",
-    customQuery: null,          // user-supplied JSON query object (overrides UI filters when active)
-    customQueryText: ""
+    customQuery: null,          // active theme preset / saved view / URL ?q= query object
+    customQueryLabel: ""        // friendly label shown in results summary
   };
 
   let visibleLimit = PAGE_SIZE;
   let searchDebounceTimer = null;
   let activeUltimateDishId = null;
-  let activeTraceDishId = null;
+  let activePresetId = null;
   let activeSavedViewId = null;
-  let customQueryError = "";
-  let shareFeedbackText = "";
   let lastActiveQuery = {};
-  let lastActiveMatcher = null;
 
   // Cache per-dish evaluations & lowercase search haystacks per skill + completion signature
   let evalCacheKey = "";
@@ -157,7 +178,6 @@
     const query = filters.customQuery !== null ? filters.customQuery : buildMenuQueryFromUI();
     const matcher = app.mongoryHelpers.compileSafe(query);
     lastActiveQuery = query;
-    lastActiveMatcher = matcher;
     return { query, matcher };
   }
 
@@ -170,9 +190,7 @@
         if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
           app.mongoryHelpers.compileSafe(parsed);
           filters.customQuery = parsed;
-          filters.customQueryText = JSON.stringify(parsed, null, 2);
-          const panel = document.getElementById("mongoryPanel");
-          if (panel) panel.open = true;
+          filters.customQueryLabel = "指定連結篩選";
           return;
         }
       }
@@ -306,33 +324,16 @@
     }
   }
 
-  function renderMongoryPanel(query, matcher) {
-    const editor = document.getElementById("mongoryQueryInput");
-    const explainEl = document.getElementById("mongoryExplainOutput");
-    const badge = document.getElementById("mongoryModeBadge");
-    const errEl = document.getElementById("mongoryQueryError");
-
-    if (badge) {
-      badge.textContent = filters.customQuery !== null ? "自訂 JSON 規則作用中" : "同步 UI 篩選";
-      badge.classList.toggle("is-custom", filters.customQuery !== null);
-    }
-    if (editor && document.activeElement !== editor) {
-      editor.value = filters.customQuery !== null
-        ? filters.customQueryText
-        : JSON.stringify(query, null, 2);
-    }
-    if (explainEl && matcher) {
-      explainEl.textContent = matcher.explain();
-    }
-    if (errEl) {
-      errEl.textContent = customQueryError;
-      errEl.style.display = customQueryError ? "block" : "none";
-    }
-    const shareEl = document.getElementById("mongoryShareFeedback");
-    if (shareEl) {
-      shareEl.textContent = shareFeedbackText;
-      shareEl.style.display = shareFeedbackText ? "block" : "none";
-    }
+  function renderThemePresetChips() {
+    const wrap = document.getElementById("themePresetChips");
+    if (!wrap) return;
+    wrap.innerHTML = THEME_PRESETS.map(p => `
+      <button type="button"
+        class="chip preset-chip ${activePresetId === p.id ? "active" : ""}"
+        data-action="theme-preset" data-preset="${p.id}">${p.label}</button>
+    `).join("") + (filters.customQuery !== null
+      ? `<button type="button" class="chip chip-sm preset-clear-chip" data-action="clear-custom-query">✕ 清除主題篩選</button>`
+      : "");
   }
 
   function renderStretchBanner() {
@@ -415,7 +416,6 @@
             </div>
             <div class="dish-actions">
               ${isUltimate ? `<button type="button" class="btn btn-sm" data-action="open-ultimate" data-dish="${dish.id}">查看三階段工序詳解</button>` : ""}
-              <button type="button" class="btn btn-sm btn-trace" data-action="open-trace" data-dish="${dish.id}" title="檢視這道料理的技能門檻與篩選條件命中明細">診斷</button>
               ${statusBadgeHtml}
               <button type="button" class="check-btn ${done ? "done" : ""}"
                 data-action="toggle-complete" data-dish="${dish.id}">
@@ -483,10 +483,11 @@
 
   function renderMilestones() {
     const { TIER_META, LEVELS, store } = app;
+    const { escapeHtml } = app.mongoryHelpers;
     const container = document.getElementById("milestonesContainer");
     const evaluated = getEvaluatedDishes();
-    const { query, matcher } = resolveActiveMatcher();
-    renderMongoryPanel(query, matcher);
+    const { matcher } = resolveActiveMatcher();
+    renderThemePresetChips();
 
     const isStretchFlat = (filters.customQuery === null && filters.status === "stretch")
       || (filters.customQuery !== null && filters.customQuery["evalInfo.isStretch"] === true);
@@ -521,9 +522,12 @@
     }
 
     const paginationHtml = renderPaginationBar(visibleItems.length, totalMatches);
+    const activeThemeTag = filters.customQuery !== null
+      ? ` · <strong>${escapeHtml(filters.customQueryLabel || "快捷主題")}</strong>`
+      : "";
     const summaryBarHtml = `
       <div class="results-summary-bar" data-total-matches="${totalMatches}" data-shown-count="${visibleItems.length}">
-        <span>篩選結果：共 <strong>${totalMatches}</strong> 道料理（目前顯示 ${visibleItems.length} 道）${filters.customQuery !== null ? " · <strong>自訂查詢規則</strong>" : ""}</span>
+        <span>篩選結果：共 <strong>${totalMatches}</strong> 道料理（目前顯示 ${visibleItems.length} 道）${activeThemeTag}</span>
         ${visibleItems.length < totalMatches
           ? `<button type="button" class="btn btn-sm" data-action="show-all">一次展開全部 ${totalMatches} 道</button>`
           : ""}
@@ -582,73 +586,6 @@
         </div>
       `;
     }).join("") + paginationHtml;
-  }
-
-  function renderTraceModal() {
-    const backdrop = document.getElementById("traceModal");
-    if (!backdrop) return;
-
-    if (!activeTraceDishId) {
-      backdrop.classList.remove("open");
-      backdrop.setAttribute("aria-hidden", "true");
-      return;
-    }
-
-    const rec = getEvaluatedDishes().find(item => item.dish.id === activeTraceDishId);
-    if (!rec) {
-      activeTraceDishId = null;
-      backdrop.classList.remove("open");
-      backdrop.setAttribute("aria-hidden", "true");
-      return;
-    }
-
-    const { escapeHtml, compileSafe, buildDishUnlockRule, renderTraceNodeHtml } = app.mongoryHelpers;
-    const unlockRule = buildDishUnlockRule(rec.dish.reqs);
-    const unlockMatcher = compileSafe(unlockRule);
-    const unlockTrace = unlockMatcher.traceTree(app.store.state.skills);
-
-    const activeMatcher = lastActiveMatcher || resolveActiveMatcher().matcher;
-    const filterTrace = activeMatcher.traceTree(rec);
-
-    backdrop.classList.add("open");
-    backdrop.setAttribute("aria-hidden", "false");
-
-    document.getElementById("traceModalBody").innerHTML = `
-      <div class="modal-head">
-        <div>
-          <div style="margin-bottom:6px;">
-            <span class="m-mode-badge is-custom">條件診斷明細</span>
-          </div>
-          <h3 class="serif" style="font-size:24px;">${escapeHtml(rec.dish.name)}</h3>
-          <p style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">
-            逐項檢視這道料理的技能門檻判定與目前篩選條件的命中過程。
-          </p>
-        </div>
-        <button type="button" class="modal-close" data-action="close-trace" aria-label="關閉">×</button>
-      </div>
-
-      <div class="trace-section">
-        <div class="trace-section-head">
-          <h4>1. 技能門檻判定明細</h4>
-          <span class="status-tag ${unlockTrace.matched ? "status-ready" : "status-locked"}">
-            ${unlockTrace.matched ? "PASS · 已達標可挑戰" : "FAIL · 尚有不足技能"}
-          </span>
-        </div>
-        <pre class="m-code-block">${escapeHtml(JSON.stringify(unlockRule, null, 2))}</pre>
-        <div class="m-trace-wrap">${renderTraceNodeHtml(unlockTrace.tree, 0)}</div>
-      </div>
-
-      <div class="trace-section">
-        <div class="trace-section-head">
-          <h4>2. 目前篩選條件命中明細</h4>
-          <span class="status-tag ${filterTrace.matched ? "status-ready" : "status-locked"}">
-            ${filterTrace.matched ? "PASS · 命中目前條件" : "FAIL · 未命中"}
-          </span>
-        </div>
-        <pre class="m-code-block">${escapeHtml(JSON.stringify(lastActiveQuery, null, 2))}</pre>
-        <div class="m-trace-wrap">${renderTraceNodeHtml(filterTrace.tree, 0)}</div>
-      </div>
-    `;
   }
 
   function renderUltimateModal() {
@@ -766,18 +703,17 @@
     app.common.renderSkillSummaryStrip("menuSkillSummary", "./assessment.html", "修改技能等級 →");
     renderFilterChips();
     renderSavedViewsBar();
+    renderThemePresetChips();
     renderStretchBanner();
     renderMilestones();
     renderUltimateModal();
-    renderTraceModal();
   }
 
   function clearCustomMode() {
     filters.customQuery = null;
-    filters.customQueryText = "";
+    filters.customQueryLabel = "";
+    activePresetId = null;
     activeSavedViewId = null;
-    customQueryError = "";
-    shareFeedbackText = "";
   }
 
   function toggleTagInFilters(tag) {
@@ -791,33 +727,20 @@
     }
     visibleLimit = PAGE_SIZE;
     renderFilterChips();
+    renderSavedViewsBar();
     renderStretchBanner();
     renderMilestones();
   }
 
-  function applyCustomQueryText(rawText) {
-    try {
-      const parsed = JSON.parse(rawText);
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        throw new Error("查詢必須是 JSON 物件（例如 {\"dish.tier\": 3}）。");
-      }
-      // Validate compilation with Mongory safety limits before activating
-      app.mongoryHelpers.compileSafe(parsed);
-      filters.customQuery = parsed;
-      filters.customQueryText = JSON.stringify(parsed, null, 2);
-      customQueryError = "";
-      visibleLimit = PAGE_SIZE;
-      renderFilterChips();
-      renderStretchBanner();
-      renderMilestones();
-    } catch (err) {
-      customQueryError = `規則語法或編譯錯誤：${err.message}`;
-      const errEl = document.getElementById("mongoryQueryError");
-      if (errEl) {
-        errEl.textContent = customQueryError;
-        errEl.style.display = "block";
-      }
-    }
+  function applyQueryObject(queryObj, label) {
+    app.mongoryHelpers.compileSafe(queryObj);
+    filters.customQuery = queryObj;
+    filters.customQueryLabel = label || "快捷主題";
+    visibleLimit = PAGE_SIZE;
+    renderFilterChips();
+    renderSavedViewsBar();
+    renderStretchBanner();
+    renderMilestones();
   }
 
   function bindEvents() {
@@ -829,9 +752,6 @@
         if (e.target.id === "ultimateModal") {
           activeUltimateDishId = null;
           renderUltimateModal();
-        } else if (e.target.id === "traceModal") {
-          activeTraceDishId = null;
-          renderTraceModal();
         }
         return;
       }
@@ -852,6 +772,7 @@
         }
         visibleLimit = PAGE_SIZE;
         renderFilterChips();
+        renderSavedViewsBar();
         renderStretchBanner();
         renderMilestones();
       } else if (action === "set-tag-mode") {
@@ -859,6 +780,7 @@
         filters.tagMode = target.dataset.val === "or" ? "or" : "and";
         visibleLimit = PAGE_SIZE;
         renderFilterChips();
+        renderSavedViewsBar();
         renderMilestones();
       } else if (action === "toggle-exclude-lazy") {
         clearCustomMode();
@@ -868,18 +790,17 @@
         }
         visibleLimit = PAGE_SIZE;
         renderFilterChips();
+        renderSavedViewsBar();
         renderMilestones();
       } else if (action === "toggle-beginner-safe") {
         clearCustomMode();
         filters.hideUnfamiliarTerms = !filters.hideUnfamiliarTerms;
         visibleLimit = PAGE_SIZE;
         renderFilterChips();
+        renderSavedViewsBar();
         renderMilestones();
       } else if (action === "toggle-tag") {
         toggleTagInFilters(target.dataset.tag);
-      } else if (action === "apply-custom-query") {
-        const editor = document.getElementById("mongoryQueryInput");
-        if (editor) applyCustomQueryText(editor.value);
       } else if (action === "clear-custom-query") {
         clearCustomMode();
         visibleLimit = PAGE_SIZE;
@@ -887,21 +808,10 @@
         renderSavedViewsBar();
         renderStretchBanner();
         renderMilestones();
-      } else if (action === "copy-share-url") {
-        const shareUrl = `${window.location.href.split("?")[0]}?q=${encodeURIComponent(JSON.stringify(lastActiveQuery))}`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareUrl).catch(() => {});
-        }
-        shareFeedbackText = `✓ 分享連結已產生：${shareUrl}`;
-        const shareEl = document.getElementById("mongoryShareFeedback");
-        if (shareEl) {
-          shareEl.textContent = shareFeedbackText;
-          shareEl.style.display = "block";
-        }
       } else if (action === "save-current-view") {
         const inp = document.getElementById("savedViewNameInput");
         const name = inp ? inp.value.trim() : "";
-        const label = name || `自訂查詢 #${(store.state.savedViews || []).length + 1}`;
+        const label = name || `常用查詢 #${(store.state.savedViews || []).length + 1}`;
         const created = store.addSavedView(label, JSON.parse(JSON.stringify(lastActiveQuery)));
         if (created) {
           activeSavedViewId = created.id;
@@ -911,27 +821,31 @@
         const vid = target.dataset.viewId;
         const found = (store.state.savedViews || []).find(v => v.id === vid);
         if (found) {
+          activePresetId = null;
           activeSavedViewId = found.id;
-          const text = JSON.stringify(found.query, null, 2);
-          const editor = document.getElementById("mongoryQueryInput");
-          if (editor) editor.value = text;
-          applyCustomQueryText(text);
-          renderSavedViewsBar();
+          applyQueryObject(found.query, `書籤：${found.name}`);
         }
       } else if (action === "delete-saved-view") {
         const vid = target.dataset.viewId;
         store.removeSavedView(vid);
         if (activeSavedViewId === vid) activeSavedViewId = null;
         renderSavedViewsBar();
-      } else if (action === "mongory-preset") {
-        const preset = MONGORY_PRESETS[target.dataset.preset];
+      } else if (action === "theme-preset") {
+        const presetId = target.dataset.preset;
+        if (activePresetId === presetId) {
+          clearCustomMode();
+          visibleLimit = PAGE_SIZE;
+          renderFilterChips();
+          renderSavedViewsBar();
+          renderStretchBanner();
+          renderMilestones();
+          return;
+        }
+        const preset = THEME_PRESETS.find(p => p.id === presetId);
         if (preset) {
           activeSavedViewId = null;
-          const text = JSON.stringify(preset, null, 2);
-          const editor = document.getElementById("mongoryQueryInput");
-          if (editor) editor.value = text;
-          applyCustomQueryText(text);
-          renderSavedViewsBar();
+          activePresetId = preset.id;
+          applyQueryObject(preset.query, `快捷主題：${preset.label}`);
         }
       } else if (action === "load-more") {
         visibleLimit += PAGE_SIZE;
@@ -948,21 +862,12 @@
       } else if (action === "close-ultimate") {
         activeUltimateDishId = null;
         renderUltimateModal();
-      } else if (action === "open-trace") {
-        activeTraceDishId = target.dataset.dish;
-        renderTraceModal();
-      } else if (action === "close-trace") {
-        activeTraceDishId = null;
-        renderTraceModal();
       }
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (activeTraceDishId) {
-          activeTraceDishId = null;
-          renderTraceModal();
-        } else if (activeUltimateDishId) {
+        if (activeUltimateDishId) {
           activeUltimateDishId = null;
           renderUltimateModal();
         }

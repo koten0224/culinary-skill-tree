@@ -119,16 +119,102 @@
     };
   }
 
+  function describeAchievementLeaf(field, cond, profile) {
+    const levels = app.LEVELS || ["未設定", "入門", "初級", "中級", "高級", "大成"];
+    const target = (cond && typeof cond === "object" && "$gte" in cond) ? Number(cond.$gte) : Number(cond);
+
+    if (field === "totalSkillPoints") {
+      const cur = profile.totalSkillPoints || 0;
+      return {
+        label: `累計技能總和達 ${target} 階`,
+        progressText: `${cur} / ${target} 階`,
+        met: cur >= target
+      };
+    }
+    if (field === "completedCount") {
+      const cur = profile.completedCount || 0;
+      return {
+        label: `累計完成料理達 ${target} 道`,
+        progressText: `${cur} / ${target} 道`,
+        met: cur >= target
+      };
+    }
+    if (field === "completedUltimateCount") {
+      const cur = profile.completedUltimateCount || 0;
+      return {
+        label: `完成終極 Ultimate 料理達 ${target} 道`,
+        progressText: `${cur} / ${target} 道`,
+        met: cur >= target
+      };
+    }
+    if (field === "minSkillLevel") {
+      const cur = profile.minSkillLevel || 0;
+      const targetName = levels[target] || `Lv.${target}`;
+      const curName = levels[cur] || `Lv.${cur}`;
+      return {
+        label: `全部 10 項技能皆達「${targetName}」`,
+        progressText: `目前最低：${curName}（Lv.${cur}）`,
+        met: cur >= target
+      };
+    }
+    if (field.startsWith("skills.")) {
+      const skillId = field.slice("skills.".length);
+      const cur = (profile.skills && profile.skills[skillId]) || 0;
+      const targetName = levels[target] || `Lv.${target}`;
+      const curName = levels[cur] || `Lv.${cur}`;
+      return {
+        label: `技能「${skillId}」達 ${targetName}（Lv.${target}）`,
+        progressText: `目前：${curName}（Lv.${cur}）`,
+        met: cur >= target
+      };
+    }
+    if (field.startsWith("doneByTag.")) {
+      const tag = field.slice("doneByTag.".length);
+      const cur = (profile.doneByTag && profile.doneByTag[tag]) || 0;
+      return {
+        label: `完成「${tag}」料理達 ${target} 道`,
+        progressText: `${cur} / ${target} 道`,
+        met: cur >= target
+      };
+    }
+    return {
+      label: field,
+      progressText: "",
+      met: false
+    };
+  }
+
+  function describeAchievementProgress(rule, profile) {
+    if (!rule || typeof rule !== "object") {
+      return { mode: "all", items: [] };
+    }
+    if (Array.isArray(rule.$or)) {
+      const items = [];
+      rule.$or.forEach(sub => {
+        Object.entries(sub).forEach(([k, v]) => items.push(describeAchievementLeaf(k, v, profile)));
+      });
+      return { mode: "any", items };
+    }
+    if (Array.isArray(rule.$and)) {
+      const items = [];
+      rule.$and.forEach(sub => {
+        Object.entries(sub).forEach(([k, v]) => items.push(describeAchievementLeaf(k, v, profile)));
+      });
+      return { mode: "all", items };
+    }
+    const items = Object.entries(rule).map(([k, v]) => describeAchievementLeaf(k, v, profile));
+    return { mode: "all", items };
+  }
+
   function evaluateAchievements() {
     const profile = buildUserProfile();
     const list = (app.ACHIEVEMENTS || []).map(ach => {
       const matcher = compileSafe(ach.rule);
-      const traceResult = matcher.traceTree(profile);
+      const unlocked = matcher.match(profile);
       return {
         achievement: ach,
-        unlocked: traceResult.matched,
-        traceTree: traceResult.tree,
-        explainText: matcher.explain()
+        unlocked,
+        progress: describeAchievementProgress(ach.rule, profile)
       };
     });
     return { profile, list };
@@ -262,34 +348,6 @@
       );
   }
 
-  /**
-   * Render a mongory-js `traceTree()` AST node into a clean interactive visual tree.
-   */
-  function renderTraceNodeHtml(node, depth) {
-    if (!node) return "";
-    const status = node.status || "skip";
-    const statusLabel = status === "pass" ? "PASS" : (status === "fail" ? "FAIL" : "SKIP");
-    const valStr = node.detail
-      ? node.detail
-      : (node.valueText !== undefined ? `value=${node.valueText}` : "");
-    const children = Array.isArray(node.children) ? node.children : [];
-
-    return `
-      <div class="m-trace-node m-trace-${status}" style="--depth:${depth || 0};">
-        <div class="m-trace-row">
-          <span class="m-trace-badge m-badge-${status}">${statusLabel}</span>
-          <code class="m-trace-label">${escapeHtml(node.label || node.kind)}</code>
-          ${valStr ? `<span class="m-trace-val">${escapeHtml(valStr)}</span>` : ""}
-        </div>
-        ${children.length ? `
-          <div class="m-trace-children">
-            ${children.map(ch => renderTraceNodeHtml(ch, (depth || 0) + 1)).join("")}
-          </div>
-        ` : ""}
-      </div>
-    `;
-  }
-
   app.mongoryHelpers = {
     CULINARY_DOMAIN_OPTIONS,
     escapeHtml,
@@ -299,7 +357,6 @@
     buildDishUnlockRule,
     evaluatePromotionChecks,
     findSkillPracticeDishes,
-    buildSkillPracticePlan,
-    renderTraceNodeHtml
+    buildSkillPracticePlan
   };
 })(window.CulinaryApp = window.CulinaryApp || {});

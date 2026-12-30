@@ -40,7 +40,7 @@
     const grid = document.getElementById("achievementsGrid");
     if (!grid || !app.mongoryHelpers) return;
 
-    const { escapeHtml, evaluateAchievements, renderTraceNodeHtml } = app.mongoryHelpers;
+    const { escapeHtml, evaluateAchievements } = app.mongoryHelpers;
     const { list } = evaluateAchievements();
     const unlockedCount = list.filter(x => x.unlocked).length;
 
@@ -49,29 +49,47 @@
       pill.textContent = `已解鎖 ${unlockedCount} / ${list.length} 項稱號`;
     }
 
-    grid.innerHTML = list.map(({ achievement, unlocked, traceTree }) => `
-      <article class="ach-card ${unlocked ? "ach-unlocked" : ""}" data-ach-id="${achievement.id}">
-        <div class="ach-head">
-          <div class="ach-title-wrap">
-            <span class="ach-icon">${achievement.icon}</span>
-            <div>
-              <h3 class="ach-title">${achievement.title}</h3>
-              <p class="ach-desc">${achievement.desc}</p>
+    grid.innerHTML = list.map(({ achievement, unlocked, progress }) => {
+      const items = (progress && progress.items) || [];
+      const metCount = items.filter(it => it.met).length;
+      const summaryLabel = unlocked
+        ? "查看已達成條件"
+        : (progress && progress.mode === "any"
+            ? `查看達標進度（達成任 1 項即可）`
+            : `查看達標進度（已達成 ${metCount} / ${items.length} 項）`);
+
+      return `
+        <article class="ach-card ${unlocked ? "ach-unlocked" : ""}" data-ach-id="${achievement.id}">
+          <div class="ach-head">
+            <div class="ach-title-wrap">
+              <span class="ach-icon">${achievement.icon}</span>
+              <div>
+                <h3 class="ach-title">${achievement.title}</h3>
+                <p class="ach-desc">${achievement.desc}</p>
+              </div>
             </div>
+            <span class="status-tag ${unlocked ? "status-ready" : "status-locked"}">
+              ${unlocked ? "✓ 已解鎖" : "未解鎖"}
+            </span>
           </div>
-          <span class="status-tag ${unlocked ? "status-ready" : "status-locked"}">
-            ${unlocked ? "✓ 已解鎖" : "未解鎖"}
-          </span>
-        </div>
-        <details class="ach-trace-details">
-          <summary>查看解鎖條件與達標進度</summary>
-          <pre class="m-code-block">${escapeHtml(JSON.stringify(achievement.rule, null, 2))}</pre>
-          <div class="m-trace-wrap">
-            ${renderTraceNodeHtml(traceTree, 0)}
-          </div>
-        </details>
-      </article>
-    `).join("");
+          <details class="ach-progress-details">
+            <summary>${summaryLabel}</summary>
+            ${progress && progress.mode === "any" && items.length > 1
+              ? `<p class="ach-progress-hint">達成以下任一條件即可解鎖：</p>`
+              : ""}
+            <ul class="ach-progress-list">
+              ${items.map(it => `
+                <li class="ach-progress-item ${it.met ? "is-met" : ""}">
+                  <span class="ach-progress-icon" aria-hidden="true">${it.met ? "✓" : "○"}</span>
+                  <span class="ach-progress-label">${escapeHtml(it.label)}</span>
+                  <span class="ach-progress-val">${escapeHtml(it.progressText)}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </details>
+        </article>
+      `;
+    }).join("");
   }
 
   document.addEventListener("DOMContentLoaded", renderHome);

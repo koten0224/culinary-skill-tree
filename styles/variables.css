@@ -37,10 +37,13 @@
   --t5-bd: #e5c676;
 
   /* Tier 6: Ultimate (終極) */
+  --t6-fg: #7a1c24;
+  --t6-bg: #fceef0;
   --t6-bd: #d9a34a;
 
   --shadow-sm: 0 2px 8px rgba(34, 31, 26, 0.05);
   --shadow-md: 0 8px 24px rgba(34, 31, 26, 0.08);
   --shadow-lg: 0 20px 50px rgba(34, 31, 26, 0.22);
   --radius: 14px;
+  --radius-sm: 8px;
 }

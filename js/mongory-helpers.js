@@ -1,11 +1,5 @@
-import { mongory } from "mongory-js";
-import { SKILLS, LEVELS } from "../data/skills.js";
-import { DISH_TAGS } from "../data/dishes.js";
-import { ACHIEVEMENTS } from "../data/achievements.js";
-import { store } from "./store.js";
-import { glossary } from "./glossary.js";
-
-const CULINARY_DOMAIN_OPTIONS = {
+(function (app) {
+  const CULINARY_DOMAIN_OPTIONS = {
     maxDepth: 16,
     maxNodes: 256,
     fields: {
@@ -18,10 +12,24 @@ const CULINARY_DOMAIN_OPTIONS = {
         if (!reqs || typeof reqs !== "object") return 0;
         return Object.values(reqs).reduce((sum, v) => sum + (Number(v) || 0), 0);
       },
+      tagCount: (rec) => {
+        const tags = rec && rec.dish ? rec.dish.tags : (rec && rec.tags);
+        return Array.isArray(tags) ? tags.length : 0;
+      },
+      glossaryTermCount: (rec) => {
+        if (rec && rec.glossaryInfo) return rec.glossaryInfo.termCount || 0;
+        const dish = rec && rec.dish ? rec.dish : rec;
+        return app.glossary ? app.glossary.analyzeDishGlossary(dish).termCount : 0;
+      },
       unfamiliarTermCount: (rec) => {
         if (rec && rec.glossaryInfo) return rec.glossaryInfo.unfamiliarCount || 0;
         const dish = rec && rec.dish ? rec.dish : rec;
-        return glossary ? glossary.analyzeDishGlossary(dish).unfamiliarCount : 0;
+        return app.glossary ? app.glossary.analyzeDishGlossary(dish).unfamiliarCount : 0;
+      },
+      maxGlossaryLevel: (rec) => {
+        if (rec && rec.glossaryInfo) return rec.glossaryInfo.maxLevel || 0;
+        const dish = rec && rec.dish ? rec.dish : rec;
+        return app.glossary ? app.glossary.analyzeDishGlossary(dish).maxLevel : 0;
       }
     },
     operators: {
@@ -62,13 +70,17 @@ const CULINARY_DOMAIN_OPTIONS = {
   }
 
   function compileSafe(condition) {
-    return mongory.compile(condition, CULINARY_DOMAIN_OPTIONS);
+    if (!window.Mongory || !window.Mongory.mongory) {
+      throw new Error("Mongory library is not loaded.");
+    }
+    return window.Mongory.mongory.compile(condition, CULINARY_DOMAIN_OPTIONS);
   }
 
   /**
    * Build the user progress profile document evaluated by achievement rules.
    */
   function buildUserProfile() {
+    const { SKILLS, DISH_TAGS, store } = app;
     const allDishes = store.getAllDishes();
     const skillVals = SKILLS.map(s => store.state.skills[s.id] || 0);
     const totalSkillPoints = skillVals.reduce((a, b) => a + b, 0);
@@ -108,7 +120,7 @@ const CULINARY_DOMAIN_OPTIONS = {
   }
 
   function describeAchievementLeaf(field, cond, profile) {
-    const levels = LEVELS || ["未設定", "入門", "初級", "中級", "高級", "大成"];
+    const levels = app.LEVELS || ["未設定", "入門", "初級", "中級", "高級", "大成"];
     const target = (cond && typeof cond === "object" && "$gte" in cond) ? Number(cond.$gte) : Number(cond);
 
     if (field === "totalSkillPoints") {
@@ -196,7 +208,7 @@ const CULINARY_DOMAIN_OPTIONS = {
 
   function evaluateAchievements() {
     const profile = buildUserProfile();
-    const list = (ACHIEVEMENTS || []).map(ach => {
+    const list = (app.ACHIEVEMENTS || []).map(ach => {
       const matcher = compileSafe(ach.rule);
       const unlocked = matcher.match(profile);
       return {
@@ -209,6 +221,17 @@ const CULINARY_DOMAIN_OPTIONS = {
   }
 
   /**
+   * Build a Mongory rule for checking whether a user's skill map unlocks a given dish.
+   */
+  function buildDishUnlockRule(reqs) {
+    const rule = {};
+    Object.entries(reqs || {}).forEach(([skill, lv]) => {
+      rule[skill] = { $gte: lv };
+    });
+    return rule;
+  }
+
+  /**
    * Evaluate promotion checklist eligibility using mongory-js `$every` operator.
    */
   const PROMO_CHECK_RULE = { checks: { $every: { $eq: true } } };
@@ -216,7 +239,7 @@ const CULINARY_DOMAIN_OPTIONS = {
 
   function evaluatePromotionChecks(skill, lv) {
     const items = (skill.checks && skill.checks[lv]) || [];
-    const checks = items.map((_, i) => !!store.state.checks[`${skill.id}:${lv}:${i}`]);
+    const checks = items.map((_, i) => !!app.store.state.checks[`${skill.id}:${lv}:${i}`]);
     if (!promoCheckMatcher) {
       promoCheckMatcher = compileSafe(PROMO_CHECK_RULE);
     }
@@ -238,6 +261,7 @@ const CULINARY_DOMAIN_OPTIONS = {
    *    dishes at `tier === nextLv` requiring `skillId === nextLv`, picking lowest-gap dishes.
    */
   function buildEvaluatedRecords() {
+    const { store } = app;
     return store.getAllDishes().map(dish => ({
       dish,
       evalInfo: store.evaluateDish(dish.reqs),
@@ -246,6 +270,7 @@ const CULINARY_DOMAIN_OPTIONS = {
   }
 
   function findSkillPracticeDishes(skillId, evaluatedRecords) {
+    const { store } = app;
     const curLv = store.state.skills[skillId] || 0;
     if (curLv >= 5) {
       return {
@@ -314,7 +339,7 @@ const CULINARY_DOMAIN_OPTIONS = {
 
   function buildSkillPracticePlan() {
     const records = buildEvaluatedRecords();
-    return SKILLS
+    return app.SKILLS
       .map(s => findSkillPracticeDishes(s.id, records))
       .sort((a, b) =>
         Number(b.focused) - Number(a.focused) ||
@@ -323,13 +348,15 @@ const CULINARY_DOMAIN_OPTIONS = {
       );
   }
 
-export const mongoryHelpers = {
-  CULINARY_DOMAIN_OPTIONS,
-  escapeHtml,
-  compileSafe,
-  buildUserProfile,
-  evaluateAchievements,
-  evaluatePromotionChecks,
-  findSkillPracticeDishes,
-  buildSkillPracticePlan
-};
+  app.mongoryHelpers = {
+    CULINARY_DOMAIN_OPTIONS,
+    escapeHtml,
+    compileSafe,
+    buildUserProfile,
+    evaluateAchievements,
+    buildDishUnlockRule,
+    evaluatePromotionChecks,
+    findSkillPracticeDishes,
+    buildSkillPracticePlan
+  };
+})(window.CulinaryApp = window.CulinaryApp || {});

@@ -1,21 +1,18 @@
-import { SKILLS } from "../data/skills.js";
-import { DISHES } from "../data/dishes.js";
-import { ULTIMATE_DISHES } from "../data/finale.js";
+(function (app) {
+  const STORAGE_KEY = "culinary_skill_tree_v2";
 
-const STORAGE_KEY = "culinary_skill_tree_v2";
-
-function createDefaultState() {
-  const skills = {};
-  SKILLS.forEach(s => {
-    skills[s.id] = 0;
-  });
-  return {
-    skills,
-    completed: {},
-    checks: {},
-    savedViews: []
-  };
-}
+  function createDefaultState() {
+    const skills = {};
+    app.SKILLS.forEach(s => {
+      skills[s.id] = 0;
+    });
+    return {
+      skills,
+      completed: {},
+      checks: {},
+      savedViews: []
+    };
+  }
 
   function loadState() {
     try {
@@ -44,7 +41,14 @@ function createDefaultState() {
     state: loadState(),
 
     getAllDishes() {
-      return [...DISHES, ...ULTIMATE_DISHES];
+      const list = [];
+      if (Array.isArray(app.DISHES)) list.push(...app.DISHES);
+      if (Array.isArray(app.ULTIMATE_DISHES)) {
+        list.push(...app.ULTIMATE_DISHES);
+      } else if (app.KAI_SHUI_BAI_CAI) {
+        list.push(app.KAI_SHUI_BAI_CAI);
+      }
+      return list;
     },
 
     getTotalSkillPoints() {
@@ -126,7 +130,7 @@ function createDefaultState() {
     },
 
     applyPreset(lv) {
-      SKILLS.forEach(s => {
+      app.SKILLS.forEach(s => {
         this.state.skills[s.id] = lv;
       });
       saveState();
@@ -156,4 +160,5 @@ function createDefaultState() {
     }
   };
 
-export { store };
+  app.store = store;
+})(window.CulinaryApp = window.CulinaryApp || {});

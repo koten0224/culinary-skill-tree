@@ -1,20 +1,21 @@
-export const LEVELS = ["未入門", "入門", "初級", "中級", "高級", "大成"];
+(function (app) {
+  app.LEVELS = ["未入門", "入門", "初級", "中級", "高級", "大成"];
 
-export const BRANCHES = [
+  app.BRANCHES = [
     { id: "prep", name: "一、前處理系（備料與切割）" },
     { id: "heat", name: "二、熱功系（火候與烹調法）" },
     { id: "flavor", name: "三、味型系（調味與湯汁）" },
     { id: "craft", name: "四、統籌系（塑形與流程）" }
   ];
 
-export const PROMO_RULES = [
+  app.PROMO_RULES = [
     "可重複性：同一檢核標準在不看詳細步驟下，連續 3 次至少穩定成功 2～3 次。",
     "即時修正力：過程中發現火候過大、過鹹或快沾鍋時，能當下察覺並補救。",
     "理解原理：不只照抄食譜克數，能依食材大小與含水量自行微調。"
   ];
 
   // checks[level] = concrete self-assessment criteria for reaching level 1..5
-export const SKILLS = [
+  app.SKILLS = [
     {
       id: "刀工",
       icon: "刀",
@@ -368,3 +369,4 @@ export const SKILLS = [
       }
     }
   ];
+})(window.CulinaryApp = window.CulinaryApp || {});

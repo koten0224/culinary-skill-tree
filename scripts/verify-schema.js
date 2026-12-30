@@ -1,20 +1,30 @@
 #!/usr/bin/env node
-import assert from "assert";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
-import { mongory } from "mongory-js";
-import { SKILLS } from "../data/skills.js";
-import { DISH_TAGS, DISHES } from "../data/dishes.js";
-import { ULTIMATE_DISHES } from "../data/finale.js";
-import { ACHIEVEMENTS } from "../data/achievements.js";
-import { GLOSSARY } from "../data/glossary.js";
-import { QUIZ_BANK, QUIZ_OPTIONS } from "../data/quiz.js";
+"use strict";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const Mongory = require("mongory-js");
+
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 function main() {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  for (const rel of [
+    "data/skills.js",
+    "data/dishes.js",
+    "data/finale.js",
+    "data/achievements.js",
+    "data/glossary.js",
+    "data/quiz.js",
+  ]) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT_DIR, rel), "utf8"), ctx);
+  }
+
+  const { SKILLS, DISH_TAGS, DISHES, ULTIMATE_DISHES, ACHIEVEMENTS, GLOSSARY, QUIZ_BANK, QUIZ_OPTIONS } =
+    ctx.window.CulinaryApp;
   const validSkills = new Set(SKILLS.map((s) => s.id));
   const validTags = new Set(DISH_TAGS);
   const allDishes = [...DISHES, ...ULTIMATE_DISHES];
@@ -86,7 +96,7 @@ function main() {
   const rulesDoc = JSON.parse(fs.readFileSync(rulesPath, "utf8"));
   assert(Array.isArray(rulesDoc.rules) && rulesDoc.rules.length >= 5, "Expected >= 5 validation rules");
   for (const { id, condition } of rulesDoc.rules) {
-    const matcher = mongory.compile(condition);
+    const matcher = Mongory.mongory.compile(condition);
     const bad = allDishes.filter((d) => matcher.match(d));
     assert.strictEqual(bad.length, 0, `Validation rule "${id}" matched ${bad.length} dishes (e.g. ${bad[0]?.id})`);
   }

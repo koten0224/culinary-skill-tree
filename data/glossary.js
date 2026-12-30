@@ -1,7 +1,8 @@
-// Curated beginner-friendly culinary glossary matched against actual terms in dishes & skills.
-// Each term is bound to one of the 10 canonical skills and its target level (1..5)
-// so beginners can learn level-appropriate jargon and spot unfamiliar techniques before cooking.
-export const GLOSSARY = [
+(function (app) {
+  // Curated beginner-friendly culinary glossary matched against actual terms in dishes & skills.
+  // Each term is bound to one of the 10 canonical skills and its target level (1..5)
+  // so beginners can learn level-appropriate jargon and spot unfamiliar techniques before cooking.
+  app.GLOSSARY = [
     // 前處理與備料
     {
       term: "汆燙",
@@ -480,3 +481,4 @@ export const GLOSSARY = [
       desc: "出菜前先用熱水或低溫烤箱把空餐盤加熱至微溫，避免滾燙的醬汁、牛排或清湯一盛入冰冷盤中就瞬間降溫凝油。"
     }
   ];
+})(window.CulinaryApp = window.CulinaryApp || {});

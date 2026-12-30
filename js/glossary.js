@@ -1,8 +1,5 @@
-import { LEVELS } from "../data/skills.js";
-import { GLOSSARY } from "../data/glossary.js";
-import { store } from "./store.js";
-
-let compiledRegex = null;
+(function (app) {
+  let compiledRegex = null;
   let termLookup = null;
   let popoverEl = null;
   let activeTrigger = null;
@@ -26,7 +23,7 @@ let compiledRegex = null;
     termLookup = new Map();
     const tokens = [];
 
-    (GLOSSARY || []).forEach(entry => {
+    (app.GLOSSARY || []).forEach(entry => {
       termLookup.set(entry.term, entry);
       tokens.push(entry.term);
       (entry.aliases || []).forEach(alias => {
@@ -46,7 +43,7 @@ let compiledRegex = null;
 
   function getCurrentSkills(overrideSkills) {
     if (overrideSkills && typeof overrideSkills === "object") return overrideSkills;
-    return (store && store.state && store.state.skills) || {};
+    return (app.store && app.store.state && app.store.state.skills) || {};
   }
 
   function isEntryUnfamiliar(entry, userSkills) {
@@ -55,8 +52,13 @@ let compiledRegex = null;
     return (skills[entry.skill] || 0) < entry.level;
   }
 
+  function getEntry(termKey) {
+    ensureCompiled();
+    return (termLookup && termLookup.get(termKey)) || null;
+  }
+
   function getTermsBySkillLevel(skillId, level) {
-    return (GLOSSARY || []).filter(entry => entry.skill === skillId && entry.level === level);
+    return (app.GLOSSARY || []).filter(entry => entry.skill === skillId && entry.level === level);
   }
 
   /**
@@ -184,7 +186,7 @@ let compiledRegex = null;
       isPinned = !!pin;
     }
     const pop = ensurePopover();
-    const levels = LEVELS || ["未入門", "入門", "初級", "中級", "高級", "大成"];
+    const levels = app.LEVELS || ["未入門", "入門", "初級", "中級", "高級", "大成"];
     const skills = getCurrentSkills();
 
     let skillMetaHtml = "";
@@ -304,7 +306,8 @@ let compiledRegex = null;
 
   document.addEventListener("DOMContentLoaded", bindGlobalListeners);
 
-  export const glossary = {
+  app.glossary = {
+    getEntry,
     getTermsBySkillLevel,
     extractTermsFromText,
     analyzeDishGlossary,
@@ -312,3 +315,4 @@ let compiledRegex = null;
     annotateText,
     hidePopover
   };
+})(window.CulinaryApp = window.CulinaryApp || {});

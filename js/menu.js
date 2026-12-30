@@ -1,12 +1,5 @@
-import { SKILLS, LEVELS } from "../data/skills.js";
-import { DISH_TAGS, TIER_META } from "../data/dishes.js";
-import { ULTIMATE_DISHES } from "../data/finale.js";
-import { store } from "./store.js";
-import { mongoryHelpers } from "./mongory-helpers.js";
-import { glossary } from "./glossary.js";
-import { common } from "./common.js";
-
-const PAGE_SIZE = 30;
+(function (app) {
+  const PAGE_SIZE = 30;
   const SEARCH_DEBOUNCE_MS = 180;
 
   const THEME_PRESETS = [
@@ -93,6 +86,7 @@ const PAGE_SIZE = 30;
   }
 
   function getEvaluatedDishes() {
+    const { store } = app;
     const allDishes = store.getAllDishes();
     const key = `${allDishes.length}:${JSON.stringify(store.state.skills)}:${JSON.stringify(store.state.completed)}`;
     if (key !== evalCacheKey) {
@@ -102,8 +96,8 @@ const PAGE_SIZE = 30;
         return {
           dish,
           evalInfo: store.evaluateDish(dish.reqs),
-          glossaryInfo: glossary
-            ? glossary.analyzeDishGlossary(dish, store.state.skills)
+          glossaryInfo: app.glossary
+            ? app.glossary.analyzeDishGlossary(dish, store.state.skills)
             : { terms: [], unfamiliarTerms: [], termCount: 0, unfamiliarCount: 0, maxLevel: 0 },
           completed: !!store.state.completed[dish.id],
           searchHay: (dish.name + extra + " " + dish.analysis + " " + Object.keys(dish.reqs).join(" ")).toLowerCase()
@@ -182,7 +176,7 @@ const PAGE_SIZE = 30;
 
   function resolveActiveMatcher() {
     const query = filters.customQuery !== null ? filters.customQuery : buildMenuQueryFromUI();
-    const matcher = mongoryHelpers.compileSafe(query);
+    const matcher = app.mongoryHelpers.compileSafe(query);
     lastActiveQuery = query;
     return { query, matcher };
   }
@@ -194,7 +188,7 @@ const PAGE_SIZE = 30;
       if (qRaw) {
         const parsed = JSON.parse(qRaw);
         if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-          mongoryHelpers.compileSafe(parsed);
+          app.mongoryHelpers.compileSafe(parsed);
           filters.customQuery = parsed;
           filters.customQueryLabel = "指定連結篩選";
           return;
@@ -210,8 +204,8 @@ const PAGE_SIZE = 30;
   function renderSavedViewsBar() {
     const wrap = document.getElementById("savedViewsBar");
     if (!wrap) return;
-    const { escapeHtml } = mongoryHelpers;
-    const views = store.state.savedViews || [];
+    const { escapeHtml } = app.mongoryHelpers;
+    const views = app.store.state.savedViews || [];
 
     wrap.innerHTML = `
       <div class="saved-view-input-row">
@@ -232,6 +226,7 @@ const PAGE_SIZE = 30;
   }
 
   function renderFilterChips() {
+    const { SKILLS } = app;
     const evaluated = getEvaluatedDishes();
     let unlockedCount = 0;
     let stretchCount = 0;
@@ -309,7 +304,7 @@ const PAGE_SIZE = 30;
       `;
     }
 
-    const orderedTags = (DISH_TAGS || Object.keys(tagCounts)).filter(t => tagCounts[t]);
+    const orderedTags = (app.DISH_TAGS || Object.keys(tagCounts)).filter(t => tagCounts[t]);
     const tagWrap = document.getElementById("tagChips");
     if (tagWrap) {
       const allActive = filters.customQuery === null && filters.tags.length === 0;
@@ -350,7 +345,7 @@ const PAGE_SIZE = 30;
       return;
     }
 
-    const totalPts = store.getTotalSkillPoints();
+    const totalPts = app.store.getTotalSkillPoints();
     const rangeOpts = [
       { id: "all", label: "全部升階（單項最多高 1 階）" },
       { id: "mild", label: "微升階（技能總和差 +1～3 階）" },
@@ -375,6 +370,7 @@ const PAGE_SIZE = 30;
   }
 
   function renderDishCard(dish, evalInfo, glossaryInfo) {
+    const { LEVELS, store } = app;
     const done = !!store.state.completed[dish.id];
     const isUltimate = dish.tier === 6;
 
@@ -427,7 +423,7 @@ const PAGE_SIZE = 30;
               </button>
             </div>
           </div>
-          <p class="dish-analysis">${glossary ? glossary.annotateText(dish.analysis) : dish.analysis}</p>
+          <p class="dish-analysis">${app.glossary ? app.glossary.annotateText(dish.analysis) : dish.analysis}</p>
           ${glossaryAlertHtml}
           <div class="tag-row">
             <div class="dish-tags">
@@ -486,7 +482,8 @@ const PAGE_SIZE = 30;
   }
 
   function renderMilestones() {
-    const { escapeHtml } = mongoryHelpers;
+    const { TIER_META, LEVELS, store } = app;
+    const { escapeHtml } = app.mongoryHelpers;
     const container = document.getElementById("milestonesContainer");
     const evaluated = getEvaluatedDishes();
     const { matcher } = resolveActiveMatcher();
@@ -516,7 +513,7 @@ const PAGE_SIZE = 30;
     if (totalMatches === 0) {
       let emptyMsg = "找不到符合目前篩選條件的料理，請嘗試放寬條件或清除搜尋／自訂規則。";
       if (filters.customQuery === null && filters.status === "stretch" && store.getTotalSkillPoints() === 50) {
-        emptyMsg = `你已達成全技能大成，全部 ${evaluated.length} 道料理（含 ${(ULTIMATE_DISHES || []).length} 道終極 Ultimate 殿堂料理）皆已達標可挑戰！`;
+        emptyMsg = `你已達成全技能大成，全部 ${evaluated.length} 道料理（含 ${(app.ULTIMATE_DISHES || []).length} 道終極 Ultimate 殿堂料理）皆已達標可挑戰！`;
       } else if (filters.customQuery === null && filters.status === "unlocked" && store.getTotalSkillPoints() === 0) {
         emptyMsg = "目前尚未設定任何技能等級，請先前往「技能程度檢定」頁設定程度，或切換到「升階挑戰」查看入門料理！";
       }
@@ -596,7 +593,7 @@ const PAGE_SIZE = 30;
     if (!backdrop) return;
 
     const d = activeUltimateDishId
-      ? (ULTIMATE_DISHES || []).find(item => item.id === activeUltimateDishId)
+      ? (app.ULTIMATE_DISHES || []).find(item => item.id === activeUltimateDishId)
       : null;
 
     if (!d) {
@@ -605,6 +602,7 @@ const PAGE_SIZE = 30;
       return;
     }
 
+    const { LEVELS, store } = app;
     const evalInfo = store.evaluateDish(d.reqs);
     const done = !!store.state.completed[d.id];
 
@@ -646,7 +644,7 @@ const PAGE_SIZE = 30;
             <div class="stage-num">${st.num}</div>
             <h4>${st.title}</h4>
             <ul>
-              ${st.points.map(p => `<li>${glossary ? glossary.annotateText(p) : p}</li>`).join("")}
+              ${st.points.map(p => `<li>${app.glossary ? app.glossary.annotateText(p) : p}</li>`).join("")}
             </ul>
           </div>
         `).join("")}
@@ -680,7 +678,7 @@ const PAGE_SIZE = 30;
                   <td><strong>${row.skill}</strong></td>
                   <td>${badge}</td>
                   <td>${statusHtml}</td>
-                  <td style="color:var(--ink-muted);">${glossary ? glossary.annotateText(row.desc) : row.desc}</td>
+                  <td style="color:var(--ink-muted);">${app.glossary ? app.glossary.annotateText(row.desc) : row.desc}</td>
                 </tr>
               `;
             }).join("")}
@@ -691,8 +689,8 @@ const PAGE_SIZE = 30;
   }
 
   function renderAll() {
-    common.renderTopNav("menu");
-    const allDishes = store.getAllDishes();
+    app.common.renderTopNav("menu");
+    const allDishes = app.store.getAllDishes();
     const lazyCount = allDishes.filter(d => d.isLazy).length;
     const ultimateCount = allDishes.filter(d => d.tier === 6).length;
     const menuHeading = document.getElementById("menuHeading");
@@ -701,8 +699,8 @@ const PAGE_SIZE = 30;
     if (menuFooter) {
       menuFooter.textContent = `廚藝技能樹與六階里程碑料理圖鑑 · 六階共 ${allDishes.length} 道里程碑料理（含 ${lazyCount} 道懶人簡化版與 ${ultimateCount} 道終極 Ultimate 料理，皆附參考食譜連結）。`;
     }
-    common.renderHeroStats("heroStats");
-    common.renderSkillSummaryStrip("menuSkillSummary", "./assessment.html", "修改技能等級 →");
+    app.common.renderHeroStats("heroStats");
+    app.common.renderSkillSummaryStrip("menuSkillSummary", "./assessment.html", "修改技能等級 →");
     renderFilterChips();
     renderSavedViewsBar();
     renderThemePresetChips();
@@ -735,7 +733,7 @@ const PAGE_SIZE = 30;
   }
 
   function applyQueryObject(queryObj, label) {
-    mongoryHelpers.compileSafe(queryObj);
+    app.mongoryHelpers.compileSafe(queryObj);
     filters.customQuery = queryObj;
     filters.customQueryLabel = label || "快捷主題";
     visibleLimit = PAGE_SIZE;
@@ -746,6 +744,8 @@ const PAGE_SIZE = 30;
   }
 
   function bindEvents() {
+    const { store } = app;
+
     document.addEventListener("click", (e) => {
       const target = e.target.closest("[data-action]");
       if (!target) {
@@ -857,7 +857,7 @@ const PAGE_SIZE = 30;
         store.toggleComplete(target.dataset.dish);
         renderAll();
       } else if (action === "open-ultimate") {
-        activeUltimateDishId = target.dataset.dish || (ULTIMATE_DISHES && ULTIMATE_DISHES[0].id);
+        activeUltimateDishId = target.dataset.dish || (app.ULTIMATE_DISHES && app.ULTIMATE_DISHES[0].id);
         renderUltimateModal();
       } else if (action === "close-ultimate") {
         activeUltimateDishId = null;
@@ -900,3 +900,4 @@ const PAGE_SIZE = 30;
     bindEvents();
     renderAll();
   });
+})(window.CulinaryApp = window.CulinaryApp || {});

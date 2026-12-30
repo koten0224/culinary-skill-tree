@@ -1,5 +1,6 @@
-// 100% data-driven achievements evaluated by mongory-js
-export const ACHIEVEMENTS = [
+(function (app) {
+  // 100% data-driven achievements evaluated by mongory-js (window.Mongory)
+  app.ACHIEVEMENTS = [
     {
       id: "first-step",
       icon: "芽",
@@ -100,3 +101,4 @@ export const ACHIEVEMENTS = [
       }
     }
   ];
+})(window.CulinaryApp = window.CulinaryApp || {});

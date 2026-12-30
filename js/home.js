@@ -1,9 +1,7 @@
-import { store } from "./store.js";
-import { common } from "./common.js";
-import { mongoryHelpers } from "./mongory-helpers.js";
-
-function renderHome() {
-  common.renderTopNav("home");
+(function (app) {
+  function renderHome() {
+    const { store, common } = app;
+    common.renderTopNav("home");
     common.renderHeroStats("heroStats");
     common.renderSkillSummaryStrip("homeSkillSummary", "./assessment.html", "前往調整技能程度 →");
 
@@ -40,9 +38,9 @@ function renderHome() {
 
   function renderAchievements() {
     const grid = document.getElementById("achievementsGrid");
-    if (!grid) return;
+    if (!grid || !app.mongoryHelpers) return;
 
-    const { escapeHtml, evaluateAchievements } = mongoryHelpers;
+    const { escapeHtml, evaluateAchievements } = app.mongoryHelpers;
     const { list } = evaluateAchievements();
     const unlockedCount = list.filter(x => x.unlocked).length;
 
@@ -94,4 +92,5 @@ function renderHome() {
     }).join("");
   }
 
-document.addEventListener("DOMContentLoaded", renderHome);
+  document.addEventListener("DOMContentLoaded", renderHome);
+})(window.CulinaryApp = window.CulinaryApp || {});

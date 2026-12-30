@@ -344,16 +344,16 @@ async function runRwdTests() {
         issues.push(`menu stretch mode: overflow=${rep.docOverflow}, offenders=${JSON.stringify(rep.offenders.slice(0, 2))}`);
       }
 
-      // Open advanced custom query panel (#mongoryPanel)
-      const advToggle = page.locator("#mongoryPanel summary");
-      if ((await advToggle.count()) > 0) {
-        await advToggle.click();
+      // Activate a quick theme preset chip
+      const presetBtn = page.locator('[data-action="theme-preset"]').first();
+      if ((await presetBtn.count()) > 0) {
+        await presetBtn.click();
         await page.waitForTimeout(100);
         rep = await inspectLayout(page, vw);
         if (rep.docOverflow > 1 || rep.offenders.length > 0) {
-          issues.push(`menu custom query panel: overflow=${rep.docOverflow}, offenders=${JSON.stringify(rep.offenders.slice(0, 2))}`);
+          issues.push(`menu theme preset: overflow=${rep.docOverflow}, offenders=${JSON.stringify(rep.offenders.slice(0, 2))}`);
         }
-        await advToggle.click();
+        await presetBtn.click();
       }
 
       // Open glossary popover on a dish card

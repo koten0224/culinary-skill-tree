@@ -175,10 +175,13 @@ async function runTests() {
       assert.strictEqual(await page.locator(".ach-card").count(), metrics.achievementCount);
       assert((await getNormalizedText(page.locator("#achievementProgressPill"))).includes(`0 / ${metrics.achievementCount}`));
 
-      // Open traceTree on first achievement card
+      // Open natural-language progress checklist on first achievement card (no raw JSON / trace tree)
       const firstAch = page.locator(".ach-card").first();
       await firstAch.locator("summary").click();
-      assert((await firstAch.locator(".m-trace-badge").count()) >= 1);
+      assert((await firstAch.locator(".ach-progress-item").count()) >= 1);
+      assert.strictEqual(await firstAch.locator(".m-trace-badge").count(), 0, "Should not expose traceTree badges on home achievements");
+      const achDetailText = await getNormalizedText(firstAch.locator(".ach-progress-details"));
+      assert(achDetailText.includes("累計技能總和達 5 階") && !achDetailText.includes("$gte"), `Expected natural-language progress, got: ${achDetailText}`);
     });
 
     // 2. Assessment page: dish-first practice recommendations (料理 -> 技能升級), no trace tree UI, $every promotion
@@ -419,49 +422,42 @@ async function runTests() {
       assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
     });
 
-    // 4. Mongory Culinary DSL (fields + operators), Saved Views, Share URL ?q=..., explain(), and traceTree() modal
-    await test("4. Mongory 廚藝 DSL（skillCount/reqSum/$hasAllSkills）、書籤儲存、?q= 連結分享與 traceTree() 診斷", async () => {
-      await page.locator("#mongoryPanel summary").click();
+    // 4. Quick theme presets (backed by Mongory DSL), Saved Views, ?q= deep-link, and zero trace/explain UI
+    await test("4. 快捷主題篩選、書籤儲存、?q= 連結支援，且畫面零展開條件樹與除錯彈窗", async () => {
+      // Ensure engineering UI panels/modals are completely removed
+      assert.strictEqual(await page.locator("#mongoryPanel").count(), 0, "JSON/explain panel should be removed");
+      assert.strictEqual(await page.locator("#mongoryExplainOutput").count(), 0, "explain() box should be removed");
+      assert.strictEqual(await page.locator("#traceModal").count(), 0, "traceModal should be removed");
+      assert.strictEqual(await page.locator('[data-action="open-trace"]').count(), 0, "Diagnostic buttons should be removed");
 
       // Preset 1: standard operators
-      await page.locator('[data-action="mongory-preset"][data-preset="sichuan-canton"]').click();
+      await page.locator('[data-action="theme-preset"][data-preset="sichuan-canton"]').click();
       assert.strictEqual(
         Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
         metrics.sichuanCantonHighHeat
       );
 
       // Preset 2: virtual field `skillCount`
-      await page.locator('[data-action="mongory-preset"][data-preset="minimal-craft"]').click();
+      await page.locator('[data-action="theme-preset"][data-preset="minimal-craft"]').click();
       assert.strictEqual(
         Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
         metrics.minimalCraftCount
       );
-      assert((await getNormalizedText(page.locator("#mongoryExplainOutput"))).includes('Field("skillCount")'));
 
       // Preset 3: custom operator `$hasAllSkills` + virtual field `reqSum`
-      await page.locator('[data-action="mongory-preset"][data-preset="wok-duo"]').click();
+      await page.locator('[data-action="theme-preset"][data-preset="wok-duo"]').click();
       assert.strictEqual(
         Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")),
         metrics.wokDuoCount
       );
-      assert((await getNormalizedText(page.locator("#mongoryExplainOutput"))).includes("$hasAllSkills"));
+      assert((await getNormalizedText(page.locator(".results-summary-bar"))).includes("快捷主題：火候＋煎炒雙修"));
 
-      // Save current query as a Saved View bookmark, switch back to all, then re-load bookmark
+      // Save current query as a Saved View bookmark, toggle preset off, then re-load bookmark
       await page.locator("#savedViewNameInput").fill("我的火候雙修");
       await page.locator('[data-action="save-current-view"]').click();
       assert.strictEqual(await page.locator(".saved-view-pill").count(), 1);
 
-      // Generate share URL
-      await page.locator('[data-action="copy-share-url"]').click();
-      const shareText = await getNormalizedText(page.locator("#mongoryShareFeedback"));
-      assert(shareText.includes("?q="), shareText);
-
-      // Invalid operator error handling
-      await page.locator("#mongoryQueryInput").fill('{"dish.tier": {"$unknownOp": 1}}');
-      await page.locator('[data-action="apply-custom-query"]').click();
-      assert((await getNormalizedText(page.locator("#mongoryQueryError"))).includes("規則語法或編譯錯誤"));
-
-      // Clear custom query -> returns to UI sync
+      // Clear theme preset -> returns to full menu
       await page.locator('[data-action="clear-custom-query"]').click();
       assert.strictEqual(Number(await page.locator(".results-summary-bar").getAttribute("data-total-matches")), metrics.totalDishes);
 
@@ -476,16 +472,7 @@ async function runTests() {
       assert.strictEqual(await page.locator(".saved-view-pill").count(), 0);
       await page.locator('[data-action="clear-custom-query"]').click();
 
-      // Open trace diagnostic modal on first visible dish card
-      await page.locator('.dish-card [data-action="open-trace"]').first().click();
-      const traceText = await getNormalizedText(page.locator("#traceModalBody"));
-      assert(traceText.includes("技能門檻判定明細"), traceText);
-      assert(traceText.includes("目前篩選條件命中明細"), traceText);
-      assert(!traceText.toLowerCase().includes("mongory"), "UI copy should not expose internal engine name");
-      assert((await page.locator("#traceModalBody .m-trace-badge").count()) >= 2);
-      await page.keyboard.press("Escape");
-
-      // Direct URL ?q=... deep-link check
+      // Direct URL ?q=... deep-link check still works silently behind the scenes
       const deepQ = encodeURIComponent(JSON.stringify({ skillCount: { $lte: 3 }, "dish.tier": { $gte: 2 }, "dish.isLazy": { $ne: true } }));
       await page.goto(pathToFileURL(path.join(rootDir, "menu.html")).href + "?q=" + deepQ, { waitUntil: "networkidle" });
       assert.strictEqual(

@@ -80,22 +80,33 @@ LAZY_TITLE_KEYWORDS = [
 RANDOM_TOPIC_POOL = [
     # 家常／台式／中式
     "家常菜", "台式料理", "熱炒", "下飯菜", "滷味", "紅燒", "清蒸", "乾煸", "糖醋", "三杯",
-    "古早味", "客家料理", "年菜", "宴客菜", "功夫菜",
+    "古早味", "客家料理", "年菜", "宴客菜", "功夫菜", "眷村菜", "台式小吃", "夜市小吃", "蔥爆", "麻油",
+    "醬燒", "宮保", "椒鹽", "酥炸", "燉肉", "肉燥", "控肉", "白斬", "醉雞", "鹽酥",
     # 中式各菜系
-    "川菜", "粵菜", "港式點心", "江浙菜", "上海菜", "北方麵食", "水餃", "包子", "捲餅",
-    # 日韓東南亞
-    "日式料理", "居酒屋", "丼飯", "拉麵", "壽喜燒", "照燒", "天婦羅", "韓式料理", "泰式料理", "越南料理", "南洋咖哩",
+    "川菜", "麻辣", "水煮牛", "粵菜", "港式點心", "煲仔飯", "燒臘", "江浙菜", "上海菜", "杭州菜",
+    "湘菜", "魯菜", "東北菜", "北方麵食", "水餃", "鍋貼", "包子", "饅頭", "捲餅", "蔥油餅", "燒餅",
+    # 日韓東南亞與異國
+    "日式料理", "居酒屋", "丼飯", "拉麵", "壽喜燒", "照燒", "天婦羅", "玉子燒", "味噌", "親子丼",
+    "烏龍麵", "壽司", "飯糰", "大阪燒", "章魚燒", "關東煮", "茶碗蒸", "日式咖哩", "炸豬排",
+    "韓式料理", "泡菜", "韓式烤肉", "拌飯", "部隊鍋", "海鮮煎餅", "年糕",
+    "泰式料理", "打拋", "綠咖哩", "月亮蝦餅", "冬蔭功", "越南料理", "南洋咖哩", "星馬料理", "印度咖哩", "墨西哥料理",
     # 西式／義法／烘焙
-    "義大利麵", "燉飯", "法式料理", "西式排餐", "地中海料理", "早午餐", "濃湯", "沙拉",
-    "手工麵包", "歐式麵包", "蛋糕", "派塔", "千層酥", "餅乾", "布丁奶酪",
+    "義大利麵", "千層麵", "燉飯", "披薩", "法式料理", "油封", "紅酒燉", "西式排餐", "牛排", "地中海料理",
+    "西班牙料理", "希臘料理", "早午餐", "歐姆蛋", "班尼迪克蛋", "濃湯", "巧達湯", "羅宋湯", "沙拉", "溫沙拉",
+    "手工麵包", "歐式麵包", "吐司", "貝果", "司康", "瑪芬", "磅蛋糕", "戚風蛋糕", "起司蛋糕", "海綿蛋糕",
+    "提拉米蘇", "塔派", "鹹派", "檸檬塔", "千層酥", "泡芙", "可麗露", "瑪德蓮", "餅乾", "布丁奶酪", "奶酪", "果醬",
     # 食材與技藝專題
-    "海鮮料理", "蝦料理", "魚料理", "鮭魚", "蛤蜊", "透抽", "牛肉料理", "豬肉料理", "雞肉料理",
-    "羊肉料理", "鴨肉料理", "排骨", "內臟料理", "豆腐料理", "蛋料理", "菇類料理", "素食料理",
-    "南瓜", "馬鈴薯", "芋頭", "茄子", "地瓜",
-    "湯品", "煲湯", "雞湯", "牛肉湯", "粥品", "炒飯", "炒麵", "拌麵", "湯麵", "涼拌",
-    "便當菜", "下酒菜", "宵夜", "下午茶", "三明治", "烤雞", "火鍋",
+    "海鮮料理", "蝦料理", "魚料理", "鮭魚", "鯖魚", "鱸魚", "鯛魚", "鱈魚", "蛤蜊", "干貝", "牡蠣", "透抽", "花枝", "螃蟹",
+    "牛肉料理", "牛腩", "牛腱", "牛小排", "豬肉料理", "五花肉", "松阪豬", "梅花肉", "里肌肉", "絞肉", "排骨",
+    "雞肉料理", "雞腿", "雞胸肉", "雞翅", "羊肉料理", "鴨肉料理", "內臟料理", "豬肝", "大腸",
+    "豆腐料理", "豆干", "豆皮", "蛋料理", "皮蛋", "鹹蛋", "菇類料理", "杏鮑菇", "香菇", "金針菇", "素食料理", "蔬食",
+    "高麗菜", "花椰菜", "菠菜", "青江菜", "空心菜", "苦瓜", "絲瓜", "冬瓜", "白蘿蔔", "紅蘿蔔", "蓮藕", "竹筍", "玉米筍",
+    "南瓜", "馬鈴薯", "芋頭", "茄子", "地瓜", "番茄", "洋蔥", "甜椒", "秋葵", "毛豆", "四季豆",
+    "湯品", "煲湯", "雞湯", "牛肉湯", "排骨湯", "魚湯", "蛤蜊湯", "味噌湯", "粥品", "燉湯",
+    "炒飯", "炊飯", "油飯", "炒麵", "拌麵", "湯麵", "乾麵", "冬粉", "米粉", "粄條", "河粉", "涼拌", "醃漬", "開胃菜",
+    "便當菜", "常備菜", "下酒菜", "宵夜", "下午茶", "三明治", "漢堡", "烤雞", "烤肉", "火鍋", "壽司捲",
     # 懶人簡化比例自然融入
-    "電鍋料理", "氣炸鍋料理", "一鍋到底", "免油炸",
+    "電鍋料理", "氣炸鍋料理", "一鍋到底", "免油炸", "電子鍋料理", "萬用鍋料理", "微波料理",
 ]
 
 RANDOM_LAZY_TOPIC_POOL = [
@@ -480,9 +491,20 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
 
     # 1) Pull from iCook popular page (deeper randomized pages on large batches)
     if not topic and not lazy_mode:
-        pop_pages = list(range(1, 13)) if count >= 200 else (list(range(1, 7)) if count >= 80 else [1])
+        if count >= 500:
+            pop_pages = list(range(1, 26))
+            pop_take = 10
+        elif count >= 200:
+            pop_pages = list(range(1, 13))
+            pop_take = 6
+        elif count >= 80:
+            pop_pages = list(range(1, 7))
+            pop_take = 6
+        else:
+            pop_pages = [1]
+            pop_take = 1
         rng.shuffle(pop_pages)
-        for pg in pop_pages[:6]:
+        for pg in pop_pages[:pop_take]:
             try:
                 throttle_domain("icook.tw", 0.15)
                 url = "https://icook.tw/recipes/popular" + (f"?page={pg}" if pg > 1 else "")
@@ -493,10 +515,12 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
                 continue
 
     # 2) Pull from randomized search topics across iCook & Cookpad Taiwan (randomized deeper pages)
-    target_candidates = max(int(count * 2.2), count + 150)
-    per_topic_limit = 18 if count >= 80 else 8
-    search_pages = [1, 2, 3, 4, 5] if count >= 200 else ([1, 2, 3] if count >= 80 else [1])
-    cookpad_pages = [1, 2, 3] if count >= 200 else ([1, 2] if count >= 80 else [1])
+    target_candidates = max(int(count * (2.8 if count >= 500 else 2.2)), count + (300 if count >= 500 else 150))
+    per_topic_limit = 24 if count >= 500 else (18 if count >= 80 else 8)
+    search_pages = list(range(1, 11)) if count >= 500 else ([1, 2, 3, 4, 5] if count >= 200 else ([1, 2, 3] if count >= 80 else [1]))
+    cookpad_pages = list(range(1, 7)) if count >= 500 else ([1, 2, 3] if count >= 200 else ([1, 2] if count >= 80 else [1]))
+    icook_page_take = 4 if count >= 500 else 3
+    cookpad_page_take = 3 if count >= 500 else 2
     use_cookpad = count >= 30
     stop_discover = threading.Event()
 
@@ -507,7 +531,7 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
         pages_icook = list(search_pages)
         rng.shuffle(pages_icook)
         # iCook search (randomized deeper pages so repeat runs quickly discover unseen recipes)
-        for pg in pages_icook[:3]:
+        for pg in pages_icook[:icook_page_take]:
             if stop_discover.is_set():
                 break
             try:
@@ -525,7 +549,7 @@ def crawl_random_dishes(count, topic, lazy_mode, must_words, reject_words, exclu
         if use_cookpad and not stop_discover.is_set():
             pages_cp = list(cookpad_pages)
             rng.shuffle(pages_cp)
-            for pg in pages_cp[:2]:
+            for pg in pages_cp[:cookpad_page_take]:
                 if stop_discover.is_set():
                     break
                 try:

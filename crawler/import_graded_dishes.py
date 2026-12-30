@@ -289,11 +289,19 @@ def import_graded(input_paths, write, allow_tiers=None, tier_caps=None):
         final_name = name
         if final_name in seen_names:
             orig_name = final_name
+            m_paren = re.match(r"^(.+)（([^）]+)）$", final_name)
             suffix_idx = 2
-            cand = f"{final_name}（風味變奏）"
-            while cand in seen_names:
-                cand = f"{final_name}（風味變奏 {suffix_idx}）"
-                suffix_idx += 1
+            if m_paren:
+                base, note = m_paren.group(1), m_paren.group(2)
+                cand = f"{base}（{note}・變奏）"
+                while cand in seen_names:
+                    cand = f"{base}（{note}・變奏 {suffix_idx}）"
+                    suffix_idx += 1
+            else:
+                cand = f"{final_name}（風味變奏）"
+                while cand in seen_names:
+                    cand = f"{final_name}（風味變奏 {suffix_idx}）"
+                    suffix_idx += 1
             final_name = cand
             disambiguated.append((orig_name, final_name))
 

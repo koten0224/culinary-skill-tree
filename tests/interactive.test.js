@@ -229,14 +229,14 @@ async function runTests() {
       assert((await getNormalizedText(page.locator(".practice-bar").first())).includes("即可解鎖"));
     });
 
-    // 2b. 30-Question Random Self-Assessment Quiz & 5 Suitable + 5 Stretch Recommendations
-    await test("2b. 30 題隨機廚藝自檢問卷：10 技能×3 難度均衡抽題、等級換算、5 款適合＋5 款升階推薦與還原", async () => {
+    // 2b. Progressive Adaptive Self-Assessment Quiz (10~30 Qs) & 5 Suitable + 5 Stretch Recommendations
+    await test("2b. 分階適性廚藝自檢問卷：基礎→進階→高階出題、未達標自動跳過高階題、等級換算與 5+5 推薦", async () => {
       // Launch quiz on assessment.html (currently preset 全入門 = 10/50)
       await page.locator('[data-quiz-action="start"]').click();
       assert.strictEqual(await page.locator("#quizActivePanel").count(), 1);
       assert.strictEqual(await page.locator(".quiz-dot").count(), 30);
 
-      // Verify stratified sampling invariant: 30 questions, 10 skills × 3 bands (1, 2, 3)
+      // Verify stratified progressive ordering: 0..9 all Band 1, 10..19 all Band 2, 20..29 all Band 3
       const samplingCheck = await page.evaluate(() => {
         const qs = window.CulinaryApp.quiz.state.questions;
         const bySkill = {};
@@ -244,10 +244,17 @@ async function runTests() {
           bySkill[q.skill] = bySkill[q.skill] || [];
           bySkill[q.skill].push(q.band);
         }
-        return { count: qs.length, bySkill };
+        return {
+          count: qs.length,
+          bySkill,
+          b1Slice: qs.slice(0, 10).every(q => q.band === 1),
+          b2Slice: qs.slice(10, 20).every(q => q.band === 2),
+          b3Slice: qs.slice(20, 30).every(q => q.band === 3)
+        };
       });
       assert.strictEqual(samplingCheck.count, 30, `Expected 30 quiz questions, got ${samplingCheck.count}`);
       assert.strictEqual(Object.keys(samplingCheck.bySkill).length, metrics.skillCount);
+      assert(samplingCheck.b1Slice && samplingCheck.b2Slice && samplingCheck.b3Slice, "Quiz must order Band 1 -> Band 2 -> Band 3");
       for (const sk of metrics.skillIds) {
         const bands = [...(samplingCheck.bySkill[sk] || [])].sort();
         assert.deepStrictEqual(bands, [1, 2, 3], `Skill ${sk} should have bands [1,2,3], got ${bands}`);
@@ -258,12 +265,27 @@ async function runTests() {
       assert.strictEqual(await page.locator(".quiz-hint-alert").count(), 1);
       assert.strictEqual(await page.locator("#quizResultPanel").count(), 0);
 
-      // Answer all 30 questions in single-question mode (Band 1 -> 3, Band 2 -> 2, Band 3 -> 0 => every skill Lv.3 = 30/50)
+      // Adaptive pruning check: answering score=1 on all 10 Band 1 questions auto-skips all 20 Band 2/3 questions!
+      for (let i = 0; i < 10; i++) {
+        const band = Number(await page.locator(".quiz-q-card").first().getAttribute("data-quiz-band"));
+        assert.strictEqual(band, 1, `Question ${i + 1} should be Band 1, got Band ${band}`);
+        await page.locator('.quiz-opt-btn[data-score="1"]').click();
+      }
+      assert.strictEqual(await page.locator(".quiz-dot.skipped").count(), 20, "All 20 higher-band questions should be auto-skipped");
+      assert.strictEqual(await page.locator(".quiz-skip-pill").count(), 1);
+      await page.locator('[data-quiz-action="submit"]').click();
+      assert.strictEqual(await page.locator("#quizResultPanel").count(), 1);
+      assert((await getNormalizedText(page.locator("#quizResultPanel"))).includes("實際作答 10 題（略過 20 題高階題）"));
+      assert((await getNormalizedText(page.locator("#heroStats"))).includes(`10 / ${metrics.maxSkillSum} 階`));
+
+      // Restart quiz and answer full 30-question progression (Band 1 -> 3, Band 2 -> 2, Band 3 -> 0 => every skill Lv.3 = 30/50)
+      await page.locator('[data-quiz-action="start"]').click();
       for (let i = 0; i < 30; i++) {
         const band = Number(await page.locator(".quiz-q-card").first().getAttribute("data-quiz-band"));
         const score = band === 1 ? 3 : (band === 2 ? 2 : 0);
         await page.locator(`.quiz-opt-btn[data-score="${score}"]`).click();
       }
+      assert.strictEqual(await page.locator(".quiz-dot.skipped").count(), 0, "Passing Band 1 & 2 should unlock all 30 questions");
 
       await page.locator('[data-quiz-action="submit"]').click();
       assert.strictEqual(await page.locator("#quizResultPanel").count(), 1);
